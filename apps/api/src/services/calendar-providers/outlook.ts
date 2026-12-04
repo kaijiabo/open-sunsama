@@ -38,6 +38,7 @@ const MICROSOFT_TOKEN_URL = 'https://login.microsoftonline.com/common/oauth2/v2.
 const GRAPH_API = 'https://graph.microsoft.com/v1.0';
 
 const SCOPES = [
+  'User.Read',
   'Calendars.Read',
   'Calendars.ReadWrite',
   'offline_access',

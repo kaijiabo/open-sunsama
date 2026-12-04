@@ -24,9 +24,18 @@ interface TimeBlockProps {
   onEditBlock?: () => void;
   onDragStart?: (e: React.MouseEvent) => void;
   onResizeStart?: (e: React.MouseEvent, edge: "top" | "bottom") => void;
+  onTouchStart?: (e: React.TouchEvent) => void;
+  onTouchMove?: (e: React.TouchEvent) => void;
+  onTouchEnd?: (e: React.TouchEvent) => void;
+  onTouchCancel?: (e: React.TouchEvent) => void;
+  onTouchResizeStart?: (e: React.TouchEvent, edge: "top" | "bottom") => void;
   onViewTask?: (taskId: string) => void;
   isSelected?: boolean;
   isDragging?: boolean;
+  isTouchDragging?: boolean;
+  justEndedDrag?: boolean;
+  /** Disable right-click / long-press context menu (used on mobile where long-press drags). */
+  disableContextMenu?: boolean;
   className?: string;
 }
 
@@ -81,9 +90,17 @@ export function TimeBlock({
   onEditBlock,
   onDragStart,
   onResizeStart,
+  onTouchStart,
+  onTouchMove,
+  onTouchEnd,
+  onTouchCancel,
+  onTouchResizeStart,
   onViewTask,
   isSelected = false,
   isDragging = false,
+  isTouchDragging = false,
+  justEndedDrag = false,
+  disableContextMenu = false,
   className,
 }: TimeBlockProps) {
   const startTime = new Date(block.startTime);
@@ -100,9 +117,15 @@ export function TimeBlock({
   // Determine if block is too short to show full content
   const isCompact = height < 48;
 
+  const handleClick = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    if (justEndedDrag) return;
+    onClick?.();
+  };
+
   const handleMouseDown = (e: React.MouseEvent) => {
     // Don't start drag if clicking on resize handles
-    if ((e.target as HTMLElement).dataset.resize) {
+    if ((e.target as HTMLElement).closest?.("[data-resize]")) {
       return;
     }
     onDragStart?.(e);
@@ -118,13 +141,7 @@ export function TimeBlock({
     onResizeStart?.(e, "bottom");
   };
 
-  return (
-    <TimeBlockContextMenu
-      timeBlock={block}
-      onEdit={onClick}
-      onEditBlock={onEditBlock}
-      onViewTask={onViewTask}
-    >
+  const blockNode = (
       <div
         data-time-block
         className={cn(
@@ -133,6 +150,7 @@ export function TimeBlock({
           isSelected && "ring-2 ring-primary ring-offset-1",
           isDragging && "opacity-50 cursor-grabbing",
           !isDragging && "cursor-grab",
+          isTouchDragging && "opacity-60 scale-[1.02] shadow-lg z-20",
           className
         )}
         style={{
@@ -146,9 +164,19 @@ export function TimeBlock({
           width: `calc(${100 / layout.columnCount - COLUMN_GAP_PCT}% - ${layout.lane === 0 ? "4px" : "1px"})`,
           backgroundColor: colors.bg,
           borderColor: colors.border,
+          ...(onTouchStart
+            ? { WebkitTouchCallout: "none", WebkitUserSelect: "none" }
+            : {}),
         }}
-        onClick={onClick}
+        onClick={handleClick}
         onMouseDown={handleMouseDown}
+        onTouchStart={onTouchStart}
+        onTouchMove={onTouchMove}
+        onTouchEnd={onTouchEnd}
+        onTouchCancel={onTouchCancel}
+        onContextMenu={(e) => {
+          if (disableContextMenu) e.preventDefault();
+        }}
         role="button"
         tabIndex={0}
         aria-label={`Time block: ${block.title} from ${format(startTime, timePattern())} to ${format(endTime, timePattern())}`}
@@ -161,11 +189,24 @@ export function TimeBlock({
           title="Drag to change start time"
           className={cn(
             "absolute top-0 left-0 right-0 z-20 cursor-ns-resize hover:bg-black/10 rounded-t-sm",
-            "h-3 sm:h-2", // Larger on mobile for touch
-            "-mt-1 sm:mt-0" // Extend beyond block for easier touch
+            onTouchResizeStart
+              ? "h-3.5 -mt-1.5 touch-none flex items-center justify-center"
+              : "h-3 sm:h-2 -mt-1 sm:mt-0"
           )}
           onMouseDown={handleTopResize}
-        />
+          onTouchStart={
+            onTouchResizeStart
+              ? (e) => {
+                  e.stopPropagation();
+                  onTouchResizeStart(e, "top");
+                }
+              : undefined
+          }
+        >
+          {onTouchResizeStart && (
+            <span className="h-0.5 w-6 rounded-full bg-foreground/25" />
+          )}
+        </div>
 
         {/* Content */}
         <div
@@ -196,12 +237,39 @@ export function TimeBlock({
           title="Drag to change end time"
           className={cn(
             "absolute bottom-0 left-0 right-0 z-20 cursor-ns-resize hover:bg-black/10 rounded-b-sm",
-            "h-3 sm:h-2", // Larger on mobile for touch
-            "-mb-1 sm:mb-0" // Extend beyond block for easier touch
+            onTouchResizeStart
+              ? "h-3.5 -mb-1.5 touch-none flex items-center justify-center"
+              : "h-3 sm:h-2 -mb-1 sm:mb-0"
           )}
           onMouseDown={handleBottomResize}
-        />
+          onTouchStart={
+            onTouchResizeStart
+              ? (e) => {
+                  e.stopPropagation();
+                  onTouchResizeStart(e, "bottom");
+                }
+              : undefined
+          }
+        >
+          {onTouchResizeStart && (
+            <span className="h-0.5 w-6 rounded-full bg-foreground/25" />
+          )}
+        </div>
       </div>
+  );
+
+  if (disableContextMenu) {
+    return blockNode;
+  }
+
+  return (
+    <TimeBlockContextMenu
+      timeBlock={block}
+      onEdit={onClick}
+      onEditBlock={onEditBlock}
+      onViewTask={onViewTask}
+    >
+      {blockNode}
     </TimeBlockContextMenu>
   );
 }

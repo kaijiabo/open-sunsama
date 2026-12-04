@@ -341,7 +341,7 @@ export function CalendarSettings() {
             </Button>
             <Button variant="outline" onClick={() => setICloudDialogOpen(true)}>
               <ICloudIcon className="mr-2 h-4 w-4" />
-              Add iCloud
+              Add iCloud / CalDAV
             </Button>
           </div>
 

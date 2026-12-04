@@ -222,7 +222,7 @@ function MultiDayEvent({
     <div
       data-external-event
       className={cn(
-        "absolute z-5 my-0.5 rounded border-l-2 hover:brightness-90 hover:z-15 transition-all overflow-hidden px-1 py-0.5",
+        "absolute z-5 my-0.5 rounded border-l-2 hover:brightness-90 hover:z-15 transition-all overflow-hidden px-1 py-0.5 select-none",
         cursor,
         isDragging && "opacity-50",
         declinedEventClass(event)
@@ -338,7 +338,7 @@ function MultiDayBlock({
     <div
       data-time-block
       className={cn(
-        "absolute z-10 my-0.5 rounded hover:brightness-90 hover:z-20 transition-all overflow-hidden px-1 py-0.5",
+        "absolute z-10 my-0.5 rounded hover:brightness-90 hover:z-20 transition-all overflow-hidden px-1 py-0.5 select-none",
         isDragging
           ? "cursor-grabbing opacity-50"
           : onMouseDownDrag

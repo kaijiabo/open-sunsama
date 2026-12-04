@@ -263,7 +263,7 @@ calendarAccountsRouter.post(
               );
             })();
 
-      await deleteRemovedEvents(userId, syncResult.perCalendar);
+      await deleteRemovedEvents(userId, syncResult.perCalendar, syncOptions);
       await upsertEvents(userId, syncResult.perCalendar);
       await updateSyncStatus(id, 'idle', syncResult.nextSyncToken);
 

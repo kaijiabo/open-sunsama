@@ -35,7 +35,7 @@ const STATIC_PAGES: SitemapEntry[] = [
   // Landing Pages (priority 0.9)
   {
     loc: "/alternative/sunsama",
-    lastmod: "",
+    lastmod: "2026-12-07",
     changefreq: "weekly",
     priority: 0.9,
   },

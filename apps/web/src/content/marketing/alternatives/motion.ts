@@ -54,7 +54,7 @@ export const extras: AlternativeExtras = { verdict, giveUps };
 
 export default defineMarketingPage({
   path: "/alternative/motion",
-  updated: "2026-09-24",
+  updated: "2026-12-07",
   seo: {
     title: "Motion Alternative: Open Source, With AI You Control",
     description:
@@ -68,7 +68,7 @@ export default defineMarketingPage({
     title: "The open-source Motion alternative",
     accent: "Motion alternative",
     answer:
-      "Open Sunsama is an open-source Motion alternative with AI you can see. You plan the day, or ask Claude, ChatGPT or any agent to plan it. Nothing moves unless you ask.",
+      "Open Sunsama is an open-source Motion alternative with 47 MCP tools for Claude, ChatGPT or Cursor and 2-way sync across 3 calendars (Google, Outlook and iCloud). You or your agent place every block, nothing moves unless you ask, and it runs on web plus 3 desktop platforms (Mac, Windows, Linux).",
     media: {
       clip: "time-block",
       alt: "A task dragged onto Open Sunsama's day calendar next to meetings, then resized to fit",

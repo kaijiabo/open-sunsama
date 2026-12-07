@@ -59,7 +59,7 @@ export const extras: AlternativeExtras = { verdict, giveUps };
 
 export default defineMarketingPage({
   path: "/alternative/akiflow",
-  updated: "2026-09-24",
+  updated: "2026-12-07",
   seo: {
     title: "Akiflow Alternative: Open Source, Built for AI Agents",
     description:
@@ -73,7 +73,7 @@ export default defineMarketingPage({
     title: "The open-source Akiflow alternative",
     accent: "Akiflow alternative",
     answer:
-      "Open Sunsama is an open-source Akiflow alternative. Plan your day on a board, drag tasks onto your calendar, and let Claude, ChatGPT or any AI agent help. The code is public, so you can self-host it.",
+      "Open Sunsama is an open-source Akiflow alternative with 47 MCP tools for Claude, ChatGPT or Cursor and 2-way sync across 3 calendars (Google, Outlook and iCloud). Plan your day on a board, drag tasks onto your calendar, and self-host with 1 Docker Compose command.",
     media: {
       clip: "plan-day",
       alt: "Tasks dragged from the backlog into Today on Open Sunsama's board of days",

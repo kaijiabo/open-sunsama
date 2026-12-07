@@ -93,6 +93,7 @@ https://api.opensunsama.com/mcp
 Also listed on the [official MCP Registry](https://registry.modelcontextprotocol.io/v0/servers?search=io.github.kaijiabo/open-sunsama) as `io.github.kaijiabo/open-sunsama`, and on Glama:
 
 [![Open Sunsama MCP connector](https://glama.ai/mcp/connectors/io.github.kaijiabo/open-sunsama/badges/score.svg)](https://glama.ai/mcp/connectors/io.github.kaijiabo/open-sunsama)
+[![kaijiabo/open-sunsama MCP server](https://glama.ai/mcp/servers/kaijiabo/open-sunsama/badges/score.svg)](https://glama.ai/mcp/servers/kaijiabo/open-sunsama)
 
 Then just ask:
 

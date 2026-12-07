@@ -6,7 +6,7 @@
 
 ### Daily planning, done right.
 
-The open-source daily planner for time-blocking, focused work, and seamless AI integration.<br />
+The open-source daily planner and time-blocking alternative to Sunsama, Motion, and Akiflow.<br />
 **AI native:** control it from any agent, including **Claude**, **ChatGPT**, Cursor, Claude Code, or any MCP client, with one URL and no API key.
 
 <br />

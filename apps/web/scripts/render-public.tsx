@@ -44,7 +44,7 @@ export async function renderPublicPages() {
         if (video) jsonLd[`video-schema-${id}`] = videoObjectJsonLd(video);
       }
     }
-    if (page.path === "/alternative/sunsama") {
+    if (page.path === "/" || page.path === "/alternative/sunsama") {
       jsonLd["webpage-schema"] = webPageJsonLd({
         title: page.seo.title,
         description: page.seo.description,

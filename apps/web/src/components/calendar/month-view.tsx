@@ -14,9 +14,11 @@ import {
   endOfDay,
 } from "date-fns";
 import type { CalendarEvent, TimeBlock } from "@open-sunsama/types";
+import { Check } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { declinedEventClass } from "@/lib/declined-event";
 import { eventSurface } from "@/lib/event-response";
+import { isTimeBlockCompleted } from "./time-block";
 
 interface MonthViewProps {
   /** The "current" month — anchors which days the grid renders */
@@ -159,6 +161,7 @@ export function MonthView({
                 id: b.id,
                 title: b.title,
                 color: b.color ?? "#3B82F6",
+                isCompleted: isTimeBlockCompleted(b),
                 onClick: onBlockClick ? () => onBlockClick(b) : undefined,
               })),
               ...events
@@ -246,8 +249,9 @@ export function MonthView({
                         item.onClick?.();
                       }}
                       className={cn(
-                        "block w-full text-left rounded px-1 py-0.5 text-[10px] sm:text-[11px] truncate cursor-pointer hover:brightness-90",
-                        item.kind === "event" && item.className
+                        "flex w-full items-center gap-1 text-left rounded px-1 py-0.5 text-[10px] sm:text-[11px] cursor-pointer hover:brightness-90",
+                        item.kind === "event" && item.className,
+                        item.kind === "block" && item.isCompleted && "opacity-55"
                       )}
                       style={
                         item.kind === "event"
@@ -260,9 +264,28 @@ export function MonthView({
                               color: "white",
                             }
                       }
-                      title={item.title}
+                      title={
+                        item.kind === "block" && item.isCompleted
+                          ? `${item.title} (completed)`
+                          : item.title
+                      }
                     >
-                      {item.title}
+                      {item.kind === "block" && item.isCompleted && (
+                        <span
+                          aria-hidden="true"
+                          className="flex h-3 w-3 shrink-0 items-center justify-center rounded-full bg-emerald-500 text-white ring-1 ring-white/40"
+                        >
+                          <Check className="h-2 w-2" strokeWidth={3} />
+                        </span>
+                      )}
+                      <span
+                        className={cn(
+                          "min-w-0 truncate",
+                          item.kind === "block" && item.isCompleted && "line-through"
+                        )}
+                      >
+                        {item.title}
+                      </span>
                     </button>
                   ))}
                   {hidden > 0 && (

@@ -6,6 +6,7 @@ import {
 } from "@tanstack/react-query";
 import type {
   Task,
+  TimeBlock,
   CreateTaskInput,
   UpdateTaskInput,
   TaskFilterInput,
@@ -18,6 +19,26 @@ import { useAuth } from "@/hooks/useAuth";
 import { useUndoRedo } from "@/hooks/useUndoRedo";
 import { trackGoal } from "@/lib/analytics";
 import { taskKeys, timeBlockKeys } from "@/lib/query-keys";
+
+function syncTaskCompletionInTimeBlocks(
+  qc: QueryClient,
+  taskId: string,
+  completedAt: Date | null
+) {
+  qc.setQueriesData<TimeBlock[]>(
+    { queryKey: timeBlockKeys.lists() },
+    (old) => {
+      if (!old) return old;
+      let changed = false;
+      const next = old.map((block) => {
+        if (block.taskId !== taskId) return block;
+        changed = true;
+        return { ...block, taskCompletedAt: completedAt };
+      });
+      return changed ? next : old;
+    }
+  );
+}
 
 /**
  * Write an authoritative task into every cache that can hold it: the detail
@@ -32,6 +53,7 @@ function writeTaskToCaches(qc: QueryClient, task: Task) {
   qc.setQueriesData<Task[]>({ queryKey: taskKeys.lists() }, (old) =>
     old ? old.map((t) => (t.id === task.id ? task : t)) : old
   );
+  syncTaskCompletionInTimeBlocks(qc, task.id, task.completedAt ?? null);
   qc.setQueriesData(
     { queryKey: ["tasks", "search", "infinite"] },
     (old: unknown) => {
@@ -813,6 +835,7 @@ export function useCompleteTask() {
       await queryClient.cancelQueries({
         queryKey: ["tasks", "search", "infinite"],
       });
+      await queryClient.cancelQueries({ queryKey: timeBlockKeys.lists() });
 
       const previousTask = queryClient.getQueryData<Task>(taskKeys.detail(id));
       const previousQueries = queryClient.getQueriesData<Task[]>({
@@ -820,6 +843,9 @@ export function useCompleteTask() {
       });
       const previousInfiniteQueries = queryClient.getQueriesData({
         queryKey: ["tasks", "search", "infinite"],
+      });
+      const previousTimeBlockQueries = queryClient.getQueriesData<TimeBlock[]>({
+        queryKey: timeBlockKeys.lists(),
       });
 
       const optimisticCompletedAt = completed ? new Date() : null;
@@ -893,10 +919,13 @@ export function useCompleteTask() {
         }
       );
 
+      syncTaskCompletionInTimeBlocks(queryClient, id, optimisticCompletedAt);
+
       return {
         previousTask,
         previousQueries,
         previousInfiniteQueries,
+        previousTimeBlockQueries,
         id,
         movedFromDate,
       };
@@ -912,6 +941,9 @@ export function useCompleteTask() {
         queryClient.setQueryData(queryKey, data);
       });
       context?.previousInfiniteQueries?.forEach(([queryKey, data]) => {
+        queryClient.setQueryData(queryKey, data);
+      });
+      context?.previousTimeBlockQueries?.forEach(([queryKey, data]) => {
         queryClient.setQueryData(queryKey, data);
       });
       toast({

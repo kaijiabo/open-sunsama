@@ -8,7 +8,9 @@ import {
   startOfDay,
 } from "date-fns";
 import type { CalendarEvent, TimeBlock } from "@open-sunsama/types";
+import { Check } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { isTimeBlockCompleted } from "@/components/calendar/time-block";
 import { declinedEventClass } from "@/lib/declined-event";
 import { isNotReplied } from "@/lib/event-response";
 import { ScrollArea } from "@/components/ui";
@@ -289,11 +291,13 @@ export function MobileMultiDayView({
                   );
                   const dragId = `${BLOCK_DRAG_PREFIX}${block.id}`;
                   const isThisDragging = touchDrag.dragState?.eventId === dragId;
+                  const isCompleted = isTimeBlockCompleted(block);
                   return (
                     <button
                       key={block.id}
                       type="button"
                       data-time-block
+                      data-completed={isCompleted ? "true" : undefined}
                       onClick={(e) => {
                         e.stopPropagation();
                         if (touchDrag.justEndedDrag) return;
@@ -320,10 +324,28 @@ export function MobileMultiDayView({
                       }}
                       className={cn(
                         "absolute inset-x-0.5 z-10 overflow-hidden rounded border-l-2 border-primary bg-primary/15 px-1 text-left text-[10px] leading-tight text-foreground active:brightness-95 select-none",
+                        isCompleted && !isThisDragging && "opacity-55",
                         isThisDragging && "opacity-50 scale-[1.02] shadow-md z-20"
                       )}
                     >
-                      <span className="line-clamp-2">{block.title}</span>
+                      <span className="flex min-w-0 items-start gap-1">
+                        {isCompleted && (
+                          <span
+                            aria-hidden="true"
+                            className="mt-0.5 flex h-2.5 w-2.5 shrink-0 items-center justify-center rounded-full bg-emerald-500 text-white"
+                          >
+                            <Check className="h-1.5 w-1.5" strokeWidth={3.5} />
+                          </span>
+                        )}
+                        <span
+                          className={cn(
+                            "min-w-0 line-clamp-2",
+                            isCompleted && "line-through text-muted-foreground"
+                          )}
+                        >
+                          {block.title}
+                        </span>
+                      </span>
                     </button>
                   );
                 })}

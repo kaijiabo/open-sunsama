@@ -946,3 +946,43 @@ test("a routine files its tasks under its project and moves them when it changes
     api("POST", "/tasks", { title: "x", projectId: foreign.id }, session.token)
   ).rejects.toThrow(/400/);
 });
+
+test("calendar marks time blocks of completed tasks as done while leaving standalone blocks untouched", async ({ page }) => {
+  await page.clock.setFixedTime(new Date(`${today}T09:00:00Z`));
+  const session = await register();
+  const task = await api<{ id: string }>(
+    "POST",
+    "/tasks",
+    { title: "Finish Q4 report", scheduledDate: today },
+    session.token
+  );
+  await api(
+    "POST",
+    "/time-blocks",
+    { taskId: task.id, title: "Finish Q4 report", date: today, startTime: "09:00", endTime: "10:00" },
+    session.token
+  );
+  await api(
+    "POST",
+    "/time-blocks",
+    { title: "Lunch walk", date: today, startTime: "10:30", endTime: "11:30" },
+    session.token
+  );
+  await api("POST", `/tasks/${task.id}/complete`, {}, session.token);
+
+  await signInWithToken(page, session);
+  await page.goto(`/app/calendar?date=${today}`);
+
+  const doneBlock = page.locator('[data-time-block]').filter({ hasText: "Finish Q4 report" });
+  const standaloneBlock = page.locator('[data-time-block]').filter({ hasText: "Lunch walk" });
+  await expect(doneBlock).toBeVisible();
+  await expect(doneBlock).toHaveAttribute("data-completed", "true");
+  await expect(doneBlock).toHaveAttribute("aria-label", /^Completed time block: Finish Q4 report/);
+  await expect(standaloneBlock).toBeVisible();
+  await expect(standaloneBlock).not.toHaveAttribute("data-completed", "true");
+
+  // Also check Week view (MultiDayBlock)
+  await page.getByRole("button", { name: "Week", exact: true }).click();
+  await expect(page.locator('[data-time-block][data-completed="true"]').filter({ hasText: "Finish Q4 report" })).toBeVisible();
+  await expect(page.locator('[data-time-block]').filter({ hasText: "Lunch walk" })).not.toHaveAttribute("data-completed", "true");
+});

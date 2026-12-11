@@ -982,7 +982,7 @@ test("calendar marks time blocks of completed tasks as done while leaving standa
   await expect(standaloneBlock).not.toHaveAttribute("data-completed", "true");
 
   // Also check Week view (MultiDayBlock)
-  await page.getByRole("button", { name: "Week", exact: true }).click();
+  await page.getByRole("tab", { name: "Week", exact: true }).click();
   await expect(page.locator('[data-time-block][data-completed="true"]').filter({ hasText: "Finish Q4 report" })).toBeVisible();
   await expect(page.locator('[data-time-block]').filter({ hasText: "Lunch walk" })).not.toHaveAttribute("data-completed", "true");
 });

@@ -1,4 +1,5 @@
 import * as React from "react";
+import { useTranslation } from "react-i18next";
 import { useSortable } from "@dnd-kit/sortable";
 import { CSS } from "@dnd-kit/utilities";
 import { X, GripVertical, Check } from "lucide-react";
@@ -34,6 +35,7 @@ export function SortableSubtaskItem({
   onDelete,
   onUpdate,
 }: SortableSubtaskItemProps) {
+  const { t } = useTranslation();
   const { setHoveredSubtaskId } = useHoveredTask();
   const size = useSubtaskStyles();
   // The large rows (task modal, focus mode) carry times and a timer.
@@ -101,7 +103,7 @@ export function SortableSubtaskItem({
       ref={setActivatorNodeRef}
       {...attributes}
       {...listeners}
-      aria-label={`Reorder subtask: ${subtask.title}`}
+      aria-label={t("subtask.reorderAria", { title: subtask.title })}
       data-escape-local={isDragging || undefined}
       className={cn(
         "absolute -left-4 top-1.5 hidden h-5 w-4 items-center justify-center rounded sm:flex",
@@ -158,7 +160,7 @@ export function SortableSubtaskItem({
           onBlur={handleSave}
           onKeyDown={handleKeyDown}
           data-escape-local="true"
-          aria-label={`Edit subtask: ${subtask.title}`}
+          aria-label={t("subtask.editAria", { title: subtask.title })}
           className={cn(
             "min-w-0 flex-1 border-none bg-transparent p-0 outline-hidden focus:ring-0",
             size.text,
@@ -168,7 +170,7 @@ export function SortableSubtaskItem({
       ) : (
         <button
           type="button"
-          aria-label={`Edit subtask: ${subtask.title}`}
+          aria-label={t("subtask.editAria", { title: subtask.title })}
           ref={(button) => {
             if (button && returnFocus.current) {
               returnFocus.current = false;
@@ -202,7 +204,7 @@ export function SortableSubtaskItem({
       {!compactTiming && (
         <button
           type="button"
-          aria-label={`Delete subtask: ${subtask.title}`}
+          aria-label={t("subtask.deleteAria", { title: subtask.title })}
           onClick={onDelete}
           className={cn(
             "-my-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded text-muted-foreground/60",

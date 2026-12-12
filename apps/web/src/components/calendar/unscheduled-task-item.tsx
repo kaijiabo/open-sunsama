@@ -1,4 +1,5 @@
 import * as React from "react";
+import { useTranslation } from "react-i18next";
 import { Clock, GripVertical } from "lucide-react";
 import type { Task } from "@open-sunsama/types";
 import { cn, formatDuration, stripHtmlTags } from "@/lib/utils";
@@ -19,6 +20,7 @@ export function UnscheduledTaskItem({
   onClick,
   isMobile = false,
 }: UnscheduledTaskItemProps) {
+  const { t } = useTranslation();
   const [isDragging, setIsDragging] = React.useState(false);
 
   const handleMouseDown = (e: React.MouseEvent) => {
@@ -56,7 +58,7 @@ export function UnscheduledTaskItem({
       onClick={onClick}
       role="button"
       tabIndex={0}
-      aria-label={`Task: ${task.title}`}
+      aria-label={t("calendar.unscheduled.taskAria", { title: task.title })}
     >
       {/* Drag handle indicator - always visible on mobile */}
       <div

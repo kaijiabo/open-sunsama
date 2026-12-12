@@ -5,6 +5,7 @@ import type {
   UpdateSubtaskInput,
 } from "@open-sunsama/types";
 import { getApi } from "@/lib/api";
+import i18n from "@/i18n";
 import { toast } from "@/hooks/use-toast";
 import { useUndoRedo } from "@/hooks/useUndoRedo";
 import { subtaskKeys } from "@/lib/query-keys";
@@ -62,8 +63,8 @@ export function useCreateSubtask() {
       }
       toast({
         variant: "destructive",
-        title: "Failed to create subtask",
-        description: error instanceof Error ? error.message : "Unknown error",
+        title: i18n.t("subtask.error.create"),
+        description: error instanceof Error ? error.message : i18n.t("task.error.unknown"),
       });
     },
     onSuccess: (newSubtask, { taskId }, context) => {
@@ -136,8 +137,8 @@ export function useUpdateSubtask() {
       }
       toast({
         variant: "destructive",
-        title: "Failed to update subtask",
-        description: error instanceof Error ? error.message : "Unknown error",
+        title: i18n.t("subtask.error.update"),
+        description: error instanceof Error ? error.message : i18n.t("task.error.unknown"),
       });
     },
     onSuccess: (updatedSubtask, { taskId, subtaskId, data }, context) => {
@@ -159,7 +160,7 @@ export function useUpdateSubtask() {
         const nextCompleted = data.completed;
         try {
           record({
-            label: nextCompleted ? "Complete subtask" : "Uncomplete subtask",
+            label: nextCompleted ? i18n.t("subtask.undo.complete") : i18n.t("subtask.undo.uncomplete"),
             undo: async () => {
               await getApi().subtasks.update(taskId, subtaskId, {
                 completed: prevCompleted,
@@ -220,8 +221,8 @@ export function useDeleteSubtask() {
       }
       toast({
         variant: "destructive",
-        title: "Failed to delete subtask",
-        description: error instanceof Error ? error.message : "Unknown error",
+        title: i18n.t("subtask.error.delete"),
+        description: error instanceof Error ? error.message : i18n.t("task.error.unknown"),
       });
     },
   });
@@ -272,8 +273,8 @@ export function useReorderSubtasks() {
       }
       toast({
         variant: "destructive",
-        title: "Failed to reorder subtasks",
-        description: error instanceof Error ? error.message : "Unknown error",
+        title: i18n.t("subtask.error.reorder"),
+        description: error instanceof Error ? error.message : i18n.t("task.error.unknown"),
       });
     },
     onSuccess: (subtasks, { taskId }) => {

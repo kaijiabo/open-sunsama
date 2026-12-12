@@ -1,4 +1,5 @@
 import * as React from "react";
+import { useTranslation } from "react-i18next";
 import { format, addDays, subDays, isToday } from "date-fns";
 import { Inbox, Menu, Plus } from "lucide-react";
 import { useSearch } from "@tanstack/react-router";
@@ -17,6 +18,7 @@ import {
   arrayMove,
 } from "@dnd-kit/sortable";
 import { cn, formatDuration } from "@/lib/utils";
+import { getDateLocale } from "@/lib/date-locale";
 import { ViewSearch } from "@/components/ui";
 import {
   parseSortOption,
@@ -67,6 +69,7 @@ export function MobileTaskListView({
   // param — clearing the param via navigate would remount this view and
   // reset the state, so we just leave it.
   const { backlog } = useSearch({ strict: false }) as { backlog?: string };
+  const { t } = useTranslation();
 
   const [selectedTask, setSelectedTask] = React.useState<Task | null>(null);
   const [isAddModalOpen, setIsAddModalOpen] = React.useState(false);
@@ -236,7 +239,7 @@ export function MobileTaskListView({
             <SheetTrigger asChild>
               <button
                 className="-ml-1 flex h-9 w-9 shrink-0 items-center justify-center rounded-lg transition-colors active:bg-muted/50"
-                aria-label="Open backlog"
+                aria-label={t("mobile.tasks.openBacklog")}
               >
                 <Menu className="h-5 w-5 text-muted-foreground" />
               </button>
@@ -251,7 +254,7 @@ export function MobileTaskListView({
             <ViewSearch
               value={searchQuery}
               onChange={setSearchQuery}
-              placeholder="Search tasks…"
+              placeholder={t("mobile.tasks.searchPlaceholder")}
             />
             {!searchQuery && viewMode && onViewModeChange && onSortChange && (
               <MobileViewControls
@@ -305,11 +308,15 @@ export function MobileTaskListView({
             </div>
             <h2 className="text-lg font-medium text-muted-foreground mb-1">
               {isToday(currentDate)
-                ? "No tasks for today"
-                : `No tasks for ${format(currentDate, "EEEE, MMM d")}`}
+                ? t("mobile.tasks.noTasksToday")
+                : t("mobile.tasks.noTasksFor", {
+                    date: format(currentDate, "EEEE, MMM d", {
+                      locale: getDateLocale(),
+                    }),
+                  })}
             </h2>
             <p className="text-sm text-muted-foreground/70">
-              Tap the + button to add your first task
+              {t("mobile.tasks.emptyHint")}
             </p>
           </div>
         ) : (
@@ -339,7 +346,7 @@ export function MobileTaskListView({
               <div className="pt-2">
                 <div className="px-4 py-2">
                   <p className="text-xs font-medium text-muted-foreground uppercase tracking-wide">
-                    Completed ({completedTasks.length})
+                    {t("shell.backlog.completed", { count: completedTasks.length })}
                   </p>
                 </div>
                 {completedTasks.map((task) => (
@@ -366,7 +373,7 @@ export function MobileTaskListView({
           "active:scale-95 transition-transform",
           "lg:hidden" // Hide on desktop
         )}
-        aria-label="Add task"
+        aria-label={t("mobile.tasks.addTask")}
       >
         <Plus className="h-6 w-6" />
       </button>
@@ -393,6 +400,7 @@ export function MobileTaskListView({
 
 // --- MobileBacklogSidebar ---
 function MobileBacklogSidebar() {
+  const { t } = useTranslation();
   const { data: tasks, isLoading } = useTasks({ backlog: true, limit: 500 });
   const [selectedTask, setSelectedTask] = React.useState<Task | null>(null);
 
@@ -413,7 +421,7 @@ function MobileBacklogSidebar() {
         <div className="flex items-center justify-between border-b border-border/40 px-4 py-3">
           <div className="flex items-center gap-2">
             <Inbox className="h-4 w-4 text-muted-foreground" />
-            <span className="text-sm font-medium">Backlog</span>
+            <span className="text-sm font-medium">{t("shell.backlog.title")}</span>
             {pendingBacklogTasks.length > 0 && (
               <span className="text-xs text-muted-foreground">
                 {pendingBacklogTasks.length}
@@ -432,9 +440,11 @@ function MobileBacklogSidebar() {
             </div>
           ) : pendingBacklogTasks.length === 0 && completedBacklogTasks.length === 0 ? (
             <div className="flex flex-col items-center justify-center py-12 text-center">
-              <p className="text-sm text-muted-foreground">No unscheduled tasks</p>
+              <p className="text-sm text-muted-foreground">
+                {t("shell.backlog.empty")}
+              </p>
               <p className="text-xs text-muted-foreground/70 mt-1">
-                Tasks without a date appear here
+                {t("mobile.tasks.backlogEmptyHint")}
               </p>
             </div>
           ) : (
@@ -459,7 +469,7 @@ function MobileBacklogSidebar() {
               {completedBacklogTasks.length > 0 && (
                 <div className="pt-3 mt-3 border-t border-border/40">
                   <p className="text-xs font-medium text-muted-foreground mb-2 px-1">
-                    Completed ({completedBacklogTasks.length})
+                    {t("shell.backlog.completed", { count: completedBacklogTasks.length })}
                   </p>
                   {completedBacklogTasks.map((task) => (
                     <button

@@ -1,4 +1,5 @@
-import { afterEach, describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import i18n from "@/i18n";
 import {
   detectUses24HourClock,
   formatClockTime,
@@ -7,6 +8,12 @@ import {
 } from "./time-format";
 
 const AFTERNOON = new Date(2026, 10, 20, 15, 5);
+
+// The clock output uses the active date locale, so pin English rather than
+// inheriting the host machine's language.
+beforeEach(async () => {
+  await i18n.changeLanguage("en");
+});
 
 afterEach(() => setUses24HourClock(null));
 

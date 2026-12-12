@@ -1,4 +1,5 @@
 import * as React from "react";
+import { useTranslation } from "react-i18next";
 import { Link } from "@tanstack/react-router";
 import {
   Inbox,
@@ -131,6 +132,7 @@ function MenuSectionComponent({ section, isLast }: MenuSectionComponentProps) {
  * Only includes features that actually exist in the app
  */
 export function MobileMoreMenu({ onLogout }: MobileMoreMenuProps) {
+  const { t } = useTranslation();
   const { logout } = useAuth();
   // Phones have no ⌘K, so the palette needs a visible entry point.
   const { openSearch } = useSearch();
@@ -146,18 +148,18 @@ export function MobileMoreMenu({ onLogout }: MobileMoreMenuProps) {
   // matching sheet directly on mobile — no intermediate settings list).
   const menuSections: MenuSection[] = React.useMemo(() => [
     {
-      title: "Work",
+      title: t("mobile.more.work"),
       items: [
         {
           id: "search",
           icon: Search,
-          label: "Search tasks, ideas, events",
+          label: t("mobile.more.search"),
           onClick: openSearch,
         },
         {
           id: "backlog",
           icon: Inbox,
-          label: "Backlog",
+          label: t("shell.backlog.title"),
           href: "/app/tasks?backlog=1",
         },
         ...(showInstall
@@ -165,7 +167,7 @@ export function MobileMoreMenu({ onLogout }: MobileMoreMenuProps) {
               {
                 id: "install",
                 icon: Smartphone,
-                label: "Add to Home Screen",
+                label: t("mobile.more.addToHome"),
                 onClick: () => setInstallOpen(true),
               },
             ]
@@ -173,48 +175,48 @@ export function MobileMoreMenu({ onLogout }: MobileMoreMenuProps) {
       ],
     },
     {
-      title: "Settings",
+      title: t("navigation.settings"),
       items: [
         {
           id: "profile",
           icon: User,
-          label: "Profile",
+          label: t("navigation.profile"),
           href: "/app/settings?tab=profile",
         },
         {
           id: "security",
           icon: Lock,
-          label: "Security",
+          label: t("settings.tabs.security"),
           href: "/app/settings?tab=security",
         },
         {
           id: "appearance",
           icon: Palette,
-          label: "Appearance",
+          label: t("settings.tabs.appearance"),
           href: "/app/settings?tab=appearance",
         },
         {
           id: "tasks",
           icon: ListTodo,
-          label: "Task defaults",
+          label: t("mobile.more.taskDefaults"),
           href: "/app/settings?tab=tasks",
         },
         {
           id: "routines",
           icon: Repeat,
-          label: "Routines",
+          label: t("navigation.routines"),
           href: "/app/settings?tab=routines",
         },
         {
           id: "calendars",
           icon: CalendarDays,
-          label: "Calendars",
+          label: t("settings.tabs.calendars"),
           href: "/app/settings?tab=calendars",
         },
         {
           id: "notifications",
           icon: Bell,
-          label: "Notifications",
+          label: t("settings.tabs.notifications"),
           href: "/app/settings?tab=notifications",
         },
         {
@@ -222,30 +224,30 @@ export function MobileMoreMenu({ onLogout }: MobileMoreMenuProps) {
           // falls back to the Profile tab.
           id: "api",
           icon: Key,
-          label: "API Keys",
+          label: t("settings.tabs.api"),
           href: "/app/settings?tab=api",
         },
         {
           id: "mcp",
           icon: Terminal,
-          label: "MCP",
+          label: t("settings.tabs.mcp"),
           href: "/app/settings?tab=mcp",
         },
       ],
     },
     {
-      title: "Account",
+      title: t("mobile.more.account"),
       items: [
         {
           id: "logout",
           icon: LogOut,
-          label: "Log out",
+          label: t("shell.header.logout"),
           onClick: handleLogout,
           destructive: true,
         },
       ],
     },
-  ], [handleLogout, openSearch, showInstall]);
+  ], [handleLogout, openSearch, showInstall, t]);
 
   return (
     // Definite height so the list scrolls internally and the "More" header
@@ -254,7 +256,7 @@ export function MobileMoreMenu({ onLogout }: MobileMoreMenuProps) {
     <div className="flex h-full flex-col overflow-hidden bg-background">
       {/* Header */}
       <div className="shrink-0 px-4 py-4 border-b border-border/40">
-        <h1 className="text-xl font-semibold">More</h1>
+        <h1 className="text-xl font-semibold">{t("navigation.more")}</h1>
       </div>
 
       {/* Scrollable content */}

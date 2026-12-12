@@ -1,5 +1,6 @@
 import { IdeasPlannerTray } from "@/components/ideas/ideas-planner-tray";
 import * as React from "react";
+import { useTranslation } from "react-i18next";
 import { Link } from "@tanstack/react-router";
 import {
   CalendarDays,
@@ -53,6 +54,7 @@ export function RightPanel({
   calendar?: React.ReactNode;
   backlog: React.ReactNode;
 }) {
+  const { t } = useTranslation();
   const [saved, setState] = React.useState(readState);
   // Without a calendar here, only the backlog can open.
   const state =
@@ -114,11 +116,11 @@ export function RightPanel({
 
         {/* Rail */}
         <nav
-          aria-label="Right panel"
+          aria-label={t("board.rightPanel.title")}
           className="flex h-full w-12 flex-col items-center gap-1 border-l border-border/40 py-2"
         >
           <RailButton
-            label={state.open ? "Collapse right panel" : "Expand right panel"}
+            label={state.open ? t("board.rightPanel.collapse") : t("board.rightPanel.expand")}
             shortcut=">"
             onClick={toggle}
           >
@@ -130,7 +132,7 @@ export function RightPanel({
           </RailButton>
           {calendar !== undefined && (
             <RailButton
-              label="Calendar"
+              label={t("board.rightPanel.calendar")}
               active={state.open && state.tab === "calendar"}
               onClick={() => selectTab("calendar")}
             >
@@ -138,7 +140,7 @@ export function RightPanel({
             </RailButton>
           )}
           <RailButton
-            label="Backlog"
+            label={t("board.rightPanel.backlog")}
             active={state.open && state.tab === "backlog"}
             onClick={() => selectTab("backlog")}
             badge={backlogCount}
@@ -146,7 +148,7 @@ export function RightPanel({
             <Inbox className="h-4 w-4" />
           </RailButton>
           <RailButton
-            label="Ideas"
+            label={t("board.rightPanel.ideas")}
             active={state.open && state.tab === "ideas"}
             onClick={() => selectTab("ideas")}
           >
@@ -158,13 +160,13 @@ export function RightPanel({
               <Link
                 to="/app/settings"
                 search={{ tab: "calendars" } as never}
-                aria-label="Connect a calendar"
+                aria-label={t("board.rightPanel.connectCalendar")}
                 className="flex h-9 w-9 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
               >
                 <Plus className="h-4 w-4" />
               </Link>
             </TooltipTrigger>
-            <TooltipContent side="left">Connect a calendar</TooltipContent>
+            <TooltipContent side="left">{t("board.rightPanel.connectCalendar")}</TooltipContent>
           </Tooltip>
         </nav>
       </div>

@@ -8,6 +8,7 @@
  */
 
 import * as React from "react";
+import { useTranslation } from "react-i18next";
 import { RefreshCw } from "lucide-react";
 import { isDesktop } from "@/lib/desktop";
 import {
@@ -19,6 +20,7 @@ import { toast } from "@/hooks/use-toast";
 import { DropdownMenuItem, ToastAction } from "@/components/ui";
 
 export function DesktopUpdateMenuItem() {
+  const { t } = useTranslation();
   const [version, setVersion] = React.useState<string | null>(null);
   const [checking, setChecking] = React.useState(false);
 
@@ -40,33 +42,33 @@ export function DesktopUpdateMenuItem() {
 
       if (update) {
         toast({
-          title: `Version ${update.version} available`,
-          description: "A new version of Open Sunsama is ready to install.",
+          title: t("update.menu.versionAvailable", { version: update.version }),
+          description: t("update.menu.readyToInstall"),
           action: (
             <ToastAction
-              altText="Update now"
+              altText={t("update.menu.updateNow")}
               onClick={() => {
                 void handleInstall(update.version);
               }}
             >
-              Update now
+              {t("update.menu.updateNow")}
             </ToastAction>
           ),
         });
       } else {
         toast({
-          title: "You're up to date",
+          title: t("update.menu.upToDate"),
           description: version
-            ? `Open Sunsama ${version} is the latest version.`
-            : "You're on the latest version.",
+            ? t("update.menu.latestVersion", { version })
+            : t("update.menu.onLatestVersion"),
         });
       }
     } catch (err) {
       toast({
         variant: "destructive",
-        title: "Couldn't check for updates",
+        title: t("update.menu.checkFailed"),
         description:
-          err instanceof Error ? err.message : String(err || "Please try again later."),
+          err instanceof Error ? err.message : String(err || t("update.menu.tryAgainLater")),
       });
     } finally {
       setChecking(false);
@@ -75,8 +77,8 @@ export function DesktopUpdateMenuItem() {
 
   const handleInstall = async (nextVersion: string) => {
     const { id, update, dismiss } = toast({
-      title: `Installing ${nextVersion}…`,
-      description: "Downloading update. The app will restart when ready.",
+      title: t("update.menu.installing", { version: nextVersion }),
+      description: t("update.menu.downloadingRestart"),
       duration: Infinity,
     });
 
@@ -88,9 +90,9 @@ export function DesktopUpdateMenuItem() {
       update({
         id,
         variant: "destructive",
-        title: "Update failed",
+        title: t("update.menu.failed"),
         description:
-          err instanceof Error ? err.message : String(err || "Please try again later."),
+          err instanceof Error ? err.message : String(err || t("update.menu.tryAgainLater")),
       });
     }
   };
@@ -105,7 +107,7 @@ export function DesktopUpdateMenuItem() {
       <RefreshCw
         className={`mr-2 h-3.5 w-3.5 ${checking ? "animate-spin" : ""}`}
       />
-      <span className="flex-1">Check for updates</span>
+      <span className="flex-1">{t("update.menu.checkForUpdates")}</span>
       {version && (
         <span className="ml-2 text-[11px] text-muted-foreground tabular-nums">
           {version}

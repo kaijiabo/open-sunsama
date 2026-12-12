@@ -1,4 +1,5 @@
 import * as React from "react";
+import { useTranslation } from "react-i18next";
 import { useSearch } from "@tanstack/react-router";
 import {
   Lightbulb,
@@ -34,6 +35,7 @@ import { AddIdeaModal } from "@/components/ideas/add-idea-modal";
 const ACTIVE_BOARD_KEY = "open-sunsama-ideas-active-board";
 
 export default function IdeasPage() {
+  const { t } = useTranslation();
   const { data: boards, isLoading } = useIdeaBoards();
   const [activeBoardId, setActiveBoardId] = React.useState<string | null>(() =>
     typeof window === "undefined"
@@ -120,14 +122,15 @@ export default function IdeasPage() {
           <div className="grid h-12 w-12 place-items-center rounded-xl bg-muted text-muted-foreground">
             <LayoutGrid className="h-6 w-6" />
           </div>
-          <h2 className="text-base font-semibold">Your idea boards live here</h2>
+          <h2 className="text-base font-semibold">
+            {t("ideas.page.emptyTitle")}
+          </h2>
           <p className="max-w-xs text-sm text-muted-foreground">
-            Make a board per kind of thought — startup ideas, movies, someday
-            projects.
+            {t("ideas.page.emptyDescription")}
           </p>
           <Button onClick={() => setNewBoardOpen(true)}>
             <Plus className="mr-1.5 h-4 w-4" />
-            Create your first board
+            {t("ideas.page.createFirstBoard")}
           </Button>
         </div>
         <BoardDialog
@@ -162,7 +165,7 @@ export default function IdeasPage() {
             <SheetTrigger asChild>
               <button
                 className="-ml-1.5 flex min-w-0 items-center gap-2 rounded-md px-1.5 py-1 transition-colors hover:bg-muted active:bg-muted lg:hidden"
-                aria-label="Switch board"
+                aria-label={t("ideas.page.switchBoard")}
               >
                 {activeBoard ? (
                   <BoardIcon
@@ -174,14 +177,16 @@ export default function IdeasPage() {
                   <Lightbulb className="h-5 w-5" />
                 )}
                 <span className="min-w-0 truncate text-base font-semibold tracking-tight">
-                  {activeBoard?.name ?? "Boards"}
+                  {activeBoard?.name ?? t("ideas.board.title")}
                 </span>
                 <ChevronDown className="h-4 w-4 shrink-0 text-muted-foreground" />
               </button>
             </SheetTrigger>
             <SheetContent side="left" className="flex w-72 flex-col p-3">
               <SheetHeader className="mb-3 flex-row items-center justify-between space-y-0">
-                <SheetTitle className="text-left">Boards</SheetTitle>
+                <SheetTitle className="text-left">
+                  {t("ideas.board.title")}
+                </SheetTitle>
                 <button
                   onClick={() => {
                     if (boardSearchOpen) {
@@ -191,7 +196,7 @@ export default function IdeasPage() {
                       setBoardSearchOpen(true);
                     }
                   }}
-                  aria-label="Search boards"
+                  aria-label={t("ideas.board.search")}
                   className={cn(
                     "mr-6 flex h-7 w-7 items-center justify-center rounded-md text-muted-foreground hover:bg-muted hover:text-foreground",
                     boardSearchOpen && "bg-muted text-foreground"
@@ -240,7 +245,7 @@ export default function IdeasPage() {
             <ViewSearch
               value={cardQuery}
               onChange={setCardQuery}
-              placeholder="Search ideas…"
+              placeholder={t("ideas.page.searchIdeas")}
             />
           </div>
         </div>

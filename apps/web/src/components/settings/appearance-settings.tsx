@@ -1,32 +1,54 @@
 import * as React from "react";
+import { useTranslation } from "react-i18next";
 import { Monitor, Sun, Moon, Check } from "lucide-react";
 import { useTheme } from "@/hooks/useTheme";
 import { COLOR_THEMES, FONT_OPTIONS, type ThemeMode } from "@/lib/themes";
+import { useAppLanguage } from "@/i18n/useAppLanguage";
+import type { AppLanguage } from "@/i18n";
 import { cn } from "@/lib/utils";
 import { Label } from "@/components/ui";
 
-const THEME_MODES: { id: ThemeMode; label: string; icon: React.ElementType }[] = [
-  { id: "system", label: "System", icon: Monitor },
-  { id: "light", label: "Light", icon: Sun },
-  { id: "dark", label: "Dark", icon: Moon },
+const THEME_MODES: {
+  id: ThemeMode;
+  labelKey: string;
+  icon: React.ElementType;
+}[] = [
+  {
+    id: "system",
+    labelKey: "settings.appearance.themeSystem",
+    icon: Monitor,
+  },
+  { id: "light", labelKey: "settings.appearance.themeLight", icon: Sun },
+  { id: "dark", labelKey: "settings.appearance.themeDark", icon: Moon },
+];
+
+const LANGUAGE_OPTIONS: { id: AppLanguage; labelKey: string }[] = [
+  { id: "zh-CN", labelKey: "languages.zh-CN" },
+  { id: "en", labelKey: "languages.en" },
 ];
 
 export function AppearanceSettings() {
+  const { t } = useTranslation();
+  const { language, changeLanguage } = useAppLanguage();
   const { themeMode, colorTheme, fontFamily, setThemeMode, setColorTheme, setFontFamily, resolvedTheme } = useTheme();
 
   return (
     <div className="space-y-8">
       {/* Header */}
       <div>
-        <h2 className="text-lg font-semibold">Appearance</h2>
+        <h2 className="text-lg font-semibold">
+          {t("settings.appearance.title")}
+        </h2>
         <p className="text-sm text-muted-foreground mt-1">
-          Customize the look and feel of your workspace
+          {t("settings.appearance.description")}
         </p>
       </div>
 
       {/* Theme Mode - Segmented Control */}
       <div className="space-y-3">
-        <Label className="text-sm font-medium">Theme</Label>
+        <Label className="text-sm font-medium">
+          {t("settings.appearance.theme")}
+        </Label>
         <div className="inline-flex items-center rounded-lg border border-border bg-muted/30 p-1">
           {THEME_MODES.map((mode) => {
             const Icon = mode.icon;
@@ -43,7 +65,7 @@ export function AppearanceSettings() {
                 )}
               >
                 <Icon className="h-4 w-4" />
-                <span className="hidden sm:inline">{mode.label}</span>
+                <span className="hidden sm:inline">{t(mode.labelKey)}</span>
               </button>
             );
           })}
@@ -52,7 +74,9 @@ export function AppearanceSettings() {
 
       {/* Color Themes - Grid Picker */}
       <div className="space-y-3">
-        <Label className="text-sm font-medium">Accent Color</Label>
+        <Label className="text-sm font-medium">
+          {t("settings.appearance.accentColor")}
+        </Label>
         <div className="grid grid-cols-4 gap-3">
           {COLOR_THEMES.map((theme) => {
             const isActive = colorTheme === theme.id;
@@ -91,7 +115,7 @@ export function AppearanceSettings() {
                   "text-xs font-medium",
                   isActive ? "text-foreground" : "text-muted-foreground"
                 )}>
-                  {theme.name}
+                  {t(`settings.themes.${theme.id}.name`)}
                 </span>
               </button>
             );
@@ -101,7 +125,9 @@ export function AppearanceSettings() {
 
       {/* Font Family */}
       <div className="space-y-3">
-        <Label className="text-sm font-medium">Font</Label>
+        <Label className="text-sm font-medium">
+          {t("settings.appearance.font")}
+        </Label>
         <div className="space-y-2">
           {FONT_OPTIONS.map((font) => {
             const isActive = fontFamily === font.id;
@@ -118,19 +144,52 @@ export function AppearanceSettings() {
                 )}
               >
                 <div>
-                  <p 
+                  <p
                     className="text-sm font-medium"
                     style={{ fontFamily: font.fontFamily }}
                   >
-                    {font.name}
+                    {t(`settings.fonts.${font.id}.name`)}
                   </p>
                   <p className="text-xs text-muted-foreground mt-0.5">
-                    {font.description}
+                    {t(`settings.fonts.${font.id}.description`)}
                   </p>
                 </div>
                 {isActive && (
                   <Check className="h-4 w-4 text-primary" />
                 )}
+              </button>
+            );
+          })}
+        </div>
+      </div>
+
+      {/* Language */}
+      <div className="space-y-3">
+        <div>
+          <Label className="text-sm font-medium">
+            {t("settings.appearance.language")}
+          </Label>
+          <p className="text-xs text-muted-foreground mt-1">
+            {t("settings.appearance.languageDescription")}
+          </p>
+        </div>
+        <div className="inline-flex items-center rounded-lg border border-border bg-muted/30 p-1">
+          {LANGUAGE_OPTIONS.map((option) => {
+            const isActive = language === option.id;
+            return (
+              <button
+                key={option.id}
+                onClick={() => changeLanguage(option.id)}
+                aria-pressed={isActive}
+                className={cn(
+                  "inline-flex items-center justify-center gap-1.5 rounded-md px-3 py-1.5 text-sm font-medium transition-all",
+                  isActive
+                    ? "bg-background text-foreground shadow-xs"
+                    : "text-muted-foreground hover:text-foreground"
+                )}
+              >
+                <span>{t(option.labelKey)}</span>
+                {isActive && <Check className="h-4 w-4 text-primary" />}
               </button>
             );
           })}

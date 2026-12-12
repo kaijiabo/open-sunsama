@@ -9,6 +9,7 @@ import {
 } from "@/lib/websocket";
 import { taskKeys, timerKeys } from "@/lib/query-keys";
 import { trackGoal } from "@/lib/analytics";
+import i18n from "@/i18n";
 
 // Re-export so existing `import { timerKeys } from "@/hooks/useTimer"`
 // callers keep working while the canonical source lives in lib/query-keys.
@@ -340,14 +341,14 @@ export function formatTime(seconds: number): string {
  * Format minutes into readable time string
  */
 export function formatMins(mins: number | null): string {
-  if (mins === null || mins === 0) return "No estimate";
+  if (mins === null || mins === 0) return i18n.t("timer.noEstimate");
   const hours = Math.floor(mins / 60);
   const minutes = mins % 60;
   if (hours > 0 && minutes > 0) {
-    return `${hours}h ${minutes}m`;
+    return i18n.t("timer.hoursMinutes", { hours, minutes });
   }
   if (hours > 0) {
-    return `${hours}h`;
+    return i18n.t("timer.hours", { count: hours });
   }
-  return `${minutes}m`;
+  return i18n.t("timer.minutes", { count: minutes });
 }

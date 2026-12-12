@@ -15,6 +15,7 @@ import { isDeclined } from "@/lib/declined-event";
 import { calendarKeys } from "@/lib/query-keys";
 import { isDesktop } from "@/lib/desktop";
 import { trackGoal } from "@/lib/analytics";
+import i18n from "@/i18n";
 
 /**
  * Map a write-back API error into a human-readable {title, description}
@@ -24,34 +25,35 @@ import { trackGoal } from "@/lib/analytics";
  * unknown errors.
  */
 function describeWriteBackError(error: unknown, action: "update" | "delete" | "create"): { title: string; description: string } {
-  const verb = action === "update" ? "updated" : action === "delete" ? "deleted" : "created";
+  const failedKey = `calendar.writeBack.failed.${action}`;
+  const couldntKey = `calendar.writeBack.couldnt.${action}`;
   if (isApiError(error)) {
     if (error.code === "EVENT_OUT_OF_SYNC" || error.code === "CALENDAR_OUT_OF_SYNC") {
       return {
-        title: "Event out of sync",
+        title: i18n.t("calendar.writeBack.outOfSync"),
         description: error.message,
       };
     }
     if (error.code === "PROVIDER_AUTH_FAILED") {
       return {
-        title: "Reconnect your calendar",
+        title: i18n.t("calendar.writeBack.reconnect"),
         description: error.message,
       };
     }
     if (error.code === "PROVIDER_READ_ONLY" || error.code === "CALENDAR_READ_ONLY") {
       return {
-        title: "Read-only calendar",
+        title: i18n.t("calendar.readOnly"),
         description: error.message,
       };
     }
     return {
-      title: `Failed to ${action} event`,
+      title: i18n.t(failedKey),
       description: error.message,
     };
   }
   return {
-    title: `Failed to ${action} event`,
-    description: error instanceof Error ? error.message : `Couldn't be ${verb}.`,
+    title: i18n.t(failedKey),
+    description: error instanceof Error ? error.message : i18n.t(couldntKey),
   };
 }
 
@@ -156,15 +158,16 @@ export function useDisconnectAccount() {
       queryClient.invalidateQueries({ queryKey: calendarKeys.calendars() });
 
       toast({
-        title: "Account disconnected",
-        description: "The calendar account has been removed.",
+        title: i18n.t("calendar.account.disconnected"),
+        description: i18n.t("calendar.account.disconnectedDescription"),
       });
     },
     onError: (error) => {
       toast({
         variant: "destructive",
-        title: "Failed to disconnect account",
-        description: error instanceof Error ? error.message : "Unknown error",
+        title: i18n.t("calendar.account.disconnectFailed"),
+        description:
+          error instanceof Error ? error.message : i18n.t("calendar.unknownError"),
       });
     },
   });
@@ -203,17 +206,20 @@ export function useSyncAccount() {
       queryClient.invalidateQueries({ queryKey: calendarKeys.all });
 
       toast({
-        title: vars.force ? "Reset & re-sync started" : "Sync started",
+        title: vars.force
+          ? i18n.t("calendar.account.resetSyncStarted")
+          : i18n.t("calendar.account.syncStarted"),
         description: vars.force
-          ? "Wiping local events and re-fetching from your provider."
-          : "Calendar sync has been initiated.",
+          ? i18n.t("calendar.account.resetSyncDescription")
+          : i18n.t("calendar.account.syncDescription"),
       });
     },
     onError: (error) => {
       toast({
         variant: "destructive",
-        title: "Failed to start sync",
-        description: error instanceof Error ? error.message : "Unknown error",
+        title: i18n.t("calendar.account.syncFailed"),
+        description:
+          error instanceof Error ? error.message : i18n.t("calendar.unknownError"),
       });
     },
   });
@@ -255,7 +261,7 @@ export function useUpdateCalendar() {
         ) {
           toast({
             variant: "destructive",
-            title: "Read-only calendar",
+            title: i18n.t("calendar.readOnly"),
             description: error.message,
           });
           return;
@@ -263,8 +269,9 @@ export function useUpdateCalendar() {
       }
       toast({
         variant: "destructive",
-        title: "Failed to update calendar",
-        description: error instanceof Error ? error.message : "Unknown error",
+        title: i18n.t("calendar.updateFailed"),
+        description:
+          error instanceof Error ? error.message : i18n.t("calendar.unknownError"),
       });
     },
   });
@@ -291,15 +298,16 @@ export function useConnectICloud() {
       queryClient.invalidateQueries({ queryKey: calendarKeys.calendars() });
 
       toast({
-        title: "iCloud connected",
-        description: "Your iCloud calendar has been connected successfully.",
+        title: i18n.t("calendar.account.icloudConnected"),
+        description: i18n.t("calendar.account.icloudConnectedDescription"),
       });
     },
     onError: (error) => {
       toast({
         variant: "destructive",
-        title: "Failed to connect iCloud",
-        description: error instanceof Error ? error.message : "Unknown error",
+        title: i18n.t("calendar.account.icloudFailed"),
+        description:
+          error instanceof Error ? error.message : i18n.t("calendar.unknownError"),
       });
     },
   });
@@ -569,8 +577,10 @@ export function useRespondToCalendarEvent() {
       }
       toast({
         variant: "destructive",
-        title: "Couldn't send your answer",
-        description: isApiError(error) ? error.message : "Please try again.",
+        title: i18n.t("calendar.rsvp.failed"),
+        description: isApiError(error)
+          ? error.message
+          : i18n.t("calendar.rsvp.tryAgain"),
       });
     },
     onSettled: () => {
@@ -665,8 +675,8 @@ export function useInitiateOAuth() {
         const { invoke } = await import("@tauri-apps/api/core");
         await invoke("plugin:shell|open", { path: authUrl });
         toast({
-          title: "Finish connecting in your browser",
-          description: "Your calendars appear here once you approve access.",
+          title: i18n.t("calendar.account.browserTitle"),
+          description: i18n.t("calendar.account.browserDescription"),
         });
         focusQueryClient = queryClient;
         window.addEventListener("focus", refetchCalendarsOnFocus);
@@ -682,8 +692,9 @@ export function useInitiateOAuth() {
     onError: (error) => {
       toast({
         variant: "destructive",
-        title: "Failed to connect calendar",
-        description: error instanceof Error ? error.message : "Unknown error",
+        title: i18n.t("calendar.account.connectFailed"),
+        description:
+          error instanceof Error ? error.message : i18n.t("calendar.unknownError"),
       });
     },
   });

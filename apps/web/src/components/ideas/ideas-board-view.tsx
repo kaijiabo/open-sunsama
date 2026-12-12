@@ -1,4 +1,5 @@
 import * as React from "react";
+import { useTranslation } from "react-i18next";
 import {
   DndContext,
   DragOverlay,
@@ -48,6 +49,7 @@ export function IdeasBoardView({
   searchQuery = "",
   focusIdeaId,
 }: IdeasBoardViewProps) {
+  const { t } = useTranslation();
   const { data: columns, isLoading: columnsLoading } = useIdeaColumns(boardId);
   const { data: ideas, isLoading: ideasLoading } = useIdeas(boardId);
   const reorderIdeas = useReorderIdeas(boardId);
@@ -246,7 +248,7 @@ export function IdeasBoardView({
     >
       {isFiltering && matchCount === 0 && (
         <p className="px-4 pt-4 text-sm text-muted-foreground">
-          No ideas match “{searchQuery.trim()}”.
+          {t("ideas.boardView.noMatch", { query: searchQuery.trim() })}
         </p>
       )}
 
@@ -286,7 +288,7 @@ export function IdeasBoardView({
                   setAddingColumn(false);
                 }
               }}
-              placeholder="Column name…"
+              placeholder={t("ideas.boardView.columnNamePlaceholder")}
               className="h-8 text-[13px]"
               maxLength={120}
             />
@@ -300,7 +302,7 @@ export function IdeasBoardView({
             )}
           >
             <Plus className="h-4 w-4" />
-            Add column
+            {t("ideas.boardView.addColumn")}
           </button>
         )}
       </div>

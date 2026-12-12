@@ -1,6 +1,8 @@
+mod language;
 mod notifications;
 mod settings;
 
+pub use language::*;
 pub use notifications::*;
 pub use settings::*;
 

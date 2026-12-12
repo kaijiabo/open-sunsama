@@ -1,4 +1,5 @@
 import * as React from "react";
+import { useTranslation } from "react-i18next";
 import {
   X,
   ChevronLeft,
@@ -29,6 +30,7 @@ interface LightboxProps {
  * Full-screen lightbox for previewing images and videos
  */
 export function Lightbox({ items, initialIndex = 0, open, onClose }: LightboxProps) {
+  const { t } = useTranslation();
   const [currentIndex, setCurrentIndex] = React.useState(initialIndex);
   const [zoom, setZoom] = React.useState(1);
   const [isDragging, setIsDragging] = React.useState(false);
@@ -314,7 +316,7 @@ export function Lightbox({ items, initialIndex = 0, open, onClose }: LightboxPro
             autoPlay
             className="max-h-full max-w-full"
           >
-            Your browser does not support the video tag.
+            {t("ui.lightbox.videoUnsupported")}
           </video>
         )}
 
@@ -336,7 +338,7 @@ export function Lightbox({ items, initialIndex = 0, open, onClose }: LightboxPro
             <div className="space-y-1">
               <p className="text-base font-medium">{currentItem.filename}</p>
               <p className="text-sm text-white/50">
-                Preview isn’t available for this file type.
+                {t("ui.lightbox.previewUnavailable")}
               </p>
             </div>
             <div className="flex items-center gap-2">
@@ -346,7 +348,7 @@ export function Lightbox({ items, initialIndex = 0, open, onClose }: LightboxPro
                 className="gap-2"
               >
                 <Download className="h-4 w-4" />
-                Download
+                {t("ui.lightbox.download")}
               </Button>
               <Button
                 variant="outline"
@@ -354,7 +356,7 @@ export function Lightbox({ items, initialIndex = 0, open, onClose }: LightboxPro
                 className="gap-2 border-white/20 bg-transparent text-white hover:bg-white/10 hover:text-white"
               >
                 <ExternalLink className="h-4 w-4" />
-                Open in new tab
+                {t("ui.lightbox.openInNewTab")}
               </Button>
             </div>
           </div>

@@ -11,7 +11,7 @@ export interface ShortcutDefinition {
     alt?: boolean;
     super?: boolean; // Cmd on Mac, Win/Super elsewhere (desktop global shortcuts)
   };
-  description: string;
+  descriptionKey: string;
   category: "navigation" | "task" | "general" | "focus" | "calendar" | "desktop";
 }
 
@@ -45,142 +45,142 @@ export function usePriorityShortcut(enabled: boolean, onChange: (priority: TaskP
 export const SHORTCUTS: Record<string, ShortcutDefinition> = {
   addTask: {
     key: "a",
-    description: "Add new task",
+    descriptionKey: "shortcuts.items.addTask",
     category: "general",
   },
   focusToday: {
     key: " ", // Space
     modifiers: { shift: true },
-    description: "Go to today’s date",
+    descriptionKey: "shortcuts.items.focusToday",
     category: "navigation",
   },
   todayView: {
     key: "T", modifiers: { shift: true },
-    description: "Switch to Today view", category: "navigation",
+    descriptionKey: "shortcuts.items.todayView", category: "navigation",
   },
   boardView: {
     key: "B", modifiers: { shift: true },
-    description: "Switch to Board view", category: "navigation",
+    descriptionKey: "shortcuts.items.boardView", category: "navigation",
   },
   editPriority: {
     key: "0–3", modifiers: { alt: true, shift: true },
-    description: "Set priority while creating or editing a task", category: "task",
+    descriptionKey: "shortcuts.items.editPriority", category: "task",
   },
   completeTask: {
     key: "c",
-    description: "Complete task (while hovering)",
+    descriptionKey: "shortcuts.items.completeTask",
     category: "task",
   },
   nextDay: {
     key: "ArrowRight",
     modifiers: { shift: true },
-    description: "Go to next day",
+    descriptionKey: "shortcuts.items.nextDay",
     category: "navigation",
   },
   previousDay: {
     key: "ArrowLeft",
     modifiers: { shift: true },
-    description: "Go to previous day",
+    descriptionKey: "shortcuts.items.previousDay",
     category: "navigation",
   },
   deleteTask: {
     key: "Backspace",
     modifiers: { cmd: true },
-    description: "Delete task (while hovering)",
+    descriptionKey: "shortcuts.items.deleteTask",
     category: "task",
   },
   editEstimate: {
     key: TIME_EDIT_KEYS.planned,
-    description: "Edit planned time (while hovering)",
+    descriptionKey: "shortcuts.items.editEstimate",
     category: "task",
   },
   moveToTop: {
     key: "ArrowUp",
     modifiers: { alt: true, shift: true },
-    description: "Move task to top",
+    descriptionKey: "shortcuts.items.moveToTop",
     category: "task",
   },
   moveToBottom: {
     key: "ArrowDown",
     modifiers: { alt: true, shift: true },
-    description: "Move task to bottom",
+    descriptionKey: "shortcuts.items.moveToBottom",
     category: "task",
   },
   moveToBacklog: {
     key: "z",
-    description: "Move to backlog (while hovering)",
+    descriptionKey: "shortcuts.items.moveToBacklog",
     category: "task",
   },
   deferToTomorrow: {
     key: "d",
-    description: "Defer to tomorrow (while hovering)",
+    descriptionKey: "shortcuts.items.deferToTomorrow",
     category: "task",
   },
   deferToNextWeek: {
     key: "Z",
     modifiers: { shift: true },
-    description: "Defer to next week (while hovering)",
+    descriptionKey: "shortcuts.items.deferToNextWeek",
     category: "task",
   },
   focus: {
     key: "f",
-    description: "Focus on task (while hovering)",
+    descriptionKey: "shortcuts.items.focus",
     category: "task",
   },
   addToCalendar: {
     key: "x",
-    description: "Add to calendar (while hovering)",
+    descriptionKey: "shortcuts.items.addToCalendar",
     category: "task",
   },
   duplicate: {
     key: "d",
     modifiers: { cmd: true },
-    description: "Duplicate task (while hovering)",
+    descriptionKey: "shortcuts.items.duplicate",
     category: "task",
   },
   hideSubtasks: {
     key: "h",
-    description: "Toggle hide subtasks (while hovering)",
+    descriptionKey: "shortcuts.items.hideSubtasks",
     category: "task",
   },
   showShortcuts: {
     key: "?",
     modifiers: { shift: true },
-    description: "Show keyboard shortcuts",
+    descriptionKey: "shortcuts.items.showShortcuts",
     category: "general",
   },
   search: {
     key: "k",
     modifiers: { cmd: true },
-    description: "Search tasks",
+    descriptionKey: "shortcuts.items.search",
     category: "general",
   },
   undo: {
     key: "z",
     modifiers: { cmd: true },
-    description: "Undo last action",
+    descriptionKey: "shortcuts.items.undo",
     category: "general",
   },
   redo: {
     key: "z",
     modifiers: { cmd: true, shift: true },
-    description: "Redo last action",
+    descriptionKey: "shortcuts.items.redo",
     category: "general",
   },
   // Focus Mode shortcuts
   toggleFocusTimer: {
     key: " ",
-    description: "Start/pause timer",
+    descriptionKey: "shortcuts.items.toggleFocusTimer",
     category: "focus",
   },
   editActualTime: {
     key: TIME_EDIT_KEYS.actual,
-    description: "Edit actual time",
+    descriptionKey: "shortcuts.items.editActualTime",
     category: "focus",
   },
   editPlannedTime: {
     key: TIME_EDIT_KEYS.planned,
-    description: "Edit planned time",
+    descriptionKey: "shortcuts.items.editPlannedTime",
     category: "focus",
   },
   // Calendar view-mode shortcuts (matches Google Calendar's defaults
@@ -192,37 +192,37 @@ export const SHORTCUTS: Record<string, ShortcutDefinition> = {
   // modal can list them.
   calendarDayView: {
     key: "d",
-    description: "Switch to day view",
+    descriptionKey: "shortcuts.items.calendarDayView",
     category: "calendar",
   },
   calendarThreeDayView: {
     key: "x",
-    description: "Switch to 3-day view",
+    descriptionKey: "shortcuts.items.calendarThreeDayView",
     category: "calendar",
   },
   calendarWeekView: {
     key: "w",
-    description: "Switch to week view",
+    descriptionKey: "shortcuts.items.calendarWeekView",
     category: "calendar",
   },
   calendarMonthView: {
     key: "m",
-    description: "Switch to month view",
+    descriptionKey: "shortcuts.items.calendarMonthView",
     category: "calendar",
   },
   calendarToday: {
     key: "t",
-    description: "Jump to today",
+    descriptionKey: "shortcuts.items.calendarToday",
     category: "calendar",
   },
   calendarPrevious: {
     key: "j",
-    description: "Previous range",
+    descriptionKey: "shortcuts.items.calendarPrevious",
     category: "calendar",
   },
   calendarNext: {
     key: "k",
-    description: "Next range",
+    descriptionKey: "shortcuts.items.calendarNext",
     category: "calendar",
   },
   // Desktop app shortcuts. Global ones (super) are registered system-wide in
@@ -232,37 +232,37 @@ export const SHORTCUTS: Record<string, ShortcutDefinition> = {
   desktopQuickAdd: {
     key: "t",
     modifiers: { super: true, shift: true },
-    description: "Add task for today, from any app",
+    descriptionKey: "shortcuts.items.desktopQuickAdd",
     category: "desktop",
   },
   desktopStartFocus: {
     key: "f",
     modifiers: { super: true, shift: true },
-    description: "Focus on current task, from any app",
+    descriptionKey: "shortcuts.items.desktopStartFocus",
     category: "desktop",
   },
   desktopToggleWindow: {
     key: "o",
     modifiers: { super: true, shift: true },
-    description: "Show or hide Open Sunsama",
+    descriptionKey: "shortcuts.items.desktopToggleWindow",
     category: "desktop",
   },
   desktopNewTask: {
     key: "n",
     modifiers: { cmd: true },
-    description: "New task",
+    descriptionKey: "shortcuts.items.desktopNewTask",
     category: "desktop",
   },
   desktopToday: {
     key: "1",
     modifiers: { cmd: true },
-    description: "Go to Today",
+    descriptionKey: "shortcuts.items.desktopToday",
     category: "desktop",
   },
   desktopCalendar: {
     key: "2",
     modifiers: { cmd: true },
-    description: "Go to Calendar",
+    descriptionKey: "shortcuts.items.desktopCalendar",
     category: "desktop",
   },
 };

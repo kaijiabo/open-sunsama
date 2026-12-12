@@ -1,4 +1,5 @@
 import * as React from "react";
+import { useTranslation } from "react-i18next";
 import {
   format,
   differenceInMinutes,
@@ -22,6 +23,7 @@ import {
 } from "@/components/ui";
 import type { LayoutResult } from "./event-layout";
 import { timePattern, timePatternNoPeriod } from "@/lib/time-format";
+import { getDateLocale } from "@/lib/date-locale";
 
 const COLUMN_GAP_PCT = 1; // gap between side-by-side overlapping events
 
@@ -122,6 +124,7 @@ export function ExternalEvent({
   isTouchDragging = false,
   className,
 }: ExternalEventProps) {
+  const { t } = useTranslation();
   const startTime = new Date(event.startTime);
   const endTime = new Date(event.endTime);
   const color = getEventColor(event);
@@ -183,7 +186,8 @@ export function ExternalEvent({
     onResizeStart?.(e, "bottom");
   };
 
-  const calendarName = event.calendar?.name || "External Calendar";
+  const calendarName =
+    event.calendar?.name || t("calendar.externalEvent.calendarFallback");
 
   return (
     <Tooltip delayDuration={300}>
@@ -237,7 +241,13 @@ export function ExternalEvent({
             }}
             role="button"
             tabIndex={0}
-            aria-label={`Calendar event: ${event.title} from ${format(startTime, timePattern())} to ${format(endTime, timePattern())}`}
+            aria-label={t("calendar.externalEvent.aria", {
+              title: event.title,
+              start: format(startTime, timePattern(), {
+                locale: getDateLocale(),
+              }),
+              end: format(endTime, timePattern(), { locale: getDateLocale() }),
+            })}
             onKeyDown={(e) => {
               if (e.key === "Enter" || e.key === " ") {
                 e.stopPropagation();
@@ -250,7 +260,7 @@ export function ExternalEvent({
             {(onResizeStart || onTouchResizeStart) && !continuesFromPriorDay && (
               <div
                 data-resize="top"
-                title="Drag to change start time"
+                title={t("calendar.externalEvent.dragStart")}
                 onMouseDown={onResizeStart ? handleTopResize : undefined}
                 onTouchStart={
                   onTouchResizeStart
@@ -276,7 +286,7 @@ export function ExternalEvent({
             {(onResizeStart || onTouchResizeStart) && !continuesToNextDay && (
               <div
                 data-resize="bottom"
-                title="Drag to change end time"
+                title={t("calendar.externalEvent.dragEnd")}
                 onMouseDown={onResizeStart ? handleBottomResize : undefined}
                 onTouchStart={
                   onTouchResizeStart
@@ -325,7 +335,10 @@ export function ExternalEvent({
               {/* Time range - muted text, hide if too compact */}
               {!isCompact && (
                 <p className="truncate text-xs text-foreground/70">
-                  {format(startTime, timePatternNoPeriod())} - {format(endTime, timePattern())}
+                  {format(startTime, timePatternNoPeriod(), {
+                    locale: getDateLocale(),
+                  })}{" "}
+                  - {format(endTime, timePattern(), { locale: getDateLocale() })}
                 </p>
               )}
 
@@ -342,18 +355,23 @@ export function ExternalEvent({
           <div className="space-y-1">
             <p className="font-medium">{event.title}</p>
             <p className="text-xs text-muted-foreground">
-              {format(startTime, `MMM d, ${timePattern()}`)} -{" "}
+              {format(startTime, `MMM d, ${timePattern()}`, {
+                locale: getDateLocale(),
+              })}{" "}
+              -{" "}
               {isSameDay(startTime, endTime)
-                ? format(endTime, timePattern())
-                : format(endTime, `MMM d, ${timePattern()}`)}
+                ? format(endTime, timePattern(), { locale: getDateLocale() })
+                : format(endTime, `MMM d, ${timePattern()}`, {
+                    locale: getDateLocale(),
+                  })}
             </p>
             {(continuesFromPriorDay || continuesToNextDay) && (
               <p className="text-xs text-muted-foreground/80 italic">
                 {continuesFromPriorDay && continuesToNextDay
-                  ? "Continues across days"
+                  ? t("calendar.externalEvent.continuesAcrossDays")
                   : continuesFromPriorDay
-                    ? "Continues from earlier"
-                    : "Continues tomorrow"}
+                    ? t("calendar.externalEvent.continuesFromEarlier")
+                    : t("calendar.externalEvent.continuesTomorrow")}
               </p>
             )}
             <div className="flex items-center gap-1.5 text-xs text-muted-foreground">
@@ -370,7 +388,9 @@ export function ExternalEvent({
               <p className="text-xs text-muted-foreground">📍 {event.location}</p>
             )}
             {event.htmlLink && (
-              <p className="text-xs text-primary">Click to open in calendar</p>
+              <p className="text-xs text-primary">
+                {t("calendar.externalEvent.clickToOpen")}
+              </p>
             )}
           </div>
         </TooltipContent>
@@ -392,8 +412,10 @@ export function AllDayEvent({
   onClick,
   className,
 }: AllDayEventProps) {
+  const { t } = useTranslation();
   const color = getEventColor(event);
-  const calendarName = event.calendar?.name || "External Calendar";
+  const calendarName =
+    event.calendar?.name || t("calendar.externalEvent.calendarFallback");
 
   const handleClick = (e: React.MouseEvent) => {
     e.stopPropagation();
@@ -432,7 +454,9 @@ export function AllDayEvent({
         <TooltipContent side="bottom">
           <div className="space-y-1">
             <p className="font-medium">{event.title}</p>
-            <p className="text-xs text-muted-foreground">All day event</p>
+            <p className="text-xs text-muted-foreground">
+              {t("calendar.externalEvent.allDayEvent")}
+            </p>
             <div className="flex items-center gap-1.5 text-xs text-muted-foreground">
               <div 
                 className="h-2 w-2 rounded-full" 

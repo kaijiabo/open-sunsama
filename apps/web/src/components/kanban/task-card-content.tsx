@@ -1,4 +1,5 @@
 import * as React from "react";
+import { useTranslation } from "react-i18next";
 import { Check, Clock } from "lucide-react";
 import type {
   Task,
@@ -72,6 +73,7 @@ export function TaskCardContent({
   subtasksHidden,
   onUpdateTask,
 }: TaskCardContentProps) {
+  const { t } = useTranslation();
   const { setHoveredTask } = useHoveredTask();
 
   // "E" while hovering a card opens its planned-time picker.
@@ -162,7 +164,7 @@ export function TaskCardContent({
 
   const timeChip = hasEstimateOnly ? (
     estimatePicker(
-      <WithShortcut label="Planned time" shortcut="editEstimate">
+      <WithShortcut label={t("task.card.plannedTime")} shortcut="editEstimate">
         <button
           type="button"
           onClick={(e) => e.stopPropagation()}
@@ -174,8 +176,8 @@ export function TaskCardContent({
     )
   ) : hasTimeInfo ? (
     estimatePicker(
-      <WithShortcut label="Planned time" shortcut="editEstimate">
-        <button type="button" aria-label="Edit planned time" onClick={(e) => e.stopPropagation()}>
+      <WithShortcut label={t("task.card.plannedTime")} shortcut="editEstimate">
+        <button type="button" aria-label={t("task.card.editPlannedTime")} onClick={(e) => e.stopPropagation()}>
           <TaskTimeBadge task={task} isCompleted={isCompleted}
             className="pointer-events-none shrink-0 bg-black/[0.06] dark:bg-black/30" />
         </button>
@@ -183,11 +185,11 @@ export function TaskCardContent({
     )
   ) : (
     estimatePicker(
-      <WithShortcut label="Planned time" shortcut="editEstimate">
+      <WithShortcut label={t("task.card.plannedTime")} shortcut="editEstimate">
         <button
           type="button"
           onClick={(e) => e.stopPropagation()}
-          aria-label="Set planned time"
+          aria-label={t("task.card.setPlannedTime")}
           className="-mr-1 flex h-5 w-6 shrink-0 items-center justify-center rounded text-muted-foreground/70 opacity-0 transition-opacity hover:bg-muted hover:text-foreground group-hover:opacity-100 data-[state=open]:opacity-100"
         >
           <Clock className="h-3.5 w-3.5" />
@@ -224,7 +226,7 @@ export function TaskCardContent({
       {/* Checkbox, title, and the time on the right: one line to scan. */}
       <div className="flex items-start gap-2.5">
         <WithShortcut
-          label={isCompleted ? "Mark incomplete" : "Complete task"}
+          label={isCompleted ? t("task.card.markIncomplete") : t("task.card.completeTask")}
           shortcut="completeTask"
         >
           <button
@@ -238,7 +240,7 @@ export function TaskCardContent({
             onClick={onToggleComplete}
             role="checkbox"
             aria-checked={isCompleted}
-            aria-label={isCompleted ? "Mark incomplete" : "Complete task"}
+            aria-label={isCompleted ? t("task.card.markIncomplete") : t("task.card.completeTask")}
           >
             <Check className="h-2.5 w-2.5" strokeWidth={3} />
           </button>
@@ -267,8 +269,8 @@ export function TaskCardContent({
               )}
               title={
                 timeIsProjected
-                  ? "Projected start, from the order of the day's list"
-                  : "Blocked on the calendar"
+                  ? t("task.card.projectedStart")
+                  : t("task.card.blockedOnCalendar")
               }
             >
               {formattedTime}
@@ -324,6 +326,7 @@ export function SubtaskChecklistPreview({
   subtasks: Pick<Subtask, "id" | "title" | "completed">[];
   onToggleSubtask?: (subtaskId: string) => void;
 }) {
+  const { t } = useTranslation();
   const [showAll, setShowAll] = React.useState(false);
   // One more row costs the same space as the "+1 more" line, so show it.
   const fold = !showAll && subtasks.length > SUBTASK_PREVIEW + 1;
@@ -374,7 +377,9 @@ export function SubtaskChecklistPreview({
             }}
             className="pl-[1.375rem] text-[11px] text-muted-foreground/70 transition-colors hover:text-foreground"
           >
-            +{subtasks.length - SUBTASK_PREVIEW} more
+            {t("task.card.moreSubtasks", {
+              count: subtasks.length - SUBTASK_PREVIEW,
+            })}
           </button>
         </li>
       )}

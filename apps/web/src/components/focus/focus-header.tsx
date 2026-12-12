@@ -1,4 +1,5 @@
 import * as React from "react";
+import { useTranslation } from "react-i18next";
 import { X, Check } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui";
@@ -25,6 +26,7 @@ export function FocusHeader({
   onToggleComplete,
   onClose,
 }: FocusHeaderProps) {
+  const { t } = useTranslation();
   const [editedTitle, setEditedTitle] = React.useState(title);
   const textareaRef = React.useRef<HTMLTextAreaElement>(null);
 
@@ -63,7 +65,9 @@ export function FocusHeader({
       {/* Top bar with close button */}
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-2">
-          <span className="text-xs font-medium text-muted-foreground/70">Focus</span>
+          <span className="text-xs font-medium text-muted-foreground/70">
+            {t("focus.header.label")}
+          </span>
           <PriorityBadge priority={priority} />
         </div>
         <Button
@@ -73,7 +77,7 @@ export function FocusHeader({
           className="h-7 w-7 text-muted-foreground hover:text-foreground"
         >
           <X className="h-4 w-4" />
-          <span className="sr-only">Close (Esc)</span>
+          <span className="sr-only">{t("focus.header.closeEsc")}</span>
         </Button>
       </div>
 
@@ -104,7 +108,7 @@ export function FocusHeader({
             "flex-1 resize-none overflow-hidden border-none bg-transparent text-xl font-medium leading-tight outline-hidden placeholder:text-muted-foreground/50",
             isCompleted && "line-through text-muted-foreground"
           )}
-          placeholder="Task title..."
+          placeholder={t("focus.header.titlePlaceholder")}
         />
       </div>
     </div>

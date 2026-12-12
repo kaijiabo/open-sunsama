@@ -1,4 +1,6 @@
 import * as React from "react";
+import { useTranslation } from "react-i18next";
+import type { TFunction } from "i18next";
 import {
   Button,
   Card,
@@ -21,27 +23,37 @@ import {
 import { getAutoLaunch, isDesktop, setAutoLaunch } from "@/lib/desktop";
 
 /** Get task reminders status text */
-function getTaskReminderStatus(preferences: { taskRemindersEnabled: boolean; reminderTiming: number } | undefined) {
+function getTaskReminderStatus(
+  preferences: { taskRemindersEnabled: boolean; reminderTiming: number } | undefined,
+  t: TFunction
+) {
   if (!preferences) return "";
-  if (!preferences.taskRemindersEnabled) return "Disabled";
+  if (!preferences.taskRemindersEnabled)
+    return t("settings.notifications.status.disabled");
   const timing = preferences.reminderTiming;
-  if (timing === 60) return "1 hour before";
-  if (timing === 120) return "2 hours before";
-  return `${timing} min before`;
+  if (timing === 60) return t("settings.notifications.status.oneHourBefore");
+  if (timing === 120) return t("settings.notifications.status.twoHoursBefore");
+  return t("settings.notifications.status.minutesBefore", { count: timing });
 }
 
 /** Get email status text */
-function getEmailStatus(preferences: { emailNotificationsEnabled: boolean; dailySummaryEnabled: boolean } | undefined) {
+function getEmailStatus(
+  preferences: { emailNotificationsEnabled: boolean; dailySummaryEnabled: boolean } | undefined,
+  t: TFunction
+) {
   if (!preferences) return "";
-  if (!preferences.emailNotificationsEnabled) return "Disabled";
-  if (preferences.dailySummaryEnabled) return "Daily summary";
-  return "Enabled";
+  if (!preferences.emailNotificationsEnabled)
+    return t("settings.notifications.status.disabled");
+  if (preferences.dailySummaryEnabled)
+    return t("settings.notifications.status.dailySummary");
+  return t("settings.notifications.status.enabled");
 }
 
 /**
  * Notification settings component for managing notification preferences
  */
 export function NotificationSettings() {
+  const { t } = useTranslation();
   const { data: preferences, isLoading, error } = useNotificationPreferences();
   const updatePreferences = useUpdateNotificationPreferences();
   const [taskReminderDialogOpen, setTaskReminderDialogOpen] = React.useState(false);
@@ -58,17 +70,31 @@ export function NotificationSettings() {
 
   const handleTaskReminderSave = async (taskRemindersEnabled: boolean, reminderTiming: number) => {
     await updatePreferences.mutateAsync({ taskRemindersEnabled, reminderTiming });
-    toast({ title: "Task reminders updated", description: "Your task reminder settings have been saved." });
+    toast({
+      title: t("settings.notifications.toasts.taskRemindersUpdatedTitle"),
+      description: t(
+        "settings.notifications.toasts.taskRemindersUpdatedDescription"
+      ),
+    });
   };
 
   const handleEmailSave = async (emailNotificationsEnabled: boolean, dailySummaryEnabled: boolean) => {
     await updatePreferences.mutateAsync({ emailNotificationsEnabled, dailySummaryEnabled });
-    toast({ title: "Email notifications updated", description: "Your email notification settings have been saved." });
+    toast({
+      title: t("settings.notifications.toasts.emailUpdatedTitle"),
+      description: t("settings.notifications.toasts.emailUpdatedDescription"),
+    });
   };
 
   const handlePushToggle = async () => {
     if (!permissionStatus.supported) {
-      toast({ variant: "destructive", title: "Not supported", description: "Browser notifications are not supported in this browser." });
+      toast({
+        variant: "destructive",
+        title: t("settings.notifications.toasts.notSupportedTitle"),
+        description: t(
+          "settings.notifications.toasts.notSupportedDescription"
+        ),
+      });
       return;
     }
     const currentEnabled = preferences?.pushNotificationsEnabled ?? false;
@@ -78,13 +104,29 @@ export function NotificationSettings() {
         const permission = await requestNotificationPermission();
         if (permission === "granted") {
           await updatePreferences.mutateAsync({ pushNotificationsEnabled: true });
-          toast({ title: "Browser notifications enabled", description: "You will now receive browser notifications." });
+          toast({
+            title: t("settings.notifications.toasts.browserEnabledTitle"),
+            description: t(
+              "settings.notifications.toasts.browserEnabledDescription"
+            ),
+          });
         } else if (permission === "denied") {
-          toast({ variant: "destructive", title: "Permission denied", description: "Please enable notifications in your browser settings." });
+          toast({
+            variant: "destructive",
+            title: t("settings.notifications.toasts.permissionDeniedTitle"),
+            description: t(
+              "settings.notifications.toasts.permissionDeniedDescription"
+            ),
+          });
         }
       } else {
         await updatePreferences.mutateAsync({ pushNotificationsEnabled: false });
-        toast({ title: "Browser notifications disabled", description: "You will no longer receive browser notifications." });
+        toast({
+          title: t("settings.notifications.toasts.browserDisabledTitle"),
+          description: t(
+            "settings.notifications.toasts.browserDisabledDescription"
+          ),
+        });
       }
     } finally {
       setPushLoading(false);
@@ -97,16 +139,20 @@ export function NotificationSettings() {
       if (await setAutoLaunch(enabled)) {
         setAutoLaunchState(enabled);
         toast({
-          title: enabled ? "Launch at login enabled" : "Launch at login disabled",
+          title: enabled
+            ? t("settings.notifications.toasts.launchEnabledTitle")
+            : t("settings.notifications.toasts.launchDisabledTitle"),
           description: enabled
-            ? "Open Sunsama will start minimized when you sign in."
-            : "Open Sunsama will no longer start when you sign in.",
+            ? t("settings.notifications.toasts.launchEnabledDescription")
+            : t("settings.notifications.toasts.launchDisabledDescription"),
         });
       } else {
         toast({
           variant: "destructive",
-          title: "Could not update launch setting",
-          description: "Please try again.",
+          title: t("settings.notifications.toasts.launchFailedTitle"),
+          description: t(
+            "settings.notifications.toasts.launchFailedDescription"
+          ),
         });
       }
     } finally {
@@ -118,14 +164,20 @@ export function NotificationSettings() {
     return (
       <Card>
         <CardHeader>
-          <CardTitle>Notifications</CardTitle>
-          <CardDescription>Configure how you receive notifications</CardDescription>
+          <CardTitle>{t("settings.notifications.title")}</CardTitle>
+          <CardDescription>
+            {t("settings.notifications.description")}
+          </CardDescription>
         </CardHeader>
         <CardContent>
           <div className="text-center py-4">
-            <p className="text-destructive text-[13px]">Failed to load notification preferences</p>
+            <p className="text-destructive text-[13px]">
+              {t("settings.notifications.loadFailed")}
+            </p>
             <p className="text-xs text-muted-foreground mt-1">
-              {error instanceof Error ? error.message : "Unknown error"}
+              {error instanceof Error
+                ? error.message
+                : t("settings.notifications.unknownError")}
             </p>
           </div>
         </CardContent>
@@ -137,53 +189,79 @@ export function NotificationSettings() {
     <>
       <Card>
         <CardHeader>
-          <CardTitle>Notifications</CardTitle>
-          <CardDescription>Configure how you receive notifications</CardDescription>
+          <CardTitle>{t("settings.notifications.title")}</CardTitle>
+          <CardDescription>
+            {t("settings.notifications.description")}
+          </CardDescription>
         </CardHeader>
         <CardContent>
           <div className="space-y-3">
             {/* Task Reminders */}
             <div className="flex items-center justify-between gap-4">
               <div className="flex-1 min-w-0">
-                <p className="text-[13px] font-medium">Task Reminders</p>
-                <p className="text-xs text-muted-foreground">Get notified before scheduled tasks</p>
+                <p className="text-[13px] font-medium">
+                  {t("settings.notifications.taskReminders.title")}
+                </p>
+                <p className="text-xs text-muted-foreground">
+                  {t("settings.notifications.taskReminders.description")}
+                </p>
                 {isLoading ? (
                   <Skeleton className="h-3 w-20 mt-1" />
                 ) : (
-                  <p className="text-[10px] text-muted-foreground mt-0.5">Status: {getTaskReminderStatus(preferences)}</p>
+                  <p className="text-[10px] text-muted-foreground mt-0.5">
+                    {t("settings.notifications.statusLabel", {
+                      status: getTaskReminderStatus(preferences, t),
+                    })}
+                  </p>
                 )}
               </div>
               <Button variant="outline" size="sm" onClick={() => setTaskReminderDialogOpen(true)} disabled={isLoading}>
-                Configure
+                {t("settings.notifications.configure")}
               </Button>
             </div>
             <Separator />
             {/* Email Notifications */}
             <div className="flex items-center justify-between gap-4">
               <div className="flex-1 min-w-0">
-                <p className="text-[13px] font-medium">Email Notifications</p>
-                <p className="text-xs text-muted-foreground">Receive daily summary emails</p>
+                <p className="text-[13px] font-medium">
+                  {t("settings.notifications.email.title")}
+                </p>
+                <p className="text-xs text-muted-foreground">
+                  {t("settings.notifications.email.description")}
+                </p>
                 {isLoading ? (
                   <Skeleton className="h-3 w-16 mt-1" />
                 ) : (
-                  <p className="text-[10px] text-muted-foreground mt-0.5">Status: {getEmailStatus(preferences)}</p>
+                  <p className="text-[10px] text-muted-foreground mt-0.5">
+                    {t("settings.notifications.statusLabel", {
+                      status: getEmailStatus(preferences, t),
+                    })}
+                  </p>
                 )}
               </div>
               <Button variant="outline" size="sm" onClick={() => setEmailDialogOpen(true)} disabled={isLoading}>
-                Configure
+                {t("settings.notifications.configure")}
               </Button>
             </div>
             <Separator />
             {/* Browser Notifications */}
             <div className="flex items-center justify-between gap-4">
               <div className="flex-1 min-w-0">
-                <p className="text-[13px] font-medium">Browser Notifications</p>
-                <p className="text-xs text-muted-foreground">Get notifications in your browser</p>
+                <p className="text-[13px] font-medium">
+                  {t("settings.notifications.browser.title")}
+                </p>
+                <p className="text-xs text-muted-foreground">
+                  {t("settings.notifications.browser.description")}
+                </p>
                 {!permissionStatus.supported && (
-                  <p className="text-[10px] text-yellow-600 dark:text-yellow-500 mt-0.5">Your browser doesn't support notifications</p>
+                  <p className="text-[10px] text-yellow-600 dark:text-yellow-500 mt-0.5">
+                    {t("settings.notifications.browser.unsupportedHint")}
+                  </p>
                 )}
                 {permissionStatus.supported && permissionStatus.permission === "denied" && (
-                  <p className="text-[10px] text-yellow-600 dark:text-yellow-500 mt-0.5">Notifications are blocked in browser settings</p>
+                  <p className="text-[10px] text-yellow-600 dark:text-yellow-500 mt-0.5">
+                    {t("settings.notifications.browser.blockedHint")}
+                  </p>
                 )}
               </div>
               {isLoading ? (
@@ -202,9 +280,11 @@ export function NotificationSettings() {
                 {/* Launch at login */}
                 <div className="flex items-center justify-between gap-4">
                   <div className="flex-1 min-w-0">
-                    <p className="text-[13px] font-medium">Launch at login</p>
+                    <p className="text-[13px] font-medium">
+                      {t("settings.notifications.launchAtLogin")}
+                    </p>
                     <p className="text-xs text-muted-foreground">
-                      Start Open Sunsama minimized to the system tray
+                      {t("settings.notifications.launchAtLoginDescription")}
                     </p>
                   </div>
                   {autoLaunch === null ? (

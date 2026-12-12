@@ -1,5 +1,6 @@
 import * as React from "react";
 import { useNavigate, Link } from "@tanstack/react-router";
+import { useTranslation } from "react-i18next";
 import { useForm } from "react-hook-form";
 import { Loader2, KeyRound } from "lucide-react";
 import { startAuthentication, browserSupportsWebAuthnAutofill, WebAuthnAbortService } from "@simplewebauthn/browser";
@@ -19,6 +20,7 @@ interface LoginForm {
 
 export default function LoginPage() {
   useSEO(SEO_CONFIGS.login);
+  const { t } = useTranslation();
   const navigate = useNavigate();
   const redirect = React.useMemo(getSafeRedirect, []);
   const goNext = React.useCallback(() => {
@@ -63,7 +65,7 @@ export default function LoginPage() {
       const response = await startAuthentication({ optionsJSON: options });
       completePasskeyLogin(await getApi().auth.verifyPasskeyLogin({ challengeId, response }));
     } catch (error) {
-      toast({ variant: "destructive", title: "Passkey sign-in failed", description: passkeyError(error) });
+      toast({ variant: "destructive", title: t("auth.login.passkeyFailed"), description: passkeyError(error) });
     } finally {
       setIsPasskeyLoading(false);
     }
@@ -92,9 +94,9 @@ export default function LoginPage() {
     } catch (error) {
       toast({
         variant: "destructive",
-        title: "Login failed",
+        title: t("auth.login.failed"),
         description:
-          error instanceof Error ? error.message : "Invalid credentials",
+          error instanceof Error ? error.message : t("auth.login.invalidCredentials"),
       });
     } finally {
       setIsLoading(false);
@@ -104,13 +106,13 @@ export default function LoginPage() {
   return (
     <AuthLayout>
       <AuthHeader
-        title="Sign in"
-        description={passkeysSupported ? "Use your password or a passkey to continue" : "Enter your email and password"}
+        title={t("auth.login.title")}
+        description={passkeysSupported ? t("auth.login.descriptionPasskey") : t("auth.login.description")}
       />
 
       <form id="login-form" autoComplete="on" onSubmit={handleSubmit(onSubmit)} className="grid gap-4">
         <div className="grid gap-2">
-          <Label htmlFor="email">Email</Label>
+          <Label htmlFor="email">{t("auth.fields.email")}</Label>
           <Input
             id="email"
             type="email"
@@ -120,10 +122,10 @@ export default function LoginPage() {
             autoCorrect="off"
             readOnly={isLoading || isPasskeyLoading}
             {...register("email", {
-              required: "Email is required",
+              required: t("auth.validation.emailRequired"),
               pattern: {
                 value: /^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}$/i,
-                message: "Invalid email address",
+                message: t("auth.validation.invalidEmail"),
               },
             })}
           />
@@ -134,25 +136,25 @@ export default function LoginPage() {
 
         <div className="grid gap-2">
           <div className="flex items-center justify-between">
-            <Label htmlFor="password">Password</Label>
+            <Label htmlFor="password">{t("auth.fields.password")}</Label>
             <Link
               to="/forgot-password"
               className="text-sm text-muted-foreground hover:text-foreground transition-colors"
             >
-              Forgot password?
+              {t("auth.forgotPassword")}
             </Link>
           </div>
           <Input
             id="password"
             type="password"
-            placeholder="Enter your password"
+            placeholder={t("auth.login.passwordPlaceholder")}
             autoComplete="current-password"
             readOnly={isLoading || isPasskeyLoading}
             {...register("password", {
-              required: "Password is required",
+              required: t("auth.validation.passwordRequired"),
               minLength: {
                 value: 6,
-                message: "Password must be at least 6 characters",
+                message: t("auth.validation.passwordMin6"),
               },
             })}
           />
@@ -163,25 +165,25 @@ export default function LoginPage() {
 
         <Button type="submit" disabled={isLoading || isPasskeyLoading} className="w-full mt-2 h-9 text-[13px]">
           {isLoading && <Loader2 className="mr-1.5 h-3.5 w-3.5 animate-spin" />}
-          Sign in
+          {t("auth.login.submit")}
         </Button>
       </form>
 
       {passkeysSupported && (
         <Button type="button" variant="outline" disabled={isLoading || isPasskeyLoading} onClick={signInWithPasskey} className="mt-3 w-full">
           {isPasskeyLoading ? <Loader2 className="mr-1.5 h-3.5 w-3.5 animate-spin" /> : <KeyRound className="mr-1.5 h-3.5 w-3.5" />}
-          Sign in with a passkey
+          {t("auth.login.passkeySubmit")}
         </Button>
       )}
 
       <AuthFooter>
-        Don&apos;t have an account?{" "}
+        {t("auth.login.noAccount")}{" "}
         <Link
           to="/register"
           search={redirect ? { redirect } : undefined}
           className="text-foreground hover:underline underline-offset-4"
         >
-          Sign up
+          {t("auth.login.signUp")}
         </Link>
       </AuthFooter>
     </AuthLayout>

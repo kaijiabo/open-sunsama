@@ -1,4 +1,5 @@
 import * as React from "react";
+import { useTranslation } from "react-i18next";
 import { format, addDays, startOfWeek } from "date-fns";
 import { useNavigate } from "@tanstack/react-router";
 import {
@@ -43,6 +44,7 @@ import { formatShortcut, SHORTCUTS } from "@/hooks/useKeyboardShortcuts";
 import { toast } from "@/hooks/use-toast";
 import { RepeatConfigDialog } from "./repeat-config-popover";
 import { cn } from "@/lib/utils";
+import { getDateLocale } from "@/lib/date-locale";
 
 const PRIORITIES: TaskPriority[] = ["P0", "P1", "P2", "P3"];
 
@@ -59,6 +61,7 @@ export function TaskContextMenu({
   onEdit: _onEdit,
   onFocus: _onFocus,
 }: TaskContextMenuProps) {
+  const { t } = useTranslation();
   const navigate = useNavigate();
   const updateTask = useUpdateTask();
   const deleteTask = useDeleteTask();
@@ -115,8 +118,10 @@ export function TaskContextMenu({
     await reorderTasks.mutateAsync({ date: dateKey, taskIds: newOrder });
 
     toast({
-      title: "Task moved to top",
-      description: `"${task.title}" moved to top of the list.`,
+      title: t("task.toast.movedToTop"),
+      description: t("task.toast.movedToTopDescription", {
+        title: task.title,
+      }),
     });
   };
 
@@ -138,8 +143,10 @@ export function TaskContextMenu({
     await reorderTasks.mutateAsync({ date: dateKey, taskIds: newOrder });
 
     toast({
-      title: "Task moved to bottom",
-      description: `"${task.title}" moved to bottom of the list.`,
+      title: t("task.toast.movedToBottom"),
+      description: t("task.toast.movedToBottomDescription", {
+        title: task.title,
+      }),
     });
   };
 
@@ -157,8 +164,13 @@ export function TaskContextMenu({
     });
 
     toast({
-      title: "Task deferred",
-      description: `"${task.title}" moved to ${format(nextMonday, "EEEE, MMM d")}.`,
+      title: t("task.toast.deferred"),
+      description: t("task.toast.deferredDescription", {
+        title: task.title,
+        date: format(nextMonday, "EEEE, MMM d", {
+          locale: getDateLocale(),
+        }),
+      }),
     });
   };
 
@@ -171,8 +183,10 @@ export function TaskContextMenu({
     });
 
     toast({
-      title: "Task deferred",
-      description: `"${task.title}" moved to backlog.`,
+      title: t("task.toast.deferred"),
+      description: t("task.toast.deferredToBacklogDescription", {
+        title: task.title,
+      }),
     });
   };
 
@@ -183,8 +197,11 @@ export function TaskContextMenu({
     });
 
     toast({
-      title: "Priority updated",
-      description: `"${task.title}" priority set to ${PRIORITY_LABELS[priority]}.`,
+      title: t("task.toast.priorityUpdated"),
+      description: t("task.toast.priorityUpdatedDescription", {
+        title: task.title,
+        priority: PRIORITY_LABELS[priority],
+      }),
     });
   };
 
@@ -195,7 +212,9 @@ export function TaskContextMenu({
       data: { subtasksHidden: newHiddenState },
     });
     toast({
-      title: newHiddenState ? "Subtasks hidden" : "Subtasks shown",
+      title: newHiddenState
+        ? t("task.toast.subtasksHidden")
+        : t("task.toast.subtasksShown"),
     });
   };
 
@@ -209,8 +228,10 @@ export function TaskContextMenu({
     });
 
     toast({
-      title: "Task duplicated",
-      description: `A copy of "${task.title}" has been created.`,
+      title: t("task.toast.duplicated"),
+      description: t("task.toast.duplicatedDescription", {
+        title: task.title,
+      }),
     });
   };
 
@@ -233,19 +254,21 @@ export function TaskContextMenu({
     await deleteTask.mutateAsync(task.id);
 
     toast({
-      title: "Task removed",
-      description: `"${deletedTask.title}" has been removed.`,
+      title: t("task.toast.removed"),
+      description: t("task.toast.removedDescription", {
+        title: deletedTask.title,
+      }),
       action: (
         <button
           className="text-primary hover:underline text-sm font-medium"
           onClick={async () => {
             toast({
-              title: "Cannot undo",
-              description: "Task deletion cannot be undone.",
+              title: t("task.toast.cannotUndo"),
+              description: t("task.toast.cannotUndoDescription"),
             });
           }}
         >
-          Undo
+          {t("task.menu.undo")}
         </button>
       ),
     });
@@ -259,7 +282,7 @@ export function TaskContextMenu({
           {/* Focus */}
           <ContextMenuItem onClick={handleFocus}>
             <Focus className="mr-2 h-4 w-4" />
-            Focus
+            {t("task.menu.focus")}
             <ContextMenuShortcut>
               {SHORTCUTS.focus && formatShortcut(SHORTCUTS.focus)}
             </ContextMenuShortcut>
@@ -268,7 +291,7 @@ export function TaskContextMenu({
           {/* Add to calendar */}
           <ContextMenuItem onClick={handleAddToCalendar}>
             <Calendar className="mr-2 h-4 w-4" />
-            Add to calendar
+            {t("task.menu.addToCalendar")}
             <ContextMenuShortcut>
               {SHORTCUTS.addToCalendar &&
                 formatShortcut(SHORTCUTS.addToCalendar)}
@@ -280,7 +303,7 @@ export function TaskContextMenu({
           {/* Move to top */}
           <ContextMenuItem onClick={handleMoveToTop}>
             <ArrowUp className="mr-2 h-4 w-4" />
-            Move to top
+            {t("task.menu.moveToTop")}
             <ContextMenuShortcut>
               {SHORTCUTS.moveToTop && formatShortcut(SHORTCUTS.moveToTop)}
             </ContextMenuShortcut>
@@ -289,7 +312,7 @@ export function TaskContextMenu({
           {/* Move to bottom */}
           <ContextMenuItem onClick={handleMoveToBottom}>
             <ArrowDown className="mr-2 h-4 w-4" />
-            Move to bottom
+            {t("task.menu.moveToBottom")}
             <ContextMenuShortcut>
               {SHORTCUTS.moveToBottom && formatShortcut(SHORTCUTS.moveToBottom)}
             </ContextMenuShortcut>
@@ -300,7 +323,7 @@ export function TaskContextMenu({
           {/* Defer to next week */}
           <ContextMenuItem onClick={handleDeferToNextWeek}>
             <CalendarArrowUp className="mr-2 h-4 w-4" />
-            Defer to next week
+            {t("task.menu.deferToNextWeek")}
             <ContextMenuShortcut>
               {SHORTCUTS.deferToNextWeek &&
                 formatShortcut(SHORTCUTS.deferToNextWeek)}
@@ -309,7 +332,7 @@ export function TaskContextMenu({
 
           <ContextMenuItem onClick={handleDeferToBacklog}>
             <Archive className="mr-2 h-4 w-4" />
-            Defer to backlog
+            {t("task.menu.deferToBacklog")}
             <ContextMenuShortcut>
               {SHORTCUTS.moveToBacklog &&
                 formatShortcut(SHORTCUTS.moveToBacklog)}
@@ -322,7 +345,7 @@ export function TaskContextMenu({
           <ContextMenuSub>
             <ContextMenuSubTrigger>
               <Flag className="mr-2 h-4 w-4" />
-              Priority
+              {t("task.menu.priority")}
             </ContextMenuSubTrigger>
             <ContextMenuSubContent>
               {PRIORITIES.map((priority) => (
@@ -351,7 +374,9 @@ export function TaskContextMenu({
               ) : (
                 <EyeOff className="mr-2 h-4 w-4" />
               )}
-              {task.subtasksHidden ? "Show subtasks" : "Hide subtasks"}
+              {task.subtasksHidden
+                ? t("task.menu.showSubtasks")
+                : t("task.menu.hideSubtasks")}
               <ContextMenuShortcut>
                 {SHORTCUTS.hideSubtasks &&
                   formatShortcut(SHORTCUTS.hideSubtasks)}
@@ -362,7 +387,7 @@ export function TaskContextMenu({
           {/* Duplicate */}
           <ContextMenuItem onClick={handleDuplicate}>
             <Copy className="mr-2 h-4 w-4" />
-            Duplicate
+            {t("task.menu.duplicate")}
             <ContextMenuShortcut>
               {SHORTCUTS.duplicate && formatShortcut(SHORTCUTS.duplicate)}
             </ContextMenuShortcut>
@@ -372,7 +397,7 @@ export function TaskContextMenu({
           {!task.seriesId && (
             <ContextMenuItem onSelect={() => setRepeatDialogOpen(true)}>
               <Repeat className="mr-2 h-4 w-4" />
-              Repeat...
+              {t("task.menu.repeat")}
             </ContextMenuItem>
           )}
 
@@ -384,7 +409,7 @@ export function TaskContextMenu({
             className="text-destructive focus:text-destructive focus:bg-destructive/10"
           >
             <Trash2 className="mr-2 h-4 w-4" />
-            Remove from tasks
+            {t("task.menu.remove")}
             <ContextMenuShortcut>
               {SHORTCUTS.deleteTask && formatShortcut(SHORTCUTS.deleteTask)}
             </ContextMenuShortcut>

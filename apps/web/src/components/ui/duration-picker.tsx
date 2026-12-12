@@ -1,5 +1,6 @@
 import * as React from "react";
 import { Check } from "lucide-react";
+import { useTranslation } from "react-i18next";
 import { cn, formatDuration } from "@/lib/utils";
 import {
   describeDuration,
@@ -8,10 +9,6 @@ import {
 } from "@/lib/parse-duration";
 
 const PRESETS = [5, 10, 15, 20, 25, 30, 45, 60, 90, 120, 180, 240];
-
-function presetLabel(mins: number): string {
-  return mins < 60 ? `${mins} min` : `${mins / 60} hr`;
-}
 
 interface DurationPickerProps {
   value: number | null | undefined;
@@ -33,10 +30,12 @@ interface DurationPickerProps {
 export function DurationPicker({
   value,
   onChange,
-  label = "Planned",
+  label,
   shortcut,
   onClose,
 }: DurationPickerProps) {
+  const { t } = useTranslation();
+  const resolvedLabel = label ?? t("ui.durationPicker.planned");
   const initial = value ? formatDuration(value) : "";
   const [draft, setDraft] = React.useState(initial);
   const inputRef = React.useRef<HTMLInputElement>(null);
@@ -70,7 +69,7 @@ export function DurationPicker({
             className="text-[11px] font-medium uppercase tracking-wide text-muted-foreground"
             htmlFor={id}
           >
-            {label}
+            {resolvedLabel}
           </label>
           {shortcut && (
             <kbd className="rounded border border-border/60 px-1 font-sans text-[10px] leading-4 text-muted-foreground">
@@ -108,10 +107,14 @@ export function DurationPicker({
           aria-live="polite"
         >
           {invalid
-            ? "Try 45, 1:30 or 1.5h"
+            ? t("ui.durationPicker.tryFormat")
             : edited
-              ? `${clears || !draft.trim() ? "Clear" : describeDuration(parsed!)} · ↵ to save`
-              : "Type 45, 1:30 or 1.5h"}
+              ? clears || !draft.trim()
+                ? t("ui.durationPicker.clear")
+                : t("ui.durationPicker.saveHint", {
+                    duration: describeDuration(parsed!),
+                  })
+              : t("ui.durationPicker.hint")}
         </p>
       </div>
       <div className="max-h-56 overflow-y-auto overscroll-contain border-t border-border/60 py-1">
@@ -125,7 +128,9 @@ export function DurationPicker({
               value === mins && "font-medium text-foreground"
             )}
           >
-            {presetLabel(mins)}
+            {mins < 60
+              ? t("ui.durationPicker.minutes", { count: mins })
+              : t("ui.durationPicker.hours", { count: mins / 60 })}
             {value === mins && <Check className="h-3.5 w-3.5 text-primary" />}
           </button>
         ))}
@@ -136,7 +141,9 @@ export function DurationPicker({
           onClick={() => onChange(null)}
           className="w-full border-t border-border/60 px-3 py-2 text-left text-[13px] text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
         >
-          Clear {label.toLowerCase()}
+          {t("ui.durationPicker.clearTime", {
+            label: resolvedLabel.toLowerCase(),
+          })}
         </button>
       ) : null}
     </div>

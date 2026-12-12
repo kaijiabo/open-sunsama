@@ -1,4 +1,5 @@
 import * as React from "react";
+import { useTranslation } from "react-i18next";
 import {
   format,
   startOfMonth,
@@ -18,6 +19,7 @@ import { Check } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { declinedEventClass } from "@/lib/declined-event";
 import { eventSurface } from "@/lib/event-response";
+import { getDateLocale } from "@/lib/date-locale";
 import { isTimeBlockCompleted } from "./time-block";
 
 interface MonthViewProps {
@@ -32,8 +34,8 @@ interface MonthViewProps {
   onBlockClick?: (block: TimeBlock) => void;
 }
 
-const WEEKDAY_LABELS_SUN = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
-const WEEKDAY_LABELS_MON = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
+const WEEKDAYS_SUN = ["sun", "mon", "tue", "wed", "thu", "fri", "sat"];
+const WEEKDAYS_MON = ["mon", "tue", "wed", "thu", "fri", "sat", "sun"];
 
 interface DayCellEntries {
   events: CalendarEvent[];
@@ -105,6 +107,7 @@ export function MonthView({
   onExternalEventClick,
   onBlockClick,
 }: MonthViewProps) {
+  const { t } = useTranslation();
   const days = React.useMemo(() => {
     const firstOfMonth = startOfMonth(month);
     const lastOfMonth = endOfMonth(month);
@@ -114,7 +117,9 @@ export function MonthView({
     });
   }, [month, weekStartsOn]);
 
-  const weekdayLabels = weekStartsOn === 1 ? WEEKDAY_LABELS_MON : WEEKDAY_LABELS_SUN;
+  const weekdayLabels = (weekStartsOn === 1 ? WEEKDAYS_MON : WEEKDAYS_SUN).map(
+    (day) => t(`calendar.weekday.${day}`)
+  );
 
   return (
     <div className="flex h-full w-full min-w-0 flex-1 flex-col">
@@ -134,7 +139,7 @@ export function MonthView({
       {isLoading && (
         <div className="flex-1 flex items-center justify-center">
           <p className="text-sm text-muted-foreground animate-pulse">
-            Loading…
+            {t("calendar.month.loading")}
           </p>
         </div>
       )}
@@ -219,9 +224,13 @@ export function MonthView({
                   !inCurrentMonth && "bg-muted/20",
                   weekend && inCurrentMonth && "bg-muted/10"
                 )}
-                aria-label={`${format(day, "MMMM d, yyyy")}${
+                aria-label={`${format(day, "MMMM d, yyyy", {
+                  locale: getDateLocale(),
+                })}${
                   totalEntries > 0
-                    ? `, ${totalEntries} event${totalEntries === 1 ? "" : "s"}`
+                    ? `, ${t("calendar.month.eventCount", {
+                        count: totalEntries,
+                      })}`
                     : ""
                 }`}
               >
@@ -266,7 +275,9 @@ export function MonthView({
                       }
                       title={
                         item.kind === "block" && item.isCompleted
-                          ? `${item.title} (completed)`
+                          ? t("calendar.month.completedTooltip", {
+                              title: item.title,
+                            })
                           : item.title
                       }
                     >
@@ -290,7 +301,7 @@ export function MonthView({
                   ))}
                   {hidden > 0 && (
                     <div className="text-[10px] text-muted-foreground/80 pl-1">
-                      +{hidden} more
+                      {t("calendar.month.more", { count: hidden })}
                     </div>
                   )}
                 </div>

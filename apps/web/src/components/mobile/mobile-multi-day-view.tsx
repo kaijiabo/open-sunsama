@@ -10,6 +10,7 @@ import {
 import type { CalendarEvent, TimeBlock } from "@open-sunsama/types";
 import { Check } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { getDateLocale } from "@/lib/date-locale";
 import { isTimeBlockCompleted } from "@/components/calendar/time-block";
 import { declinedEventClass } from "@/lib/declined-event";
 import { isNotReplied } from "@/lib/event-response";
@@ -209,7 +210,7 @@ export function MobileMultiDayView({
             )}
           >
             <div className="text-[10px] uppercase tracking-wide text-muted-foreground">
-              {format(day, "EEE")}
+              {format(day, "EEE", { locale: getDateLocale() })}
             </div>
             <div
               className={cn(

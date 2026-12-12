@@ -1,4 +1,5 @@
 import * as React from "react";
+import { useTranslation } from "react-i18next";
 import { Check } from "lucide-react";
 import {
   Popover,
@@ -14,21 +15,21 @@ import { cn } from "@/lib/utils";
  * roughly aligned with Google's "Tomato / Tangerine / Banana / ..."
  * set so users coming from Google Calendar see familiar choices.
  */
-const PALETTE: Array<{ label: string; hex: string }> = [
-  { label: "Tomato", hex: "#D50000" },
-  { label: "Tangerine", hex: "#F4511E" },
-  { label: "Banana", hex: "#F6BF26" },
-  { label: "Sage", hex: "#33B679" },
-  { label: "Basil", hex: "#0B8043" },
-  { label: "Peacock", hex: "#039BE5" },
-  { label: "Blueberry", hex: "#3F51B5" },
-  { label: "Lavender", hex: "#7986CB" },
-  { label: "Grape", hex: "#8E24AA" },
-  { label: "Flamingo", hex: "#E67C73" },
-  { label: "Graphite", hex: "#616161" },
-  { label: "Birch", hex: "#A79B8E" },
-  { label: "Cobalt", hex: "#1A73E8" },
-  { label: "Eucalyptus", hex: "#00897B" },
+const PALETTE: Array<{ labelKey: string; hex: string }> = [
+  { labelKey: "settings.calendars.colors.tomato", hex: "#D50000" },
+  { labelKey: "settings.calendars.colors.tangerine", hex: "#F4511E" },
+  { labelKey: "settings.calendars.colors.banana", hex: "#F6BF26" },
+  { labelKey: "settings.calendars.colors.sage", hex: "#33B679" },
+  { labelKey: "settings.calendars.colors.basil", hex: "#0B8043" },
+  { labelKey: "settings.calendars.colors.peacock", hex: "#039BE5" },
+  { labelKey: "settings.calendars.colors.blueberry", hex: "#3F51B5" },
+  { labelKey: "settings.calendars.colors.lavender", hex: "#7986CB" },
+  { labelKey: "settings.calendars.colors.grape", hex: "#8E24AA" },
+  { labelKey: "settings.calendars.colors.flamingo", hex: "#E67C73" },
+  { labelKey: "settings.calendars.colors.graphite", hex: "#616161" },
+  { labelKey: "settings.calendars.colors.birch", hex: "#A79B8E" },
+  { labelKey: "settings.calendars.colors.cobalt", hex: "#1A73E8" },
+  { labelKey: "settings.calendars.colors.eucalyptus", hex: "#00897B" },
 ];
 
 interface CalendarColorPickerProps {
@@ -61,6 +62,7 @@ export function CalendarColorPicker({
   onChange,
   onClear,
 }: CalendarColorPickerProps) {
+  const { t } = useTranslation();
   const [open, setOpen] = React.useState(false);
   const display = value ?? "#6B7280";
 
@@ -70,7 +72,7 @@ export function CalendarColorPicker({
         <button
           type="button"
           disabled={disabled}
-          aria-label="Change calendar color"
+          aria-label={t("settings.calendars.changeColor")}
           className={cn(
             "h-3 w-3 shrink-0 rounded-full border border-border/40 transition-shadow hover:ring-2 hover:ring-offset-1 hover:ring-offset-background hover:ring-border",
             disabled && "cursor-not-allowed opacity-50"
@@ -92,12 +94,12 @@ export function CalendarColorPicker({
               <button
                 key={c.hex}
                 type="button"
-                title={c.label}
+                title={t(c.labelKey)}
                 onClick={() => {
                   onChange(c.hex);
                   setOpen(false);
                 }}
-                aria-label={c.label}
+                aria-label={t(c.labelKey)}
                 className={cn(
                   "relative h-6 w-6 rounded-full border border-border/40 transition-transform hover:scale-110 focus:outline-hidden focus:ring-2 focus:ring-ring focus:ring-offset-1 focus:ring-offset-background"
                 )}
@@ -122,7 +124,7 @@ export function CalendarColorPicker({
             }}
             className="mt-2 w-full rounded px-2 py-1 text-left text-xs text-muted-foreground hover:bg-muted/50"
           >
-            Clear color
+            {t("settings.calendars.clearColor")}
           </button>
         )}
       </PopoverContent>

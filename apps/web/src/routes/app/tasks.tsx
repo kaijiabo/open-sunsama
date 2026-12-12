@@ -1,6 +1,8 @@
 import * as React from "react";
+import { useTranslation } from "react-i18next";
 import { Search, Plus, AlertCircle } from "lucide-react";
 import { format, isToday, isTomorrow, parseISO } from "date-fns";
+import { getDateLocale } from "@/lib/date-locale";
 import type { Task } from "@open-sunsama/types";
 import { useInfiniteSearchTasks } from "@/hooks/useInfiniteSearchTasks";
 import { useCompleteTask, useReorderTasks } from "@/hooks/useTasks";
@@ -89,7 +91,7 @@ function groupTasksByDate(tasks: Task[]): TaskGroups {
 
 function formatFutureDate(dateStr: string): string {
   const date = parseISO(dateStr);
-  return format(date, "EEE, MMM d");
+  return format(date, "EEE, MMM d", { locale: getDateLocale() });
 }
 
 export default function TasksListPage() {
@@ -103,6 +105,7 @@ export default function TasksListPage() {
 }
 
 function TasksListPageDesktop() {
+  const { t } = useTranslation();
   const [query, setQuery] = React.useState("");
   const [statusFilter, setStatusFilter] = React.useState<StatusFilter>("active");
   const [selectedTask, setSelectedTask] = React.useState<Task | null>(null);
@@ -334,6 +337,12 @@ function TasksListPageDesktop() {
 
   const totalTasks = tasks.length;
 
+  const statusLabels: Record<StatusFilter, string> = {
+    active: t("task.list.filter.active"),
+    all: t("task.list.filter.all"),
+    completed: t("task.list.filter.completed"),
+  };
+
   return (
     <DndContext
       sensors={sensors}
@@ -352,8 +361,8 @@ function TasksListPageDesktop() {
               type="text"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="Search all tasks…"
-              aria-label="Search all tasks"
+              placeholder={t("task.list.searchPlaceholder")}
+              aria-label={t("task.list.search")}
               maxLength={200}
               className="w-full h-7 pl-8 pr-3 rounded-md bg-surface text-xs outline-hidden focus:ring-1 focus:ring-primary"
             />
@@ -373,7 +382,7 @@ function TasksListPageDesktop() {
                     : "text-muted-foreground hover:text-foreground"
                 )}
               >
-                {status}
+                {statusLabels[status]}
               </button>
             ))}
           </div>
@@ -381,13 +390,13 @@ function TasksListPageDesktop() {
           <div className="flex-1" />
 
           {/* Task count */}
-          <span className="text-xs text-muted-foreground">{data?.pages[0]?.meta?.total ?? totalTasks} tasks</span>
+          <span className="text-xs text-muted-foreground">{t("task.list.tasksCount", { count: data?.pages[0]?.meta?.total ?? totalTasks })}</span>
 
 
           {/* New Task */}
           <Button onClick={() => setIsAddModalOpen(true)} size="sm" variant="ghost" className="h-7 gap-1 text-xs px-2.5">
             <Plus className="h-3.5 w-3.5" />
-            New
+            {t("task.list.new")}
           </Button>
         </div>
 
@@ -396,15 +405,15 @@ function TasksListPageDesktop() {
           {isError ? (
             <div className="flex flex-col items-center justify-center py-12 text-center">
               <AlertCircle className="h-8 w-8 text-destructive/70 mb-3" />
-              <p className="text-sm font-medium text-destructive">Failed to load tasks</p>
+              <p className="text-sm font-medium text-destructive">{t("task.list.loadFailed")}</p>
               <p className="text-xs text-muted-foreground mt-1">
-                {error instanceof Error ? error.message : "Please try again"}
+                {error instanceof Error ? error.message : t("task.list.tryAgain")}
               </p>
               <button
                 onClick={() => refetch()}
                 className="text-xs text-muted-foreground hover:text-foreground mt-4 underline"
               >
-                Retry
+                {t("common.retry")}
               </button>
             </div>
           ) : isLoading ? (
@@ -425,12 +434,12 @@ function TasksListPageDesktop() {
           ) : totalTasks === 0 ? (
             <div className="flex flex-col items-center justify-center py-12 text-center">
               <Search className="h-8 w-8 text-muted-foreground/50 mb-3" />
-              <p className="text-sm text-muted-foreground">No tasks found</p>
+              <p className="text-sm text-muted-foreground">{t("task.list.empty")}</p>
             </div>
           ) : (
             <div className="max-w-4xl mx-auto">
               {[...new Set(groupedTasks.overdue.map((t) => t.scheduledDate!))].sort().map((date) => (
-                <TaskGroup key={date} label={`${formatFutureDate(date)}${statusFilter === "active" ? " · Overdue" : ""}`}
+                <TaskGroup key={date} label={statusFilter === "active" ? t("task.list.overdueLabel", { date: formatFutureDate(date) }) : formatFutureDate(date)}
                   tasks={groupedTasks.overdue.filter((t) => t.scheduledDate === date)}
                   isOverdue={statusFilter === "active"} dateKey={date}
                   onSelectTask={setSelectedTask} onCompleteTask={handleComplete} />
@@ -439,7 +448,7 @@ function TasksListPageDesktop() {
               {/* Today */}
               {groupedTasks.today.length > 0 && (
                 <TaskGroup
-                  label="Today"
+                  label={t("common.today")}
                   tasks={groupedTasks.today}
                   dateKey={todayStr}
                   onSelectTask={setSelectedTask}
@@ -450,7 +459,7 @@ function TasksListPageDesktop() {
               {/* Tomorrow */}
               {groupedTasks.tomorrow.length > 0 && (
                 <TaskGroup
-                  label="Tomorrow"
+                  label={t("common.tomorrow")}
                   tasks={groupedTasks.tomorrow}
                   dateKey={tomorrowStr}
                   onSelectTask={setSelectedTask}
@@ -473,7 +482,7 @@ function TasksListPageDesktop() {
               {/* No Date (Backlog) */}
               {groupedTasks.noDate.length > 0 && (
                 <TaskGroup
-                  label="Backlog"
+                  label={t("task.list.backlog")}
                   tasks={groupedTasks.noDate}
                   dateKey="backlog"
                   defaultExpanded={groupedTasks.noDate.length <= 10}
@@ -486,7 +495,7 @@ function TasksListPageDesktop() {
           {hasNextPage && (
             <div className="flex justify-center py-5">
               <Button variant="ghost" disabled={isFetchingNextPage} onClick={() => void fetchNextPage()}>
-                {isFetchingNextPage ? "Loading…" : "Load more tasks"}
+                {isFetchingNextPage ? t("task.list.loadingMore") : t("task.list.loadMore")}
               </Button>
             </div>
           )}

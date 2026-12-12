@@ -1,4 +1,5 @@
 import * as React from "react";
+import { useTranslation } from "react-i18next";
 import { X, Check } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { SubtaskAddRow } from "./subtask-add-row";
@@ -32,6 +33,7 @@ export function SubtaskList({
   addInputRef,
   className,
 }: SubtaskListProps) {
+  const { t } = useTranslation();
   const addSubtasks = (titles: string[]) => {
     const now = Date.now();
     onSubtasksChange([
@@ -59,7 +61,7 @@ export function SubtaskList({
   return (
     <div className={className}>
       {subtasks.length > 0 && (
-        <ul role="list" aria-label="Subtasks" className="space-y-px">
+        <ul role="list" aria-label={t("subtask.listLabel")} className="space-y-px">
           {subtasks.map((subtask) => (
             <SubtaskItem
               key={subtask.id}
@@ -82,6 +84,7 @@ interface SubtaskItemProps {
 }
 
 function SubtaskItem({ subtask, onToggle, onDelete }: SubtaskItemProps) {
+  const { t } = useTranslation();
   const size = useSubtaskStyles();
   const large = useSubtaskSize() === "lg";
   return (
@@ -120,7 +123,7 @@ function SubtaskItem({ subtask, onToggle, onDelete }: SubtaskItemProps) {
       </span>
       <button
         type="button"
-        aria-label={`Delete subtask: ${subtask.title}`}
+        aria-label={t("subtask.deleteAria", { title: subtask.title })}
         onClick={onDelete}
         className={cn(
           "-my-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded text-muted-foreground/60",

@@ -1,4 +1,5 @@
 import * as React from "react";
+import { useTranslation } from "react-i18next";
 import { Loader2 } from "lucide-react";
 import {
   Dialog,
@@ -29,6 +30,7 @@ export function EmailNotificationsDialog({
   onSave,
   isLoading = false,
 }: EmailNotificationsDialogProps) {
+  const { t } = useTranslation();
   const [emailEnabled, setEmailEnabled] = React.useState(emailNotificationsEnabled);
   const [dailySummary, setDailySummary] = React.useState(dailySummaryEnabled);
   const [isSaving, setIsSaving] = React.useState(false);
@@ -59,9 +61,11 @@ export function EmailNotificationsDialog({
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="sm:max-w-[425px]">
         <DialogHeader>
-          <DialogTitle>Email Notifications</DialogTitle>
+          <DialogTitle>
+            {t("settings.notifications.emailDialog.title")}
+          </DialogTitle>
           <DialogDescription>
-            Configure which email notifications you want to receive.
+            {t("settings.notifications.emailDialog.description")}
           </DialogDescription>
         </DialogHeader>
 
@@ -69,10 +73,10 @@ export function EmailNotificationsDialog({
           <div className="flex items-center justify-between">
             <div className="space-y-0.5">
               <Label htmlFor="email-notifications-enabled">
-                Enable Email Notifications
+                {t("settings.notifications.emailDialog.enableLabel")}
               </Label>
               <p className="text-sm text-muted-foreground">
-                Receive important updates via email
+                {t("settings.notifications.emailDialog.enableDescription")}
               </p>
             </div>
             <Switch
@@ -86,9 +90,13 @@ export function EmailNotificationsDialog({
           {emailEnabled && (
             <div className="flex items-center justify-between">
               <div className="space-y-0.5">
-                <Label htmlFor="daily-summary-enabled">Daily Summary</Label>
+                <Label htmlFor="daily-summary-enabled">
+                  {t("settings.notifications.emailDialog.dailySummary")}
+                </Label>
                 <p className="text-sm text-muted-foreground">
-                  Receive a daily summary of your tasks and schedule
+                  {t(
+                    "settings.notifications.emailDialog.dailySummaryDescription"
+                  )}
                 </p>
               </div>
               <Switch
@@ -102,7 +110,7 @@ export function EmailNotificationsDialog({
 
           {!emailEnabled && (
             <p className="text-sm text-muted-foreground italic">
-              Enable email notifications to configure additional options.
+              {t("settings.notifications.emailDialog.enablePrompt")}
             </p>
           )}
         </div>
@@ -113,11 +121,11 @@ export function EmailNotificationsDialog({
             onClick={() => onOpenChange(false)}
             disabled={isSaving}
           >
-            Cancel
+            {t("settings.notifications.dialog.cancel")}
           </Button>
           <Button onClick={handleSave} disabled={isSaving || !hasChanges}>
             {isSaving && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
-            Save Changes
+            {t("settings.notifications.dialog.saveChanges")}
           </Button>
         </DialogFooter>
       </DialogContent>

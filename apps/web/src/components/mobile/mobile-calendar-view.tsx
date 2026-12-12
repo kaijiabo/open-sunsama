@@ -1,4 +1,5 @@
 import * as React from "react";
+import { useTranslation } from "react-i18next";
 import {
   format,
   isSameDay,
@@ -24,6 +25,7 @@ import type {
   CalendarEvent,
 } from "@open-sunsama/types";
 import { cn } from "@/lib/utils";
+import { getDateLocale } from "@/lib/date-locale";
 import {
   useTasks,
   useTimeBlocksForDate,
@@ -96,10 +98,10 @@ interface MobileCalendarViewProps {
 /** Day spans offered by the mobile calendar. */
 type CalendarDayCount = 1 | 3 | 7;
 const DAY_COUNT_KEY = "open-sunsama-mobile-calendar-days";
-const DAY_COUNT_OPTIONS: { value: CalendarDayCount; label: string }[] = [
-  { value: 1, label: "Day" },
-  { value: 3, label: "3 days" },
-  { value: 7, label: "Week" },
+const DAY_COUNT_OPTIONS: { value: CalendarDayCount; labelKey: string }[] = [
+  { value: 1, labelKey: "mobile.calendar.day" },
+  { value: 3, labelKey: "mobile.calendar.threeDays" },
+  { value: 7, labelKey: "mobile.calendar.week" },
 ];
 
 function generateHours(): number[] {
@@ -126,6 +128,7 @@ export function MobileCalendarView({
   onTimeSlotClick,
   className,
 }: MobileCalendarViewProps) {
+  const { t } = useTranslation();
   const [selectedDate, setSelectedDate] = React.useState<Date>(() =>
     startOfDay(initialDate)
   );
@@ -431,7 +434,7 @@ export function MobileCalendarView({
                   "flex h-9 w-9 shrink-0 items-center justify-center rounded-lg",
                   "hover:bg-accent active:bg-accent/80 transition-colors"
                 )}
-                aria-label="Open unscheduled tasks"
+                aria-label={t("mobile.calendar.openUnscheduled")}
               >
                 <Menu className="h-5 w-5" />
               </button>
@@ -454,15 +457,16 @@ export function MobileCalendarView({
           <div className="min-w-0 flex-1">
             <h1 className="truncate text-lg font-semibold leading-tight">
               {dayCount === 1
-                ? format(selectedDate, "EEEE")
-                : `${format(visibleDays[0]!, "MMM d")} – ${format(
+                ? format(selectedDate, "EEEE", { locale: getDateLocale() })
+                : `${format(visibleDays[0]!, "MMM d", { locale: getDateLocale() })} – ${format(
                     visibleDays[visibleDays.length - 1]!,
-                    "MMM d"
+                    "MMM d",
+                    { locale: getDateLocale() }
                   )}`}
             </h1>
             <p className="text-xs leading-tight text-muted-foreground">
               {dayCount === 1
-                ? format(selectedDate, "MMMM d, yyyy")
+                ? format(selectedDate, "MMMM d, yyyy", { locale: getDateLocale() })
                 : format(visibleDays[0]!, "yyyy")}
             </p>
           </div>
@@ -472,7 +476,7 @@ export function MobileCalendarView({
               variant="ghost"
               size="icon"
               onClick={goToPrevDay}
-              aria-label="Previous day"
+              aria-label={t("mobile.calendar.previousDay")}
               className="h-9 w-9"
             >
               <ChevronLeft className="h-4 w-4" />
@@ -482,13 +486,17 @@ export function MobileCalendarView({
               onClick={goToToday}
               className="h-9 px-3 text-xs"
             >
-              Today
+              {t("common.today")}
             </Button>
             <Button
               variant="ghost"
               size="icon"
               onClick={goToNextDay}
-              aria-label={dayCount === 1 ? "Next day" : "Next period"}
+              aria-label={
+                dayCount === 1
+                  ? t("mobile.calendar.nextDay")
+                  : t("mobile.calendar.nextPeriod")
+              }
               className="h-9 w-9"
             >
               <ChevronRight className="h-4 w-4" />
@@ -511,7 +519,7 @@ export function MobileCalendarView({
                   : "text-muted-foreground"
               )}
             >
-              {option.label}
+              {t(option.labelKey)}
             </button>
           ))}
         </div>
@@ -649,7 +657,7 @@ export function MobileCalendarView({
                 {isLoading && (
                   <div className="absolute inset-0 flex items-center justify-center bg-background/50">
                     <div className="animate-pulse text-sm text-muted-foreground">
-                      Loading...
+                      {t("common.loading")}
                     </div>
                   </div>
                 )}
@@ -762,7 +770,7 @@ export function MobileCalendarView({
                         }}
                       >
                         <span className="text-[10px] font-semibold text-primary">
-                          New block · {format(touchCreate.range.start, timePattern())} –{" "}
+                          {t("mobile.calendar.newBlock")} · {format(touchCreate.range.start, timePattern())} –{" "}
                           {format(touchCreate.range.end, timePattern())}
                         </span>
                       </div>
@@ -861,7 +869,7 @@ export function MobileCalendarView({
             "hover:bg-primary/90 active:scale-95 transition-all",
             "lg:hidden"
           )}
-          aria-label="Add event"
+          aria-label={t("mobile.calendar.addEvent")}
         >
           <Plus className="h-6 w-6" />
         </button>

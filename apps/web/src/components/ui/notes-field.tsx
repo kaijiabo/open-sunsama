@@ -1,4 +1,5 @@
 import * as React from "react";
+import { useTranslation } from "react-i18next";
 import { cn } from "@/lib/utils";
 import { RichTextEditor } from "@/components/ui/rich-text-editor.lazy";
 import { HtmlContent } from "@/components/ui/html-content";
@@ -20,9 +21,11 @@ export function NotesField({
   notes,
   onChange,
   onBlur,
-  placeholder = "Add notes...",
+  placeholder,
   minHeight = "60px",
 }: NotesFieldProps) {
+  const { t } = useTranslation();
+  const resolvedPlaceholder = placeholder ?? t("ui.notes.addNotes");
   const [isEditing, setIsEditing] = React.useState(false);
   const containerRef = React.useRef<HTMLDivElement>(null);
 
@@ -49,7 +52,7 @@ export function NotesField({
         <RichTextEditor
           value={notes}
           onChange={onChange}
-          placeholder={placeholder}
+          placeholder={resolvedPlaceholder}
           minHeight={minHeight}
           autoFocus
           variant="plain"
@@ -70,7 +73,9 @@ export function NotesField({
       {notes ? (
         <HtmlContent html={notes} className="text-[15px]" />
       ) : (
-        <span className="text-[15px] text-muted-foreground">{placeholder}</span>
+        <span className="text-[15px] text-muted-foreground">
+          {resolvedPlaceholder}
+        </span>
       )}
     </div>
   );

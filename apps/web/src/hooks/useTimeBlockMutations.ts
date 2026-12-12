@@ -10,6 +10,7 @@ import { getApi } from "@/lib/api";
 import { toast } from "@/hooks/use-toast";
 import { timeBlockKeys } from "@/lib/query-keys";
 import { trackGoal } from "@/lib/analytics";
+import i18n from "@/i18n";
 
 /**
  * Create a new time block
@@ -34,15 +35,18 @@ export function useCreateTimeBlock() {
       );
 
       toast({
-        title: "Time block created",
-        description: `"${newTimeBlock.title}" has been scheduled.`,
+        title: i18n.t("timeBlock.created"),
+        description: i18n.t("timeBlock.createdDescription", {
+          title: newTimeBlock.title,
+        }),
       });
     },
     onError: (error) => {
       toast({
         variant: "destructive",
-        title: "Failed to create time block",
-        description: error instanceof Error ? error.message : "Unknown error",
+        title: i18n.t("timeBlock.createFailed"),
+        description:
+          error instanceof Error ? error.message : i18n.t("timeBlock.unknownError"),
       });
     },
   });
@@ -78,8 +82,9 @@ export function useUpdateTimeBlock() {
     onError: (error) => {
       toast({
         variant: "destructive",
-        title: "Failed to update time block",
-        description: error instanceof Error ? error.message : "Unknown error",
+        title: i18n.t("timeBlock.updateFailed"),
+        description:
+          error instanceof Error ? error.message : i18n.t("timeBlock.unknownError"),
       });
     },
   });
@@ -105,15 +110,16 @@ export function useDeleteTimeBlock() {
       queryClient.invalidateQueries({ queryKey: timeBlockKeys.lists() });
 
       toast({
-        title: "Time block deleted",
-        description: "The time block has been deleted.",
+        title: i18n.t("timeBlock.deleted"),
+        description: i18n.t("timeBlock.deletedDescription"),
       });
     },
     onError: (error) => {
       toast({
         variant: "destructive",
-        title: "Failed to delete time block",
-        description: error instanceof Error ? error.message : "Unknown error",
+        title: i18n.t("timeBlock.deleteFailed"),
+        description:
+          error instanceof Error ? error.message : i18n.t("timeBlock.unknownError"),
       });
     },
   });
@@ -139,15 +145,18 @@ export function useQuickSchedule() {
       );
 
       toast({
-        title: "Task scheduled",
-        description: `"${newTimeBlock.title}" has been added to your calendar.`,
+        title: i18n.t("timeBlock.scheduled"),
+        description: i18n.t("timeBlock.scheduledDescription", {
+          title: newTimeBlock.title,
+        }),
       });
     },
     onError: (error) => {
       toast({
         variant: "destructive",
-        title: "Failed to schedule task",
-        description: error instanceof Error ? error.message : "Unknown error",
+        title: i18n.t("timeBlock.scheduleFailed"),
+        description:
+          error instanceof Error ? error.message : i18n.t("timeBlock.unknownError"),
       });
     },
   });
@@ -174,15 +183,18 @@ export function useAutoSchedule() {
       );
 
       toast({
-        title: "Task scheduled",
-        description: `"${newTimeBlock.title}" has been added to your calendar.`,
+        title: i18n.t("timeBlock.scheduled"),
+        description: i18n.t("timeBlock.scheduledDescription", {
+          title: newTimeBlock.title,
+        }),
       });
     },
     onError: (error) => {
       toast({
         variant: "destructive",
-        title: "Failed to schedule task",
-        description: error instanceof Error ? error.message : "Unknown error",
+        title: i18n.t("timeBlock.scheduleFailed"),
+        description:
+          error instanceof Error ? error.message : i18n.t("timeBlock.unknownError"),
       });
     },
   });

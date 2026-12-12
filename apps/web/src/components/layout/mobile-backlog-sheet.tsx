@@ -1,4 +1,5 @@
 import * as React from "react";
+import { useTranslation } from "react-i18next";
 import { Plus, Check, InboxIcon, Eraser } from "lucide-react";
 import type { Task } from "@open-sunsama/types";
 import { useTasks, useCreateTask, useCompleteTask } from "@/hooks/useTasks";
@@ -30,6 +31,7 @@ interface MobileBacklogSheetProps {
  * Opens from the left side on mobile devices
  */
 export function MobileBacklogSheet({ trigger, onTaskClick }: MobileBacklogSheetProps) {
+  const { t } = useTranslation();
   const [open, setOpen] = React.useState(false);
   const [isCleanupOpen, setIsCleanupOpen] = React.useState(false);
   const [newTaskTitle, setNewTaskTitle] = React.useState("");
@@ -88,7 +90,7 @@ export function MobileBacklogSheet({ trigger, onTaskClick }: MobileBacklogSheetP
       style={{ marginBottom: "env(safe-area-inset-bottom, 0px)" }}
     >
       <InboxIcon className="h-4 w-4" />
-      <span>Backlog</span>
+      <span>{t("mobile.backlog.title")}</span>
       {/* Badge - subtle inline style */}
       {backlogTasks.length > 0 && (
         <span className="flex h-5 min-w-5 items-center justify-center rounded-full bg-muted px-1.5 text-xs font-medium text-muted-foreground">
@@ -107,9 +109,9 @@ export function MobileBacklogSheet({ trigger, onTaskClick }: MobileBacklogSheetP
         <SheetHeader className="border-b p-4 shrink-0">
           <div className="flex items-center justify-between">
             <div>
-              <SheetTitle className="text-lg">Backlog</SheetTitle>
+              <SheetTitle className="text-lg">{t("mobile.backlog.title")}</SheetTitle>
               <p className="text-sm text-muted-foreground">
-                {backlogTasks.length} task{backlogTasks.length !== 1 ? "s" : ""}
+                {t("mobile.backlog.taskCount", { count: backlogTasks.length })}
               </p>
             </div>
             <div className="flex items-center gap-1">
@@ -124,7 +126,7 @@ export function MobileBacklogSheet({ trigger, onTaskClick }: MobileBacklogSheetP
                   }}
                 >
                   <Eraser className="h-5 w-5" />
-                  <span className="sr-only">Clean up backlog</span>
+                  <span className="sr-only">{t("shell.backlog.cleanUp")}</span>
                 </Button>
               )}
               <Button
@@ -134,7 +136,7 @@ export function MobileBacklogSheet({ trigger, onTaskClick }: MobileBacklogSheetP
                 onClick={() => setIsAddingTask(true)}
               >
                 <Plus className="h-5 w-5" />
-                <span className="sr-only">Add task</span>
+                <span className="sr-only">{t("mobile.backlog.addTask")}</span>
               </Button>
             </div>
           </div>
@@ -148,7 +150,7 @@ export function MobileBacklogSheet({ trigger, onTaskClick }: MobileBacklogSheetP
               value={newTaskTitle}
               onChange={(e) => setNewTaskTitle(e.target.value)}
               onKeyDown={handleKeyDown}
-              placeholder="What needs to be done?"
+              placeholder={t("mobile.backlog.placeholder")}
               className="mb-3 h-12 text-base" // Larger touch target
             />
             <div className="flex gap-2">
@@ -157,7 +159,7 @@ export function MobileBacklogSheet({ trigger, onTaskClick }: MobileBacklogSheetP
                 className="h-11 flex-1" // Touch-friendly
                 disabled={!newTaskTitle.trim() || createTask.isPending}
               >
-                {createTask.isPending ? "Adding..." : "Add Task"}
+                {createTask.isPending ? t("mobile.backlog.adding") : t("mobile.backlog.submit")}
               </Button>
               <Button
                 type="button"
@@ -168,7 +170,7 @@ export function MobileBacklogSheet({ trigger, onTaskClick }: MobileBacklogSheetP
                   setIsAddingTask(false);
                 }}
               >
-                Cancel
+                {t("common.cancel")}
               </Button>
             </div>
           </form>
@@ -188,9 +190,9 @@ export function MobileBacklogSheet({ trigger, onTaskClick }: MobileBacklogSheetP
                 <div className="mb-4 rounded-full bg-muted p-4">
                   <Check className="h-8 w-8 text-muted-foreground" />
                 </div>
-                <p className="text-base font-medium">All caught up!</p>
+                <p className="text-base font-medium">{t("mobile.backlog.allCaughtUp")}</p>
                 <p className="text-sm text-muted-foreground mt-1">
-                  No tasks in your backlog
+                  {t("mobile.backlog.empty")}
                 </p>
               </div>
             ) : (
@@ -214,7 +216,7 @@ export function MobileBacklogSheet({ trigger, onTaskClick }: MobileBacklogSheetP
         {!isLoading && backlogTasks.length > 0 && (
           <div className="border-t p-3 shrink-0">
             <p className="text-xs text-center text-muted-foreground">
-              Tap and hold to drag tasks to schedule them
+              {t("mobile.backlog.dragHint")}
             </p>
           </div>
         )}

@@ -1,4 +1,5 @@
 import * as React from "react";
+import { useTranslation } from "react-i18next";
 import { Clock, ChevronDown } from "lucide-react";
 import { cn, TIME_PRESETS, formatTimeDisplay, parseTimeInput } from "@/lib/utils";
 import {
@@ -73,6 +74,7 @@ function TimePresetItems({
   onCustom: () => void;
   onClear: () => void;
 }) {
+  const { t } = useTranslation();
   return (
     <>
       {TIME_PRESETS.map((preset) => (
@@ -81,18 +83,18 @@ function TimePresetItems({
           onClick={() => onSelect(preset.value)}
           className={cn("text-sm", value === preset.value && "bg-accent")}
         >
-          {preset.label}
+          {t(preset.labelKey)}
         </DropdownMenuItem>
       ))}
       <DropdownMenuSeparator />
       <DropdownMenuItem onClick={onCustom} className="text-sm text-muted-foreground">
-        Custom...
+        {t("task.time.custom")}
       </DropdownMenuItem>
       {value && (
         <>
           <DropdownMenuSeparator />
           <DropdownMenuItem onClick={onClear} className="text-sm text-muted-foreground">
-            Clear
+            {t("common.clear")}
           </DropdownMenuItem>
         </>
       )}
@@ -114,6 +116,7 @@ function CustomTimeInput({
   onCancel: () => void;
   buttonType?: "button" | "submit";
 }) {
+  const { t } = useTranslation();
   return (
     <div className="flex flex-col gap-1.5">
       <div className="flex items-center gap-2">
@@ -126,16 +129,16 @@ function CustomTimeInput({
             if (e.key === "Escape") onCancel();
           }}
           onBlur={onSubmit}
-          placeholder="e.g. 30m, 1.5h"
+          placeholder={t("task.time.placeholder")}
           className="h-8 w-24 text-sm"
           autoFocus
         />
         <Button type={buttonType} size="sm" variant="ghost" className="h-7 px-2 text-xs" onClick={onCancel}>
-          Cancel
+          {t("common.cancel")}
         </Button>
       </div>
       <span className="text-xs text-muted-foreground">
-        Formats: 30, 30m, 1h, 1.5h, 1h30m
+        {t("task.time.formats")}
       </span>
     </div>
   );
@@ -151,12 +154,13 @@ interface EstimatedTimeFieldProps {
  * Estimated time field with label for task forms.
  */
 export function EstimatedTimeField({ value, onChange, onBlur }: EstimatedTimeFieldProps) {
+  const { t } = useTranslation();
   const field = useTimeField({ value, onChange, onComplete: onBlur });
 
   if (field.isCustomMode) {
     return (
       <div className="space-y-1.5">
-        <Label className="text-xs font-medium text-muted-foreground">Estimated time</Label>
+        <Label className="text-xs font-medium text-muted-foreground">{t("task.fields.estimatedTime")}</Label>
         <CustomTimeInput
           value={field.customValue}
           onChange={field.setCustomValue}
@@ -169,12 +173,12 @@ export function EstimatedTimeField({ value, onChange, onBlur }: EstimatedTimeFie
 
   return (
     <div className="space-y-1.5">
-      <Label className="text-xs font-medium text-muted-foreground">Estimated time</Label>
+      <Label className="text-xs font-medium text-muted-foreground">{t("task.fields.estimatedTime")}</Label>
       <DropdownMenu>
         <DropdownMenuTrigger asChild>
           <Button variant="outline" size="sm" className={cn("h-8 gap-1.5 text-sm font-normal", !value && "text-muted-foreground")}>
             <Clock className="h-3.5 w-3.5" />
-            {field.displayValue || "Add estimate"}
+            {field.displayValue || t("task.time.addEstimate")}
             <ChevronDown className="h-3 w-3 opacity-50" />
           </Button>
         </DropdownMenuTrigger>
@@ -195,6 +199,7 @@ interface CompactEstimatedTimeFieldProps {
  * Compact estimated time field without label for add task modal.
  */
 export function CompactEstimatedTimeField({ value, onChange }: CompactEstimatedTimeFieldProps) {
+  const { t } = useTranslation();
   const field = useTimeField({ value, onChange });
 
   if (field.isCustomMode) {
@@ -214,7 +219,7 @@ export function CompactEstimatedTimeField({ value, onChange }: CompactEstimatedT
       <DropdownMenuTrigger asChild>
         <Button type="button" variant="outline" size="sm" className={cn("h-8 gap-1.5 text-sm font-normal", !value && "text-muted-foreground")}>
           <Clock className="h-3.5 w-3.5" />
-          {field.displayValue || "Add estimate"}
+          {field.displayValue || t("task.time.addEstimate")}
           <ChevronDown className="h-3 w-3 opacity-50" />
         </Button>
       </DropdownMenuTrigger>

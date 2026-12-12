@@ -1,4 +1,5 @@
 import * as React from "react";
+import { useTranslation } from "react-i18next";
 import { useNavigate } from "@tanstack/react-router";
 import { useQueryClient } from "@tanstack/react-query";
 import { format } from "date-fns";
@@ -26,6 +27,7 @@ interface DesktopShortcutsHandlerProps {
  * before emitting. Renders nothing, and does nothing outside Tauri.
  */
 export function DesktopShortcutsHandler({ onAddTask }: DesktopShortcutsHandlerProps) {
+  const { t } = useTranslation();
   const navigate = useNavigate();
   const queryClient = useQueryClient();
 
@@ -69,18 +71,21 @@ export function DesktopShortcutsHandler({ onAddTask }: DesktopShortcutsHandlerPr
       } else {
         void navigate({ to: "/app" });
         toast({
-          title: "Nothing planned for today",
-          description: `Press ${keys(SHORTCUTS.desktopQuickAdd)} to add a task, then ${keys(SHORTCUTS.desktopStartFocus)} to focus on it.`,
+          title: t("shortcuts.toasts.nothingPlanned"),
+          description: t("shortcuts.toasts.nothingPlannedDescription", {
+            quickAdd: keys(SHORTCUTS.desktopQuickAdd),
+            focus: keys(SHORTCUTS.desktopStartFocus),
+          }),
         });
       }
     } catch {
       toast({
         variant: "destructive",
-        title: "Couldn't start focus mode",
-        description: "Check your connection and try again.",
+        title: t("shortcuts.toasts.focusFailed"),
+        description: t("shortcuts.toasts.connectionCheck"),
       });
     }
-  }, [navigate, queryClient]);
+  }, [navigate, queryClient, t]);
 
   const handleStartFocusEvent = React.useCallback(() => {
     void handleStartFocus();

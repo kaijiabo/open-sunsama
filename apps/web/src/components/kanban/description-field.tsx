@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { cn } from "@/lib/utils";
 import { Label } from "@/components/ui";
 import { RichTextEditor } from "@/components/ui/rich-text-editor.lazy";
@@ -22,17 +23,18 @@ export function DescriptionField({
   onChange,
   onBlur,
 }: DescriptionFieldProps) {
+  const { t } = useTranslation();
   return (
     <div className="space-y-1.5">
       <Label className="text-xs font-medium text-muted-foreground">
-        Notes
+        {t("task.fields.notes")}
       </Label>
       {isEditing ? (
         <div onBlur={onBlur}>
           <RichTextEditor
             value={description}
             onChange={onChange}
-            placeholder="Notes..."
+            placeholder={t("task.fields.notesPlaceholder")}
             minHeight="100px"
           />
         </div>
@@ -48,7 +50,7 @@ export function DescriptionField({
           {description ? (
             <HtmlContent html={description} />
           ) : (
-            <span className="text-sm">Notes...</span>
+            <span className="text-sm">{t("task.fields.notesPlaceholder")}</span>
           )}
         </div>
       )}

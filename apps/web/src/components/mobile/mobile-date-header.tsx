@@ -1,4 +1,5 @@
 import * as React from "react";
+import { useTranslation } from "react-i18next";
 import {
   addDays,
   addWeeks,
@@ -11,6 +12,7 @@ import {
 } from "date-fns";
 import { ChevronDown, CornerUpLeft } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { getDateLocale } from "@/lib/date-locale";
 import { useAuth } from "@/hooks/useAuth";
 import { useQuery } from "@tanstack/react-query";
 import type { Task } from "@open-sunsama/types";
@@ -44,6 +46,7 @@ export function MobileDateHeader({
   hideStrip,
   children,
 }: MobileDateHeaderProps) {
+  const { t } = useTranslation();
   const onToday = isToday(selectedDate);
 
   return (
@@ -54,10 +57,12 @@ export function MobileDateHeader({
           <button
             type="button"
             className="flex min-w-0 items-center gap-1 rounded-lg px-1.5 py-1 text-left active:bg-muted"
-            aria-label={`Pick a date. Showing ${format(selectedDate, "EEEE, MMMM d")}`}
+            aria-label={t("mobile.tasks.pickDate", {
+              date: format(selectedDate, "EEEE, MMMM d", { locale: getDateLocale() }),
+            })}
           >
             <span className="truncate text-lg font-semibold tracking-tight">
-              {format(selectedDate, "MMMM")}
+              {format(selectedDate, "MMMM", { locale: getDateLocale() })}
             </span>
             {!isSameYear(selectedDate, new Date()) && (
               <span className="text-lg font-semibold tracking-tight text-muted-foreground">
@@ -75,7 +80,7 @@ export function MobileDateHeader({
             className="ml-0.5 flex h-7 shrink-0 animate-[today-pill-in_220ms_cubic-bezier(0.34,1.56,0.64,1)] items-center gap-1 rounded-full bg-primary/10 px-2.5 text-[13px] font-semibold text-primary active:scale-95"
           >
             <CornerUpLeft className="h-3.5 w-3.5" strokeWidth={2.5} />
-            Today
+            {t("common.today")}
           </button>
         )}
 
@@ -158,6 +163,7 @@ function DayPill({
   tabbable: boolean;
 }) {
   const today = isToday(day);
+  const { t } = useTranslation();
   const dateString = format(day, "yyyy-MM-dd");
   // Reads the day's cache (seeded by the range prefetch, kept current by
   // mutations) without firing a request per pill.
@@ -176,7 +182,15 @@ function DayPill({
       onClick={onSelect}
       tabIndex={tabbable ? 0 : -1}
       aria-pressed={selected}
-      aria-label={`${format(day, "EEEE, MMMM d")}${total ? `, ${open} open of ${total} tasks` : ""}`}
+      aria-label={
+        total
+          ? t("mobile.tasks.dayAriaWithTasks", {
+              date: format(day, "EEEE, MMMM d", { locale: getDateLocale() }),
+              open,
+              total,
+            })
+          : format(day, "EEEE, MMMM d", { locale: getDateLocale() })
+      }
       data-date={dateString}
       className="group flex flex-col items-center gap-1 pt-0.5"
     >
@@ -186,7 +200,7 @@ function DayPill({
           selected ? "text-foreground" : today ? "text-primary" : "text-muted-foreground/70"
         )}
       >
-        {format(day, "EEEEE")}
+        {format(day, "EEEEE", { locale: getDateLocale() })}
       </span>
       <span
         className={cn(

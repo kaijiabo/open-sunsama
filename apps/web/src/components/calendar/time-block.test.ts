@@ -1,5 +1,16 @@
-import { describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import i18n from "@/i18n";
+import { setUses24HourClock } from "@/lib/time-format";
 import { blockTooltip, isTimeBlockCompleted } from "./time-block";
+
+// Tooltips follow the active language and the host's clock preference, so pin
+// both instead of inheriting them from the machine running the tests.
+beforeEach(async () => {
+  await i18n.changeLanguage("en");
+  setUses24HourClock(false);
+});
+
+afterEach(() => setUses24HourClock(null));
 
 describe("blockTooltip", () => {
   it("shows the title, then the start and end time", () => {

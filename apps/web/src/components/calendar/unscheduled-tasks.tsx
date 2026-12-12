@@ -1,4 +1,5 @@
 import * as React from "react";
+import { useTranslation } from "react-i18next";
 import { ListTodo } from "lucide-react";
 import type { Task } from "@open-sunsama/types";
 import { cn } from "@/lib/utils";
@@ -34,6 +35,7 @@ export function UnscheduledTasksPanel({
   onTaskClick,
   className,
 }: UnscheduledTasksProps) {
+  const { t } = useTranslation();
   const taskCount = tasks.length;
   const completeTask = useCompleteTask();
 
@@ -45,7 +47,9 @@ export function UnscheduledTasksPanel({
         <div className="flex items-center gap-2">
           <ListTodo className="h-4 w-4 text-muted-foreground" />
           <div className="leading-tight">
-            <h3 className="text-sm font-semibold">Unscheduled</h3>
+            <h3 className="text-sm font-semibold">
+              {t("calendar.unscheduled.title")}
+            </h3>
             {dateLabel && (
               <p className="text-[11px] text-muted-foreground">{dateLabel}</p>
             )}
@@ -76,10 +80,10 @@ export function UnscheduledTasksPanel({
                 <ListTodo className="h-5 w-5 text-muted-foreground" />
               </div>
               <p className="text-sm text-muted-foreground">
-                No unscheduled tasks
+                {t("calendar.unscheduled.empty")}
               </p>
               <p className="text-xs text-muted-foreground mt-1">
-                Drag tasks here from the backlog or create new ones
+                {t("calendar.unscheduled.emptyHint")}
               </p>
             </div>
           ) : (

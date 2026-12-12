@@ -1,4 +1,5 @@
 import * as React from "react";
+import { useTranslation } from "react-i18next";
 import { Pencil, Eye, Unlink, Trash2 } from "lucide-react";
 import type { TimeBlock } from "@open-sunsama/types";
 import {
@@ -27,6 +28,7 @@ export function TimeBlockContextMenu({
   onEditBlock,
   onViewTask,
 }: TimeBlockContextMenuProps) {
+  const { t } = useTranslation();
   const deleteTimeBlock = useDeleteTimeBlock();
   const updateTimeBlock = useUpdateTimeBlock();
 
@@ -55,8 +57,10 @@ export function TimeBlockContextMenu({
     });
 
     toast({
-      title: "Task unlinked",
-      description: `"${timeBlock.title}" is no longer linked to a task.`,
+      title: t("timeBlock.contextMenu.taskUnlinked"),
+      description: t("timeBlock.contextMenu.unlinkedDescription", {
+        title: timeBlock.title,
+      }),
     });
   };
 
@@ -66,8 +70,10 @@ export function TimeBlockContextMenu({
     await deleteTimeBlock.mutateAsync(timeBlock.id);
 
     toast({
-      title: "Time block deleted",
-      description: `"${deletedBlock.title}" has been removed from your calendar.`,
+      title: t("timeBlock.contextMenu.deleted"),
+      description: t("timeBlock.contextMenu.deletedDescription", {
+        title: deletedBlock.title,
+      }),
     });
   };
 
@@ -80,12 +86,12 @@ export function TimeBlockContextMenu({
           {hasLinkedTask ? (
             <>
               <Eye className="mr-2 h-4 w-4" />
-              Open Task
+              {t("timeBlock.contextMenu.openTask")}
             </>
           ) : (
             <>
               <Pencil className="mr-2 h-4 w-4" />
-              Edit
+              {t("timeBlock.contextMenu.edit")}
             </>
           )}
           <ContextMenuShortcut>Enter</ContextMenuShortcut>
@@ -95,7 +101,7 @@ export function TimeBlockContextMenu({
         {hasLinkedTask && (
           <ContextMenuItem onClick={handleEditBlock}>
             <Pencil className="mr-2 h-4 w-4" />
-            Edit Time Block
+            {t("timeBlock.contextMenu.editBlock")}
           </ContextMenuItem>
         )}
 
@@ -106,7 +112,7 @@ export function TimeBlockContextMenu({
           <>
             <ContextMenuItem onClick={handleUnlinkTask}>
               <Unlink className="mr-2 h-4 w-4" />
-              Unlink Task
+              {t("timeBlock.contextMenu.unlinkTask")}
             </ContextMenuItem>
             <ContextMenuSeparator />
           </>
@@ -118,7 +124,7 @@ export function TimeBlockContextMenu({
           className="text-destructive focus:text-destructive focus:bg-destructive/10"
         >
           <Trash2 className="mr-2 h-4 w-4" />
-          Delete
+          {t("common.delete")}
           <ContextMenuShortcut>⌫</ContextMenuShortcut>
         </ContextMenuItem>
       </ContextMenuContent>

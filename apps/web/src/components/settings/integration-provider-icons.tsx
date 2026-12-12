@@ -13,7 +13,7 @@ export interface IntegrationProviderConfig {
   /** Tailwind classes for the source chip shown on task cards. */
   chipColor: string;
   /** What the user should expect after connecting. */
-  blurb: string;
+  blurbKey: string;
 }
 
 export function TodoistIcon({ className }: { className?: string }) {
@@ -30,7 +30,7 @@ export const INTEGRATION_PROVIDER_CONFIG: Record<string, IntegrationProviderConf
     name: "Todoist",
     icon: TodoistIcon,
     chipColor: "#E44332",
-    blurb: "Import one task at a time into your backlog. Nothing is written back to Todoist.",
+    blurbKey: "settings.integrations.providers.todoistBlurb",
   },
 };
 
@@ -42,7 +42,7 @@ export function getIntegrationProviderConfig(
       name: provider,
       icon: Plug,
       chipColor: "#6366F1",
-      blurb: "",
+      blurbKey: "",
     }
   );
 }

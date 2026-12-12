@@ -1,4 +1,6 @@
 import * as React from "react";
+import { Trans, useTranslation } from "react-i18next";
+import type { TFunction } from "i18next";
 import {
   Check,
   ChevronDown,
@@ -94,13 +96,14 @@ function useCopy() {
   return { copied, copy };
 }
 
-function CopyButton({ text, field, copied, onCopy, label = "Copy" }: {
+function CopyButton({ text, field, copied, onCopy, label }: {
   text: string;
   field: string;
   copied: string | null;
   onCopy: (text: string, field: string) => void;
   label?: string;
 }) {
+  const { t } = useTranslation();
   return (
     <Button
       variant="ghost"
@@ -111,12 +114,12 @@ function CopyButton({ text, field, copied, onCopy, label = "Copy" }: {
       {copied === field ? (
         <>
           <Check className="h-3.5 w-3.5 text-green-500" />
-          Copied
+          {t("mcp.copied")}
         </>
       ) : (
         <>
           <Copy className="h-3.5 w-3.5" />
-          {label}
+          {label ?? t("mcp.copy")}
         </>
       )}
     </Button>
@@ -163,13 +166,13 @@ function ExternalButton({ href, children }: { href: string; children: React.Reac
 
 type ClientTab = "claude" | "chatgpt" | "claude-code" | "cursor" | "vscode" | "other";
 
-const CLIENT_TABS: { id: ClientTab; label: string }[] = [
+const CLIENT_TABS: { id: ClientTab; label: string; labelKey?: string }[] = [
   { id: "claude", label: "Claude" },
   { id: "chatgpt", label: "ChatGPT" },
   { id: "claude-code", label: "Claude Code" },
   { id: "cursor", label: "Cursor" },
   { id: "vscode", label: "VS Code" },
-  { id: "other", label: "Other" },
+  { id: "other", label: "Other", labelKey: "mcp.clients.other" },
 ];
 
 const CURSOR_INSTALL_URL = `cursor://anysphere.cursor-deeplink/mcp/install?name=open-sunsama&config=${btoa(
@@ -184,30 +187,37 @@ function ConnectorInstructions({ client, copied, onCopy }: {
   copied: string | null;
   onCopy: (text: string, field: string) => void;
 }) {
+  const { t } = useTranslation();
   switch (client) {
     case "claude":
       return (
         <div className="space-y-3">
           <Steps>
             <li>
-              In Claude, open <span className="font-medium">Settings → Customize → Connectors</span> and click{" "}
-              <span className="font-medium">Add</span>.
+              <Trans
+                i18nKey="mcp.connector.claude.step1"
+                components={{ ui: <span className="font-medium" /> }}
+              />
             </li>
             <li>
-              Name it <span className="font-medium">Open Sunsama</span>, paste the connector URL as the{" "}
-              <span className="font-medium">MCP server URL</span>, and click <span className="font-medium">Continue</span>.
+              <Trans
+                i18nKey="mcp.connector.claude.step2"
+                components={{ ui: <span className="font-medium" /> }}
+              />
             </li>
             <li>
-              Keep the detected sign-in settings and click <span className="font-medium">Add</span>. Then click{" "}
-              <span className="font-medium">Connect</span>, sign in to Open Sunsama, and choose{" "}
-              <span className="font-medium">Allow access</span>.
+              <Trans
+                i18nKey="mcp.connector.claude.step3"
+                components={{ ui: <span className="font-medium" /> }}
+              />
             </li>
           </Steps>
           <p className="text-xs text-muted-foreground">
-            Works in claude.ai, Claude Desktop, and the Claude mobile apps. On Team and Enterprise plans,
-            an owner adds it under Organization settings → Connectors first.
+            {t("mcp.connector.claude.hint")}
           </p>
-          <ExternalButton href="https://claude.ai/new#customize/connectors">Open Claude connectors</ExternalButton>
+          <ExternalButton href="https://claude.ai/new#customize/connectors">
+            {t("mcp.connector.claude.openButton")}
+          </ExternalButton>
         </div>
       );
     case "chatgpt":
@@ -215,31 +225,36 @@ function ConnectorInstructions({ client, copied, onCopy }: {
         <div className="space-y-3">
           <Steps>
             <li>
-              In ChatGPT, open <span className="font-medium">Settings → Security and login</span> and turn on{" "}
-              <span className="font-medium">Developer mode</span>.
+              <Trans
+                i18nKey="mcp.connector.chatgpt.step1"
+                components={{ ui: <span className="font-medium" /> }}
+              />
             </li>
             <li>
-              Go to <span className="font-medium">Plugins</span>, click <span className="font-medium">+</span>, name
-              it <span className="font-medium">Open Sunsama</span>, and paste the connector URL under{" "}
-              <span className="font-medium">Connection</span>.
+              <Trans
+                i18nKey="mcp.connector.chatgpt.step2"
+                components={{ ui: <span className="font-medium" /> }}
+              />
             </li>
             <li>
-              Leave authentication on <span className="font-medium">OAuth</span>, check{" "}
-              <span className="font-medium">I understand and want to continue</span>, click{" "}
-              <span className="font-medium">Create</span>, sign in to Open Sunsama, and choose{" "}
-              <span className="font-medium">Allow access</span>.
+              <Trans
+                i18nKey="mcp.connector.chatgpt.step3"
+                components={{ ui: <span className="font-medium" /> }}
+              />
             </li>
           </Steps>
           <p className="text-xs text-muted-foreground">
-            Developer mode is available on paid ChatGPT plans. Workspace admins may need to allow it.
+            {t("mcp.connector.chatgpt.hint")}
           </p>
-          <ExternalButton href="https://chatgpt.com/plugins">Open ChatGPT plugins</ExternalButton>
+          <ExternalButton href="https://chatgpt.com/plugins">
+            {t("mcp.connector.chatgpt.openButton")}
+          </ExternalButton>
         </div>
       );
     case "claude-code":
       return (
         <div className="space-y-3">
-          <p className="text-sm">Run this in your terminal:</p>
+          <p className="text-sm">{t("mcp.connector.claudeCode.runInTerminal")}</p>
           <CodeBlock
             code={`claude mcp add --transport http open-sunsama ${MCP_URL}`}
             field="claude-code"
@@ -247,8 +262,13 @@ function ConnectorInstructions({ client, copied, onCopy }: {
             onCopy={onCopy}
           />
           <p className="text-sm text-muted-foreground">
-            Then run <code className="rounded bg-muted px-1 py-0.5 text-xs">/mcp</code> inside Claude Code,
-            pick <span className="font-medium text-foreground">open-sunsama</span>, and choose Authenticate.
+            <Trans
+              i18nKey="mcp.connector.claudeCode.thenRun"
+              components={{
+                code: <code className="rounded bg-muted px-1 py-0.5 text-xs" />,
+                name: <span className="font-medium text-foreground" />,
+              }}
+            />
           </p>
         </div>
       );
@@ -258,13 +278,17 @@ function ConnectorInstructions({ client, copied, onCopy }: {
           <Button asChild size="sm" className="h-8 gap-1.5 text-xs">
             <a href={CURSOR_INSTALL_URL}>
               <PlugZap className="h-3.5 w-3.5" />
-              Add to Cursor
+              {t("mcp.connector.cursor.addButton")}
             </a>
           </Button>
           <p className="text-sm text-muted-foreground">
-            Or add this to <code className="rounded bg-muted px-1 py-0.5 text-xs">~/.cursor/mcp.json</code>,
-            then click <span className="font-medium text-foreground">Connect</span> next to open-sunsama in
-            Cursor Settings → MCP:
+            <Trans
+              i18nKey="mcp.connector.cursor.orAdd"
+              components={{
+                code: <code className="rounded bg-muted px-1 py-0.5 text-xs" />,
+                ui: <span className="font-medium text-foreground" />,
+              }}
+            />
           </p>
           <CodeBlock
             code={JSON.stringify({ mcpServers: { "open-sunsama": { url: MCP_URL } } }, null, 2)}
@@ -281,12 +305,16 @@ function ConnectorInstructions({ client, copied, onCopy }: {
           <Button asChild size="sm" className="h-8 gap-1.5 text-xs">
             <a href={VSCODE_INSTALL_URL}>
               <PlugZap className="h-3.5 w-3.5" />
-              Add to VS Code
+              {t("mcp.connector.vscode.addButton")}
             </a>
           </Button>
           <p className="text-sm text-muted-foreground">
-            Or add this to <code className="rounded bg-muted px-1 py-0.5 text-xs">.vscode/mcp.json</code>.
-            VS Code opens the sign-in page when the server first starts:
+            <Trans
+              i18nKey="mcp.connector.vscode.orAdd"
+              components={{
+                code: <code className="rounded bg-muted px-1 py-0.5 text-xs" />,
+              }}
+            />
           </p>
           <CodeBlock
             code={JSON.stringify({ servers: { "open-sunsama": { type: "http", url: MCP_URL } } }, null, 2)}
@@ -300,20 +328,22 @@ function ConnectorInstructions({ client, copied, onCopy }: {
     case "other":
       return (
         <div className="space-y-3 text-sm">
-          <p>
-            Any MCP client that supports remote servers with OAuth can connect: add the connector URL as a
-            Streamable HTTP server and it will send you here to sign in.
+          <p>{t("mcp.connector.other.intro")}</p>
+          <p className="text-muted-foreground">
+            <Trans
+              i18nKey="mcp.connector.other.windsurf"
+              values={{
+                config: `"open-sunsama": { "serverUrl": "${MCP_URL}" }`,
+              }}
+              components={{
+                config: <code className="rounded bg-muted px-1 py-0.5 text-xs" />,
+                server: <code className="rounded bg-muted px-1 py-0.5 text-xs" />,
+                path: <code className="rounded bg-muted px-1 py-0.5 text-xs" />,
+              }}
+            />
           </p>
           <p className="text-muted-foreground">
-            Windsurf: add{" "}
-            <code className="rounded bg-muted px-1 py-0.5 text-xs">
-              {`"open-sunsama": { "serverUrl": "${MCP_URL}" }`}
-            </code>{" "}
-            under <code className="rounded bg-muted px-1 py-0.5 text-xs">mcpServers</code> in{" "}
-            <code className="rounded bg-muted px-1 py-0.5 text-xs">~/.codeium/windsurf/mcp_config.json</code>.
-          </p>
-          <p className="text-muted-foreground">
-            Client can't do OAuth? Use an API key below instead.
+            {t("mcp.connector.other.apiKeyHint")}
           </p>
         </div>
       );
@@ -321,24 +351,24 @@ function ConnectorInstructions({ client, copied, onCopy }: {
 }
 
 function ConnectorCard() {
+  const { t } = useTranslation();
   const [client, setClient] = React.useState<ClientTab>("claude");
   const { copied, copy } = useCopy();
 
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Connect AI assistants</CardTitle>
-        <CardDescription>
-          Add Open Sunsama to Claude, ChatGPT, Cursor, and other MCP clients. You sign in once and
-          approve access. There's no API key to paste.
-        </CardDescription>
+        <CardTitle>{t("mcp.connector.title")}</CardTitle>
+        <CardDescription>{t("mcp.connector.description")}</CardDescription>
       </CardHeader>
       <CardContent className="space-y-5">
         <div className="rounded-lg border bg-muted/30 p-4">
           <div className="flex items-start gap-3">
             <Link2 className="mt-0.5 h-5 w-5 shrink-0 text-muted-foreground" />
             <div className="min-w-0 flex-1 space-y-1.5">
-              <p className="text-sm font-medium">Connector URL</p>
+              <p className="text-sm font-medium">
+                {t("mcp.connector.urlLabel")}
+              </p>
               <div className="flex min-w-0 items-center gap-1.5">
                 <code className="min-w-0 truncate rounded bg-background px-2 py-1 font-mono text-xs select-all">
                   {MCP_URL}
@@ -362,7 +392,7 @@ function ConnectorCard() {
                     : "text-muted-foreground hover:text-foreground"
                 )}
               >
-                {tab.label}
+                {tab.labelKey ? t(tab.labelKey) : tab.label}
               </button>
             ))}
           </div>
@@ -377,26 +407,33 @@ function ConnectorCard() {
 // Connected apps
 // ---------------------------------------------------------------------------
 
-function formatRelative(iso: string | null): string {
-  if (!iso) return "never";
+function formatRelative(
+  iso: string | null,
+  t: TFunction,
+  language: string
+): string {
+  if (!iso) return t("mcp.relative.never");
   const minutes = Math.round((Date.now() - new Date(iso).getTime()) / 60000);
-  if (minutes < 1) return "just now";
-  if (minutes < 60) return `${minutes}m ago`;
+  if (minutes < 1) return t("mcp.relative.justNow");
+  if (minutes < 60) return t("mcp.relative.minutesAgo", { minutes });
   const hours = Math.round(minutes / 60);
-  if (hours < 24) return `${hours}h ago`;
+  if (hours < 24) return t("mcp.relative.hoursAgo", { hours });
   const days = Math.round(hours / 24);
-  return days < 30 ? `${days}d ago` : new Date(iso).toLocaleDateString();
+  return days < 30
+    ? t("mcp.relative.daysAgo", { days })
+    : new Date(iso).toLocaleDateString(language);
 }
 
 function ConnectedAppsCard() {
+  const { t, i18n } = useTranslation();
   const { data: connections, isLoading } = useMcpConnections();
   const disconnect = useDisconnectMcpConnection();
 
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Connected apps</CardTitle>
-        <CardDescription>AI assistants you've allowed to access your account.</CardDescription>
+        <CardTitle>{t("mcp.connected.title")}</CardTitle>
+        <CardDescription>{t("mcp.connected.description")}</CardDescription>
       </CardHeader>
       <CardContent>
         {isLoading ? (
@@ -405,7 +442,7 @@ function ConnectedAppsCard() {
           </div>
         ) : !connections?.length ? (
           <p className="py-2 text-sm text-muted-foreground">
-            Nothing connected yet. Add the connector URL above to Claude or ChatGPT to get started.
+            {t("mcp.connected.empty")}
           </p>
         ) : (
           <ul className="divide-y">
@@ -421,8 +458,21 @@ function ConnectedAppsCard() {
                   <p className="truncate text-sm font-medium">{connection.clientName}</p>
                   <p className="truncate text-xs text-muted-foreground">
                     {connection.verifiedDomain ? `${connection.verifiedDomain} · ` : ""}
-                    Connected {formatRelative(connection.connectedAt)} · Last used{" "}
-                    {formatRelative(connection.lastUsedAt)}
+                    {t("mcp.connected.connectedAt", {
+                      time: formatRelative(
+                        connection.connectedAt,
+                        t,
+                        i18n.language
+                      ),
+                    })}{" "}
+                    ·{" "}
+                    {t("mcp.connected.lastUsed", {
+                      time: formatRelative(
+                        connection.lastUsedAt,
+                        t,
+                        i18n.language
+                      ),
+                    })}
                   </p>
                 </div>
                 <Button
@@ -432,7 +482,7 @@ function ConnectedAppsCard() {
                   disabled={disconnect.isPending && disconnect.variables === connection.clientId}
                   onClick={() => disconnect.mutate(connection.clientId)}
                 >
-                  Disconnect
+                  {t("mcp.connected.disconnect")}
                 </Button>
               </li>
             ))}
@@ -449,12 +499,35 @@ function ConnectedAppsCard() {
 
 type KeyClientTab = "cursor" | "claude" | "vscode" | "windsurf" | "remote";
 
-const KEY_CLIENT_TABS: { id: KeyClientTab; label: string; path: string }[] = [
-  { id: "cursor", label: "Cursor", path: "~/.cursor/mcp.json or Cursor Settings → MCP" },
-  { id: "claude", label: "Claude Desktop", path: "~/Library/Application Support/Claude/claude_desktop_config.json" },
+const KEY_CLIENT_TABS: {
+  id: KeyClientTab;
+  label: string;
+  labelKey?: string;
+  path?: string;
+  pathKey?: string;
+}[] = [
+  {
+    id: "cursor",
+    label: "Cursor",
+    pathKey: "mcp.keyClients.cursorPath",
+  },
+  {
+    id: "claude",
+    label: "Claude Desktop",
+    path: "~/Library/Application Support/Claude/claude_desktop_config.json",
+  },
   { id: "vscode", label: "VS Code", path: ".vscode/mcp.json" },
-  { id: "windsurf", label: "Windsurf", path: "~/.codeium/windsurf/mcp_config.json" },
-  { id: "remote", label: "Remote + header", path: "Any client that lets you set request headers" },
+  {
+    id: "windsurf",
+    label: "Windsurf",
+    path: "~/.codeium/windsurf/mcp_config.json",
+  },
+  {
+    id: "remote",
+    label: "Remote + header",
+    labelKey: "mcp.keyClients.remote",
+    pathKey: "mcp.keyClients.remotePath",
+  },
 ];
 
 function maskKey(key: string): string {
@@ -485,6 +558,7 @@ function apiKeyConfig(client: KeyClientTab, key: string): string {
 }
 
 function ApiKeyCard() {
+  const { t } = useTranslation();
   const [open, setOpen] = React.useState(false);
   const [client, setClient] = React.useState<KeyClientTab>("cursor");
   const [showKey, setShowKey] = React.useState(false);
@@ -505,7 +579,7 @@ function ApiKeyCard() {
     setShowKey(true);
   };
 
-  const activeTab = KEY_CLIENT_TABS.find((t) => t.id === client)!;
+  const activeTab = KEY_CLIENT_TABS.find((tab) => tab.id === client)!;
 
   return (
     <Card>
@@ -516,10 +590,14 @@ function ApiKeyCard() {
         aria-expanded={open}
       >
         <div className="space-y-1.5">
-          <h3 className="font-semibold leading-none tracking-tight">Use an API key instead</h3>
+          <h3 className="font-semibold leading-none tracking-tight">
+            {t("mcp.apiKey.title")}
+          </h3>
           <p className="text-sm text-muted-foreground">
-            For the local command-line server (<code className="text-xs">npx @open-sunsama/mcp</code>) or
-            clients that can't sign in with OAuth.
+            <Trans
+              i18nKey="mcp.apiKey.description"
+              components={{ code: <code className="text-xs" /> }}
+            />
           </p>
         </div>
         <ChevronDown
@@ -534,7 +612,9 @@ function ApiKeyCard() {
               <div className="flex min-w-0 items-start gap-3">
                 <KeyRound className="mt-0.5 h-5 w-5 shrink-0 text-muted-foreground" />
                 <div className="min-w-0 space-y-1">
-                  <p className="text-sm font-medium">MCP API key</p>
+                  <p className="text-sm font-medium">
+                    {t("mcp.apiKey.keyLabel")}
+                  </p>
                   {mcpKey ? (
                     <div className="flex min-w-0 items-center gap-1.5">
                       <code className="min-w-0 truncate rounded bg-background px-2 py-1 font-mono text-xs select-all">
@@ -545,7 +625,11 @@ function ApiKeyCard() {
                         size="sm"
                         className="h-6 w-6 shrink-0 p-0"
                         onClick={() => setShowKey(!showKey)}
-                        aria-label={showKey ? "Hide key" : "Show key"}
+                        aria-label={
+                          showKey
+                            ? t("mcp.apiKey.hideKey")
+                            : t("mcp.apiKey.showKey")
+                        }
                       >
                         {showKey ? <EyeOff className="h-3.5 w-3.5" /> : <Eye className="h-3.5 w-3.5" />}
                       </Button>
@@ -554,7 +638,7 @@ function ApiKeyCard() {
                         size="sm"
                         className="h-6 w-6 shrink-0 p-0"
                         onClick={() => copy(mcpKey, "apiKey")}
-                        aria-label="Copy key"
+                        aria-label={t("mcp.apiKey.copyKey")}
                       >
                         {copied === "apiKey" ? (
                           <Check className="h-3.5 w-3.5 text-green-500" />
@@ -565,7 +649,7 @@ function ApiKeyCard() {
                     </div>
                   ) : (
                     <p className="text-xs text-muted-foreground">
-                      No key yet. Generate one to fill in the config below.
+                      {t("mcp.apiKey.noKey")}
                     </p>
                   )}
                 </div>
@@ -582,7 +666,7 @@ function ApiKeyCard() {
                 ) : (
                   <RefreshCw className="mr-1.5 h-3.5 w-3.5" />
                 )}
-                {mcpKey ? "New key" : "Generate key"}
+                {mcpKey ? t("mcp.apiKey.newKey") : t("mcp.apiKey.generateKey")}
               </Button>
             </div>
           </div>
@@ -600,13 +684,17 @@ function ApiKeyCard() {
                       : "text-muted-foreground hover:text-foreground"
                   )}
                 >
-                  {tab.label}
+                  {tab.labelKey ? t(tab.labelKey) : tab.label}
                 </button>
               ))}
             </div>
             <div className="space-y-1.5">
-              <p className="text-xs font-medium text-muted-foreground">Configuration file location:</p>
-              <p className="text-xs text-muted-foreground/80">{activeTab.path}</p>
+              <p className="text-xs font-medium text-muted-foreground">
+                {t("mcp.apiKey.configLocation")}
+              </p>
+              <p className="text-xs text-muted-foreground/80">
+                {activeTab.pathKey ? t(activeTab.pathKey) : activeTab.path}
+              </p>
             </div>
             <div className="relative">
               <div className="absolute right-2 top-2 z-10">

@@ -1,4 +1,5 @@
 import * as React from "react";
+import { useTranslation } from "react-i18next";
 import { Search } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Input } from "@/components/ui";
@@ -23,6 +24,7 @@ export function IconPicker({
   onIconChange,
   onColorChange,
 }: IconPickerProps) {
+  const { t } = useTranslation();
   const [query, setQuery] = React.useState("");
 
   const names = React.useMemo(() => {
@@ -39,7 +41,9 @@ export function IconPicker({
           autoFocus
           value={query}
           onChange={(e) => setQuery(e.target.value)}
-          placeholder={`Search ${IDEA_ICON_NAMES.length} icons…`}
+          placeholder={t("ideas.iconPicker.search", {
+            count: IDEA_ICON_NAMES.length,
+          })}
           className="h-8 pl-8 text-sm"
         />
       </div>
@@ -67,7 +71,7 @@ export function IconPicker({
         })}
         {names.length === 0 && (
           <p className="col-span-8 py-4 text-center text-xs text-muted-foreground">
-            No icons match “{query}”
+            {t("ideas.iconPicker.noMatch", { query })}
           </p>
         )}
       </div>

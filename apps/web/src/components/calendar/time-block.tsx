@@ -1,4 +1,5 @@
 import * as React from "react";
+import { useTranslation } from "react-i18next";
 import { format, differenceInMinutes } from "date-fns";
 import { Check } from "lucide-react";
 import type { TimeBlock as TimeBlockType } from "@open-sunsama/types";
@@ -10,6 +11,8 @@ import {
 import { TimeBlockContextMenu } from "./time-block-context-menu";
 import type { LayoutResult } from "./event-layout";
 import { timePattern, timePatternNoPeriod } from "@/lib/time-format";
+import { getDateLocale } from "@/lib/date-locale";
+import i18n from "@/i18n";
 
 const COLUMN_GAP_PCT = 1; // gap between side-by-side overlapping items
 
@@ -69,8 +72,13 @@ export function blockTooltip(
   end: Date,
   isCompleted = false
 ): string {
-  const heading = isCompleted ? `${title} (completed)` : title;
-  return `${heading}\n${format(start, timePattern())} – ${format(end, timePattern())}`;
+  const heading = isCompleted
+    ? i18n.t("timeBlock.tooltip.completed", { title })
+    : title;
+  const locale = getDateLocale();
+  return `${heading}\n${format(start, timePattern(), {
+    locale,
+  })} – ${format(end, timePattern(), { locale })}`;
 }
 
 /**
@@ -117,6 +125,7 @@ export function TimeBlock({
   disableContextMenu = false,
   className,
 }: TimeBlockProps) {
+  const { t } = useTranslation();
   const startTime = new Date(block.startTime);
   const endTime = new Date(block.endTime);
 
@@ -196,14 +205,34 @@ export function TimeBlock({
         }}
         role="button"
         tabIndex={0}
-        aria-label={`${isCompleted ? "Completed time block" : "Time block"}: ${block.title} from ${format(startTime, timePattern())} to ${format(endTime, timePattern())}`}
+        aria-label={
+          isCompleted
+            ? t("timeBlock.aria.completed", {
+                title: block.title,
+                start: format(startTime, timePattern(), {
+                  locale: getDateLocale(),
+                }),
+                end: format(endTime, timePattern(), {
+                  locale: getDateLocale(),
+                }),
+              })
+            : t("timeBlock.aria.default", {
+                title: block.title,
+                start: format(startTime, timePattern(), {
+                  locale: getDateLocale(),
+                }),
+                end: format(endTime, timePattern(), {
+                  locale: getDateLocale(),
+                }),
+              })
+        }
         // Hover tooltip, so the time is readable on short blocks that hide it.
         title={blockTooltip(block.title, startTime, endTime, isCompleted)}
       >
         {/* Top resize handle - Larger touch target on mobile */}
         <div
           data-resize="top"
-          title="Drag to change start time"
+          title={t("timeBlock.dragStart")}
           className={cn(
             "absolute top-0 left-0 right-0 z-20 cursor-ns-resize hover:bg-black/10 rounded-t-sm",
             onTouchResizeStart
@@ -262,7 +291,10 @@ export function TimeBlock({
           {/* Time range - muted text, hide if too compact */}
           {!isCompact && (
             <p className="truncate text-xs text-muted-foreground">
-              {format(startTime, timePatternNoPeriod())} - {format(endTime, timePattern())}
+              {format(startTime, timePatternNoPeriod(), {
+                locale: getDateLocale(),
+              })}{" "}
+              - {format(endTime, timePattern(), { locale: getDateLocale() })}
             </p>
           )}
         </div>
@@ -270,7 +302,7 @@ export function TimeBlock({
         {/* Bottom resize handle - Larger touch target on mobile */}
         <div
           data-resize="bottom"
-          title="Drag to change end time"
+          title={t("timeBlock.dragEnd")}
           className={cn(
             "absolute bottom-0 left-0 right-0 z-20 cursor-ns-resize hover:bg-black/10 rounded-b-sm",
             onTouchResizeStart
@@ -354,7 +386,10 @@ export function TimeBlockPreview({
           {title}
         </p>
         <p className="shrink-0 truncate text-xs text-muted-foreground">
-          {format(startTime, timePatternNoPeriod())} - {format(endTime, timePattern())}
+          {format(startTime, timePatternNoPeriod(), {
+            locale: getDateLocale(),
+          })}{" "}
+          - {format(endTime, timePattern(), { locale: getDateLocale() })}
         </p>
       </div>
     </div>

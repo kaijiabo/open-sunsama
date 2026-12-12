@@ -1,4 +1,5 @@
 import * as React from "react";
+import { useTranslation } from "react-i18next";
 import {
   ExternalLink,
   GitPullRequest,
@@ -52,13 +53,14 @@ function TaskSourceChip({
   link: TaskExternalLink;
   showRefresh: boolean;
 }) {
+  const { t } = useTranslation();
   const config = getIntegrationProviderConfig(link.provider);
   const ProviderIcon = config.icon;
   const refreshMutation = useRefreshLinkedTask();
 
   const label =
     link.remoteMeta?.containerName ||
-    (link.kind === "pull_request" ? "Pull request" : config.name);
+    (link.kind === "pull_request" ? t("task.source.pullRequest") : config.name);
 
   const isOrphaned = link.status === "orphaned";
   // Only the source link owns the task's fields, and only a link with a
@@ -105,8 +107,8 @@ function TaskSourceChip({
       style={chipStyle}
       title={
         isOrphaned
-          ? `Removed in ${config.name} — open anyway`
-          : `Open in ${config.name}`
+          ? t("task.source.removed", { provider: config.name })
+          : t("task.source.openIn", { provider: config.name })
       }
     >
       {inner}
@@ -130,7 +132,7 @@ function TaskSourceChip({
         }}
         onPointerDown={(e) => e.stopPropagation()}
         disabled={refreshMutation.isPending}
-        title={`Pull the latest values from ${config.name}`}
+        title={t("task.source.refresh", { provider: config.name })}
         className="rounded p-0.5 text-muted-foreground transition-colors hover:text-foreground disabled:opacity-50"
       >
         {refreshMutation.isPending ? (

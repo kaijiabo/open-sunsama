@@ -1,5 +1,6 @@
 import { TIME_EDIT_KEYS } from "@/hooks/useKeyboardShortcuts";
 import * as React from "react";
+import { useTranslation } from "react-i18next";
 import { Pause, Play } from "lucide-react";
 import type { Task } from "@open-sunsama/types";
 import { cn } from "@/lib/utils";
@@ -45,6 +46,7 @@ export function FocusTimer({
   onPlannedMinsChange,
   timerRef,
 }: FocusTimerProps) {
+  const { t } = useTranslation();
   const { isTimerRunning, liveSeconds } = useTaskTimerDisplay(task);
   const toggleTimer = useTaskTimerToggle();
   const actualTimeRef = React.useRef<TimeDropdownRef>(null);
@@ -73,7 +75,7 @@ export function FocusTimer({
     <div className="flex shrink-0 items-end gap-5">
       {isTimerRunning ? (
         <div className="flex flex-col items-center gap-1">
-          <span className={label}>Actual</span>
+          <span className={label}>{t("timer.actual")}</span>
           <span
             className={cn(value, over ? "text-amber-500" : "text-emerald-500")}
             aria-live="off"
@@ -86,8 +88,8 @@ export function FocusTimer({
           ref={actualTimeRef}
           value={task.actualMins ?? null}
           onChange={onActualMinsChange}
-          label="Actual"
-          dropdownHeader="Actual"
+          label={t("timer.actual")}
+          dropdownHeader={t("timer.actual")}
           shortcutHint={TIME_EDIT_KEYS.actual.toUpperCase()}
           placeholder="0:00"
           className={cn(value, !task.actualMins && "text-muted-foreground/60")}
@@ -97,20 +99,24 @@ export function FocusTimer({
         ref={plannedTimeRef}
         value={task.estimatedMins ?? null}
         onChange={onPlannedMinsChange}
-        label="Planned"
-        dropdownHeader="Planned"
+        label={t("timer.planned")}
+        dropdownHeader={t("timer.planned")}
         shortcutHint={TIME_EDIT_KEYS.planned.toUpperCase()}
         placeholder="--:--"
         className={cn(value, "text-muted-foreground")}
       />
       <WithShortcut
-        label={isTimerRunning ? "Stop timer" : "Start timer"}
+        label={
+          isTimerRunning ? t("timer.stopTimer") : t("timer.startTimer")
+        }
         keys={["Space"]}
       >
         <button
           type="button"
           onClick={(e) => isSingleClick(e) && toggle()}
-          aria-label={isTimerRunning ? "Stop timer" : "Start timer"}
+          aria-label={
+            isTimerRunning ? t("timer.stopTimer") : t("timer.startTimer")
+          }
           className={cn(
             "mb-0.5 flex h-10 items-center gap-2 rounded-md border px-4 text-xs font-semibold uppercase tracking-wider transition-colors",
             isTimerRunning
@@ -123,7 +129,7 @@ export function FocusTimer({
           ) : (
             <Play className="h-4 w-4" />
           )}
-          {isTimerRunning ? "Stop" : "Start"}
+          {isTimerRunning ? t("timer.stop") : t("timer.start")}
         </button>
       </WithShortcut>
     </div>

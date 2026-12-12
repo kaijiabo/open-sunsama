@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { Loader2, AlertTriangle } from "lucide-react";
 import {
   Button,
@@ -27,6 +28,7 @@ export function RemoveAccountDialog({
   onConfirm: () => void;
   isLoading: boolean;
 }) {
+  const { t } = useTranslation();
   if (!account) return null;
   
   const config = PROVIDER_CONFIG[account.provider];
@@ -40,16 +42,17 @@ export function RemoveAccountDialog({
               <AlertTriangle className="h-5 w-5 text-destructive" />
             </div>
             <div>
-              <DialogTitle>Remove Calendar Account</DialogTitle>
-              <DialogDescription>This action cannot be undone</DialogDescription>
+              <DialogTitle>{t("settings.calendars.remove.title")}</DialogTitle>
+              <DialogDescription>
+                {t("settings.calendars.remove.cannotUndo")}
+              </DialogDescription>
             </div>
           </div>
         </DialogHeader>
 
         <div className="space-y-4 py-4">
           <p className="text-sm text-muted-foreground">
-            Are you sure you want to disconnect this calendar account? All synced
-            events will be removed from Open Sunsama.
+            {t("settings.calendars.remove.description")}
           </p>
 
           <div className="flex items-center gap-3 rounded-lg border bg-muted/50 p-3">
@@ -67,11 +70,11 @@ export function RemoveAccountDialog({
             onClick={() => onOpenChange(false)}
             disabled={isLoading}
           >
-            Cancel
+            {t("settings.calendars.remove.cancel")}
           </Button>
           <Button variant="destructive" onClick={onConfirm} disabled={isLoading}>
             {isLoading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
-            Remove Account
+            {t("settings.calendars.remove.confirm")}
           </Button>
         </DialogFooter>
       </DialogContent>

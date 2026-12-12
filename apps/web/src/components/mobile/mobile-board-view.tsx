@@ -1,8 +1,10 @@
 import * as React from "react";
+import { useTranslation } from "react-i18next";
 import { addDays, format } from "date-fns";
 import { Plus } from "lucide-react";
 import type { Task } from "@open-sunsama/types";
 import { cn } from "@/lib/utils";
+import { getDateLocale } from "@/lib/date-locale";
 import { ViewSearch } from "@/components/ui";
 import { DayColumn } from "@/components/kanban/day-column";
 import { TaskModal } from "@/components/kanban/task-modal.lazy";
@@ -39,6 +41,7 @@ export function MobileBoardView({
   onSortChange,
   className,
 }: MobileBoardViewProps) {
+  const { t } = useTranslation();
   const [selectedTask, setSelectedTask] = React.useState<Task | null>(null);
   const [isComposerOpen, setIsComposerOpen] = React.useState(false);
   const [searchQuery, setSearchQuery] = React.useState("");
@@ -61,7 +64,7 @@ export function MobileBoardView({
               <ViewSearch
                 value={searchQuery}
                 onChange={setSearchQuery}
-                placeholder="Search tasks…"
+                placeholder={t("mobile.tasks.searchPlaceholder")}
               />
               {!searchQuery && (
                 <MobileViewControls
@@ -110,7 +113,9 @@ export function MobileBoardView({
           type="button"
           onClick={() => setIsComposerOpen(true)}
           className="fab-above-nav fixed right-4 z-40 flex h-14 w-14 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-lg shadow-primary/30 transition-transform active:scale-95 lg:hidden"
-          aria-label={`Add task on ${format(selectedDate, "EEEE, MMMM d")}`}
+          aria-label={t("mobile.tasks.addTaskOn", {
+            date: format(selectedDate, "EEEE, MMMM d", { locale: getDateLocale() }),
+          })}
         >
           <Plus className="h-6 w-6" />
         </button>

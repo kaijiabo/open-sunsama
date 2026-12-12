@@ -1,4 +1,5 @@
 import * as React from "react";
+import { useTranslation } from "react-i18next";
 import { cn, formatDuration } from "@/lib/utils";
 import {
   Popover,
@@ -54,6 +55,7 @@ export const TimeDropdown = React.forwardRef<
   },
   ref
 ) {
+  const { t } = useTranslation();
   const [open, setOpen] = React.useState(false);
 
   React.useImperativeHandle(
@@ -109,7 +111,7 @@ export const TimeDropdown = React.forwardRef<
         >
           <DurationPicker
             value={value}
-            label={dropdownHeader ?? label ?? "Time"}
+            label={dropdownHeader ?? label ?? t("ui.timePicker.time")}
             shortcut={shortcutHint}
             onChange={(mins) => {
               onChange(mins);

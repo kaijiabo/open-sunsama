@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import { useTranslation } from "react-i18next";
 import { useEditor, EditorContent, ReactNodeViewRenderer } from "@tiptap/react";
 import StarterKit from "@tiptap/starter-kit";
 import Placeholder from "@tiptap/extension-placeholder";
@@ -10,6 +11,7 @@ import { Node, Extension, type AnyExtension } from "@tiptap/core";
 import { Plugin, PluginKey } from "@tiptap/pm/state";
 import { Image as ImageIcon, Paperclip, Loader2 } from "lucide-react";
 import { cn } from "@/lib/utils";
+import i18n from "@/i18n";
 import { useUploadAttachment, validateFile, getFileType, type UploadResult } from "@/hooks/useUploadAttachment";
 import { toast } from "@/hooks/use-toast";
 import {
@@ -156,7 +158,7 @@ const UploadPlaceholderNode = Node.create({
         "data-type": "upload-placeholder",
         class: "tiptap-upload-placeholder",
       },
-      HTMLAttributes.filename || "Uploading...",
+      HTMLAttributes.filename || i18n.t("ui.richText.uploading"),
     ];
   },
 
@@ -205,7 +207,7 @@ function createFileUploadExtension(onUpload: (file: File) => Promise<UploadResul
                 if (!validation.valid) {
                   toast({
                     variant: "destructive",
-                    title: "Invalid file",
+                    title: i18n.t("ui.richText.invalidFile"),
                     description: validation.error,
                   });
                   return;
@@ -278,7 +280,7 @@ function createFileUploadExtension(onUpload: (file: File) => Promise<UploadResul
                 if (!validation.valid) {
                   toast({
                     variant: "destructive",
-                    title: "Invalid file",
+                    title: i18n.t("ui.richText.invalidFile"),
                     description: validation.error,
                   });
                   return;
@@ -332,14 +334,16 @@ function createFileUploadExtension(onUpload: (file: File) => Promise<UploadResul
 export function RichTextEditor({
   value,
   onChange,
-  placeholder = "Add a description...",
+  placeholder,
   className,
   minHeight = "80px",
   enableFileUpload = true,
   autoFocus = false,
   variant = "boxed",
 }: RichTextEditorProps) {
+  const { t } = useTranslation();
   const uploadAttachment = useUploadAttachment();
+  const resolvedPlaceholder = placeholder ?? t("ui.richText.addDescription");
   const fileInputRef = React.useRef<HTMLInputElement>(null);
   const [isUploading, setIsUploading] = React.useState(false);
 
@@ -363,7 +367,7 @@ export function RichTextEditor({
         heading: { levels: [1, 2, 3] },
       }),
       Placeholder.configure({
-        placeholder,
+        placeholder: resolvedPlaceholder,
         emptyEditorClass:
           "before:content-[attr(data-placeholder)] before:text-muted-foreground before:absolute before:opacity-50 before:pointer-events-none",
       }),
@@ -390,7 +394,7 @@ export function RichTextEditor({
     }
 
     return baseExtensions;
-  }, [placeholder, enableFileUpload, handleUpload]);
+  }, [resolvedPlaceholder, enableFileUpload, handleUpload]);
 
   const editor = useEditor({
     extensions,
@@ -450,7 +454,7 @@ export function RichTextEditor({
         if (!validation.valid) {
           toast({
             variant: "destructive",
-            title: "Invalid file",
+            title: i18n.t("ui.richText.invalidFile"),
             description: validation.error,
           });
           continue;
@@ -571,14 +575,14 @@ export function RichTextEditor({
                 "text-muted-foreground hover:text-foreground hover:bg-muted/50",
                 "transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
               )}
-              title="Insert image"
+              title={t("ui.richText.insertImage")}
             >
               {isUploading ? (
                 <Loader2 className="h-3.5 w-3.5 animate-spin" />
               ) : (
                 <ImageIcon className="h-3.5 w-3.5" />
               )}
-              <span>Image</span>
+              <span>{t("ui.richText.image")}</span>
             </button>
 
             <button
@@ -590,18 +594,18 @@ export function RichTextEditor({
                 "text-muted-foreground hover:text-foreground hover:bg-muted/50",
                 "transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
               )}
-              title="Attach file"
+              title={t("ui.richText.attachFile")}
             >
               {isUploading ? (
                 <Loader2 className="h-3.5 w-3.5 animate-spin" />
               ) : (
                 <Paperclip className="h-3.5 w-3.5" />
               )}
-              <span>Attach</span>
+              <span>{t("ui.richText.attach")}</span>
             </button>
 
             {isUploading && (
-              <span className="text-xs text-muted-foreground ml-auto">Uploading...</span>
+              <span className="text-xs text-muted-foreground ml-auto">{t("ui.richText.uploading")}</span>
             )}
           </div>
         )}

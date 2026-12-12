@@ -2,6 +2,7 @@
  * Context-aware command filtering and prioritization
  * Shows only relevant commands based on user context
  */
+import i18n from "@/i18n";
 import type { Command, CommandContext } from "./commands";
 
 /** Maximum commands to show when no query is typed */
@@ -28,7 +29,7 @@ export function getContextualCommands(
   // Step 1: Filter by query (if present)
   let filtered = lowerQuery
     ? allCommands.filter(cmd => 
-        cmd.title.toLowerCase().includes(lowerQuery) ||
+        i18n.t(cmd.titleKey).toLowerCase().includes(lowerQuery) ||
         cmd.keywords.some(k => k.toLowerCase().includes(lowerQuery))
       )
     : allCommands;

@@ -1,4 +1,5 @@
 import { format } from "date-fns";
+import { useTranslation } from "react-i18next";
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui";
 import { AddTaskComposer } from "./add-task-composer";
 
@@ -31,13 +32,14 @@ export function AddTaskModal({
   scheduledDate,
   initialTitle,
 }: AddTaskModalProps) {
+  const { t } = useTranslation();
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent
         className="top-[18vh] max-w-xl translate-y-0 gap-0 overflow-visible rounded-xl border-border/40 bg-popover p-0 shadow-2xl [&>button]:hidden"
         aria-describedby={undefined}
       >
-        <DialogTitle className="sr-only">Add task</DialogTitle>
+        <DialogTitle className="sr-only">{t("kanban.addTask")}</DialogTitle>
         {open && (
           <AddTaskComposer
             scheduledDate={

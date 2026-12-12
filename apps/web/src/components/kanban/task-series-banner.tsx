@@ -1,4 +1,5 @@
 import * as React from "react";
+import { useTranslation } from "react-i18next";
 import {
   Repeat,
   ChevronLeft,
@@ -43,6 +44,7 @@ export function TaskSeriesBanner({
   task,
   onNavigateToInstance,
 }: TaskSeriesBannerProps) {
+  const { t } = useTranslation();
   const [confirmDialogOpen, setConfirmDialogOpen] = React.useState(false);
   const [confirmAction, setConfirmAction] = React.useState<
     "stop" | "delete" | null
@@ -74,7 +76,7 @@ export function TaskSeriesBanner({
     return (
       <div className="flex items-center gap-2 px-3 py-2 bg-muted/50 rounded-md text-sm text-muted-foreground">
         <Repeat className="h-4 w-4 animate-pulse" />
-        <span>Loading...</span>
+        <span>{t("common.loading")}</span>
       </div>
     );
   }
@@ -145,11 +147,13 @@ export function TaskSeriesBanner({
 
         <div className="flex-1 min-w-0">
           <span className="text-muted-foreground">
-            Repeats {scheduleDesc.toLowerCase()}
+            {t("task.series.repeats", {
+              schedule: scheduleDesc.toLowerCase(),
+            })}
           </span>
           {instanceNumber > 0 && (
             <span className="text-muted-foreground/70 ml-1">
-              · Instance #{instanceNumber}
+              {t("task.series.instance", { number: instanceNumber })}
             </span>
           )}
         </div>
@@ -163,7 +167,7 @@ export function TaskSeriesBanner({
               className="h-6 w-6"
               disabled={!prevInstance}
               onClick={handlePrevInstance}
-              title="Previous instance"
+              title={t("task.series.previousInstance")}
             >
               <ChevronLeft className="h-4 w-4" />
             </Button>
@@ -173,7 +177,7 @@ export function TaskSeriesBanner({
               className="h-6 w-6"
               disabled={!nextInstance}
               onClick={handleNextInstance}
-              title="Next instance"
+              title={t("task.series.nextInstance")}
             >
               <ChevronRight className="h-4 w-4" />
             </Button>
@@ -190,14 +194,14 @@ export function TaskSeriesBanner({
           <DropdownMenuContent align="end" className="w-52">
             <DropdownMenuItem onClick={handleSyncInstances}>
               <RefreshCw className="mr-2 h-4 w-4" />
-              Update all incomplete
+              {t("task.series.updateAll")}
             </DropdownMenuItem>
 
             <DropdownMenuSeparator />
 
             <DropdownMenuItem onClick={handleStopRepeating}>
               <Square className="mr-2 h-4 w-4" />
-              Stop repeating
+              {t("task.series.stopRepeating")}
             </DropdownMenuItem>
 
             <DropdownMenuItem
@@ -205,7 +209,7 @@ export function TaskSeriesBanner({
               className="text-destructive focus:text-destructive"
             >
               <Trash2 className="mr-2 h-4 w-4" />
-              Stop and delete incomplete
+              {t("task.series.stopAndDeleteIncomplete")}
             </DropdownMenuItem>
 
             <DropdownMenuSeparator />
@@ -213,7 +217,7 @@ export function TaskSeriesBanner({
             <DropdownMenuItem asChild>
               <Link to="/app/settings" search={{ tab: "routines" }}>
                 <Settings className="mr-2 h-4 w-4" />
-                Manage routines
+                {t("task.series.manageRoutines")}
               </Link>
             </DropdownMenuItem>
           </DropdownMenuContent>
@@ -226,13 +230,13 @@ export function TaskSeriesBanner({
           <DialogHeader>
             <DialogTitle>
               {confirmAction === "stop"
-                ? "Stop repeating?"
-                : "Stop and delete?"}
+                ? t("task.series.stopTitle")
+                : t("task.series.deleteTitle")}
             </DialogTitle>
             <DialogDescription>
               {confirmAction === "stop"
-                ? "This task will stop repeating. Existing instances will be kept."
-                : "This will stop the task from repeating and delete all incomplete instances. Completed instances will be kept."}
+                ? t("task.series.stopDescription")
+                : t("task.series.deleteDescription")}
             </DialogDescription>
           </DialogHeader>
           <DialogFooter>
@@ -240,13 +244,15 @@ export function TaskSeriesBanner({
               variant="outline"
               onClick={() => setConfirmDialogOpen(false)}
             >
-              Cancel
+              {t("common.cancel")}
             </Button>
             <Button
               onClick={handleConfirmAction}
               variant={confirmAction === "delete" ? "destructive" : "default"}
             >
-              {confirmAction === "stop" ? "Stop repeating" : "Stop and delete"}
+              {confirmAction === "stop"
+                ? t("task.series.stopRepeating")
+                : t("task.series.stopAndDelete")}
             </Button>
           </DialogFooter>
         </DialogContent>

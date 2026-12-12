@@ -1,4 +1,5 @@
 import * as React from "react";
+import { useTranslation } from "react-i18next";
 import { Plus, ChevronLeft, ChevronRight, Search } from "lucide-react";
 import type { IdeaBoard } from "@open-sunsama/types";
 import { cn } from "@/lib/utils";
@@ -20,6 +21,7 @@ export function BoardRail({
   onSelect,
   onNewBoard,
 }: BoardRailProps) {
+  const { t } = useTranslation();
   const [collapsed, setCollapsed] = React.useState(() => {
     if (typeof window === "undefined") return false;
     return localStorage.getItem(COLLAPSED_KEY) === "true";
@@ -53,7 +55,7 @@ export function BoardRail({
       {collapsed ? (
         <button
           onClick={toggle}
-          title="Expand boards"
+          title={t("ideas.rail.expand")}
           className="mb-1.5 flex h-6 w-6 items-center justify-center rounded-md text-muted-foreground hover:bg-muted hover:text-foreground"
         >
           <ChevronRight className="h-3.5 w-3.5" />
@@ -61,13 +63,13 @@ export function BoardRail({
       ) : (
         <div className="mb-2 flex items-center justify-between px-1">
           <span className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
-            Boards
+            {t("ideas.board.title")}
           </span>
           <div className="flex items-center gap-0.5">
             <button
               onClick={() => (searchOpen ? closeSearch() : setSearchOpen(true))}
-              title="Search boards"
-              aria-label="Search boards"
+              title={t("ideas.board.search")}
+              aria-label={t("ideas.board.search")}
               className={cn(
                 "flex h-6 w-6 items-center justify-center rounded-md text-muted-foreground hover:bg-muted hover:text-foreground",
                 searchOpen && "bg-muted text-foreground"
@@ -77,14 +79,14 @@ export function BoardRail({
             </button>
             <button
               onClick={onNewBoard}
-              title="New board"
+              title={t("ideas.board.new")}
               className="flex h-6 w-6 items-center justify-center rounded-md text-muted-foreground hover:bg-muted hover:text-foreground"
             >
               <Plus className="h-3.5 w-3.5" />
             </button>
             <button
               onClick={toggle}
-              title="Collapse boards"
+              title={t("ideas.rail.collapse")}
               className="flex h-6 w-6 items-center justify-center rounded-md text-muted-foreground hover:bg-muted hover:text-foreground"
             >
               <ChevronLeft className="h-3.5 w-3.5" />

@@ -1,4 +1,5 @@
 import * as React from "react";
+import { useTranslation } from "react-i18next";
 import { Plus, Eraser } from "lucide-react";
 import { useDroppable } from "@dnd-kit/core";
 import { useSortable } from "@dnd-kit/sortable";
@@ -23,6 +24,7 @@ import { CleanUpBacklogModal } from "@/components/backlog/clean-up-backlog-modal
  * target for unscheduling, a sortable list, and add / clean-up actions.
  */
 export function BacklogPanel({ className }: { className?: string }) {
+  const { t } = useTranslation();
   const [isAddModalOpen, setIsAddModalOpen] = React.useState(false);
   const [isCleanupOpen, setIsCleanupOpen] = React.useState(false);
   const [selectedTask, setSelectedTask] = React.useState<Task | null>(null);
@@ -70,7 +72,7 @@ export function BacklogPanel({ className }: { className?: string }) {
   return (
     <div
       ref={setNodeRef}
-      aria-label="Backlog"
+      aria-label={t("shell.backlog.title")}
       className={cn(
         "relative flex h-full flex-col",
         isOver && "ring-1 ring-inset ring-primary/30",
@@ -83,7 +85,7 @@ export function BacklogPanel({ className }: { className?: string }) {
       {/* Header */}
       <div className="flex h-12 flex-shrink-0 items-center justify-between px-3">
         <div className="flex items-center gap-1.5">
-          <span className="text-sm font-semibold">Backlog</span>
+          <span className="text-sm font-semibold">{t("shell.backlog.title")}</span>
           {pendingTasks.length > 0 && (
             <span className="text-xs text-muted-foreground">
               {pendingTasks.length}
@@ -97,7 +99,7 @@ export function BacklogPanel({ className }: { className?: string }) {
               size="icon-xs"
               className="h-7 w-7 text-muted-foreground"
               onClick={() => setIsCleanupOpen(true)}
-              title="Clean up backlog"
+              title={t("shell.backlog.cleanUp")}
             >
               <Eraser className="h-3.5 w-3.5" />
             </Button>
@@ -107,7 +109,7 @@ export function BacklogPanel({ className }: { className?: string }) {
             size="icon-xs"
             className="h-7 w-7 text-muted-foreground"
             onClick={() => setIsAddModalOpen(true)}
-            title="Add a task to the backlog"
+            title={t("shell.backlog.addTask")}
           >
             <Plus className="h-4 w-4" />
           </Button>
@@ -126,10 +128,10 @@ export function BacklogPanel({ className }: { className?: string }) {
           ) : pendingTasks.length === 0 && completedTasks.length === 0 ? (
             <div className="flex flex-col items-center justify-center py-12 text-center">
               <p className="text-sm text-muted-foreground">
-                No unscheduled tasks
+                {t("shell.backlog.empty")}
               </p>
               <p className="text-xs text-muted-foreground/70 mt-1">
-                Drag a card here to take it off its day
+                {t("shell.backlog.emptyHint")}
               </p>
             </div>
           ) : (
@@ -151,7 +153,7 @@ export function BacklogPanel({ className }: { className?: string }) {
               {completedTasks.length > 0 && (
                 <div className="mt-4">
                   <p className="text-xs font-medium text-muted-foreground mb-2 px-1">
-                    Completed ({completedTasks.length})
+                    {t("shell.backlog.completed", { count: completedTasks.length })}
                   </p>
                   <div className="space-y-2">
                     {completedTasks.map((task) => (
@@ -168,7 +170,7 @@ export function BacklogPanel({ className }: { className?: string }) {
               {/* Truncation warning */}
               {maybeTruncated && (
                 <p className="px-2 pt-3 text-center text-xs text-amber-600 dark:text-amber-400">
-                  Showing first {BACKLOG_LIMIT} tasks. Some tasks may be hidden.
+                  {t("shell.backlog.truncated", { limit: BACKLOG_LIMIT })}
                 </p>
               )}
             </>

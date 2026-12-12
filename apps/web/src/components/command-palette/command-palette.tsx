@@ -1,4 +1,5 @@
 import * as React from "react";
+import { useTranslation } from "react-i18next";
 import {
   Search,
   Loader2,
@@ -25,6 +26,8 @@ import { ResultItem } from "./result-item";
 import { CreateTaskItem } from "./create-task-item";
 import { useCommandContext } from "./use-command-context";
 import { timePattern } from "@/lib/time-format";
+import { getDateLocale } from "@/lib/date-locale";
+import i18n from "@/i18n";
 
 interface CommandPaletteProps {
   open: boolean;
@@ -35,6 +38,7 @@ interface CommandPaletteProps {
 }
 
 export function CommandPalette({ open, onOpenChange, onSelectTask, onAddTask, onImportTask }: CommandPaletteProps) {
+  const { t } = useTranslation();
   const [query, setQuery] = React.useState("");
   const [selectedIndex, setSelectedIndex] = React.useState(0);
   const [debouncedQuery, setDebouncedQuery] = React.useState("");
@@ -220,7 +224,7 @@ export function CommandPalette({ open, onOpenChange, onSelectTask, onAddTask, on
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             onKeyDown={handleKeyDown}
-            placeholder="Search tasks, ideas, events — or run a command…"
+            placeholder={t("commandPalette.searchPlaceholder")}
             className="flex-1 bg-transparent text-[13px] outline-hidden placeholder:text-muted-foreground/60"
           />
           {isSearchingTasks && <Loader2 className="h-3.5 w-3.5 animate-spin text-muted-foreground/60" />}
@@ -237,7 +241,7 @@ export function CommandPalette({ open, onOpenChange, onSelectTask, onAddTask, on
             <div className="flex flex-col items-center justify-center py-10 text-center">
               <Search className="h-6 w-6 text-muted-foreground/40 mb-2" />
               <p className="text-[13px] text-muted-foreground">
-                No tasks, ideas or events match “{debouncedQuery.trim()}”
+                {t("commandPalette.noResults", { query: debouncedQuery.trim() })}
               </p>
             </div>
           ) : (
@@ -258,12 +262,12 @@ export function CommandPalette({ open, onOpenChange, onSelectTask, onAddTask, on
                     {!query.trim() ? (
                       <>
                         <Sparkles className="h-3 w-3" />
-                        Suggested
+                        {t("commandPalette.suggested")}
                       </>
                     ) : isMcpQuery(query) ? (
-                      "AI Setup"
+                      t("commandPalette.aiSetup")
                     ) : (
-                      "Commands"
+                      t("commandPalette.commands")
                     )}
                   </div>
                   {commandItems.map((cmd, index) => (
@@ -279,7 +283,7 @@ export function CommandPalette({ open, onOpenChange, onSelectTask, onAddTask, on
               {taskItems.length > 0 && (
                 <>
                   <SectionHeader
-                    label="Tasks"
+                    label={t("commandPalette.sections.tasks")}
                     shown={taskItems.length}
                     total={tasks.length}
                   />
@@ -302,7 +306,7 @@ export function CommandPalette({ open, onOpenChange, onSelectTask, onAddTask, on
               {ideaItems.length > 0 && (
                 <>
                   <SectionHeader
-                    label="Ideas"
+                    label={t("commandPalette.sections.ideas")}
                     shown={ideaItems.length}
                     total={ideaResults.length}
                   />
@@ -322,7 +326,7 @@ export function CommandPalette({ open, onOpenChange, onSelectTask, onAddTask, on
               {eventItems.length > 0 && (
                 <>
                   <SectionHeader
-                    label="Events"
+                    label={t("commandPalette.sections.events")}
                     shown={eventItems.length}
                     total={eventResults.length}
                   />
@@ -353,9 +357,9 @@ export function CommandPalette({ open, onOpenChange, onSelectTask, onAddTask, on
 
         <div className="flex items-center justify-between px-3 py-1.5 border-t bg-muted/20 text-[11px] text-muted-foreground">
           <div className="flex items-center gap-2">
-            <span className="flex items-center gap-0.5"><Kbd>↑↓</Kbd> navigate</span>
-            <span className="flex items-center gap-0.5"><Kbd>↵</Kbd> select</span>
-            <span className="flex items-center gap-0.5"><Kbd>esc</Kbd> close</span>
+            <span className="flex items-center gap-0.5"><Kbd>↑↓</Kbd> {t("commandPalette.navigate")}</span>
+            <span className="flex items-center gap-0.5"><Kbd>↵</Kbd> {t("commandPalette.select")}</span>
+            <span className="flex items-center gap-0.5"><Kbd>esc</Kbd> {t("commandPalette.close")}</span>
           </div>
         </div>
       </DialogContent>
@@ -377,7 +381,9 @@ function SectionHeader({
     <div className="mt-1 flex items-center justify-between px-3 py-1.5 text-[11px] font-medium uppercase tracking-wider text-muted-foreground/70">
       <span>{label}</span>
       <span className="font-normal normal-case tracking-normal">
-        {total > shown ? `${shown} of ${total}` : `${total}`}
+        {total > shown
+          ? i18n.t("commandPalette.countOfTotal", { shown, total })
+          : `${total}`}
       </span>
     </div>
   );
@@ -385,19 +391,20 @@ function SectionHeader({
 
 /** Today / Tomorrow / "Mar 3" / Backlog, for a task's scheduled date. */
 function formatTaskDate(scheduledDate: string | null | undefined) {
-  if (!scheduledDate) return "Backlog";
+  if (!scheduledDate) return i18n.t("commandPalette.date.backlog");
   const date = new Date(`${scheduledDate}T00:00:00`);
-  if (isToday(date)) return "Today";
-  if (isTomorrow(date)) return "Tomorrow";
-  return format(date, "MMM d");
+  if (isToday(date)) return i18n.t("commandPalette.date.today");
+  if (isTomorrow(date)) return i18n.t("commandPalette.date.tomorrow");
+  return format(date, "MMM d", { locale: getDateLocale() });
 }
 
 /** "2:30 pm" for events today, otherwise "Mar 3" (or "Mar 3" for all-day). */
 function formatEventWhen(startTime: string, isAllDay: boolean) {
   const start = new Date(startTime);
-  if (isAllDay) return format(start, "MMM d");
-  if (isSameDay(start, new Date())) return format(start, timePattern()).toLowerCase();
-  return format(start, "MMM d");
+  if (isAllDay) return format(start, "MMM d", { locale: getDateLocale() });
+  if (isSameDay(start, new Date()))
+    return format(start, timePattern(), { locale: getDateLocale() }).toLowerCase();
+  return format(start, "MMM d", { locale: getDateLocale() });
 }
 
 /**

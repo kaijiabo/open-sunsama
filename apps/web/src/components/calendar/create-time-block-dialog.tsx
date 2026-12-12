@@ -1,4 +1,5 @@
 import * as React from "react";
+import { useTranslation } from "react-i18next";
 import type { CalendarCreateAnchor } from "@/hooks/useDragToCreate";
 import {
   Popover,
@@ -28,11 +29,12 @@ export function CreateTimeBlockDialog({
   endTime,
   anchor,
 }: CreateTimeBlockDialogProps) {
+  const { t } = useTranslation();
   const titleId = React.useId();
   const content = (
     <>
       <h2 id={titleId} className="sr-only">
-        Add event
+        {t("calendar.createEvent.title")}
       </h2>
       <EventForm
         date={date}
@@ -74,7 +76,9 @@ export function CreateTimeBlockDialog({
         aria-labelledby={titleId}
         aria-describedby={undefined}
       >
-        <DialogTitle className="sr-only">Add event</DialogTitle>
+        <DialogTitle className="sr-only">
+          {t("calendar.createEvent.title")}
+        </DialogTitle>
         {content}
       </DialogContent>
     </Dialog>

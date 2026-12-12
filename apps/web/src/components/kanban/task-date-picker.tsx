@@ -1,4 +1,5 @@
 import * as React from "react";
+import { useTranslation } from "react-i18next";
 import {
   format,
   addDays,
@@ -22,6 +23,7 @@ import {
   Sun,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { getDateLocale } from "@/lib/date-locale";
 import {
   Input,
   Popover,
@@ -49,8 +51,6 @@ interface DatePickerPopoverProps {
   children?: React.ReactNode;
 }
 
-const WEEKDAYS = ["Su", "Mo", "Tu", "We", "Th", "Fr", "Sa"];
-
 export const DatePickerPopover = React.forwardRef<
   DatePickerPopoverRef,
   DatePickerPopoverProps
@@ -58,6 +58,16 @@ export const DatePickerPopover = React.forwardRef<
   { value, onChange, taskTitle, className, children },
   ref
 ) {
+  const { t } = useTranslation();
+  const weekdays = [
+    t("task.datePicker.weekday.sun"),
+    t("task.datePicker.weekday.mon"),
+    t("task.datePicker.weekday.tue"),
+    t("task.datePicker.weekday.wed"),
+    t("task.datePicker.weekday.thu"),
+    t("task.datePicker.weekday.fri"),
+    t("task.datePicker.weekday.sat"),
+  ];
   const [open, setOpen] = React.useState(false);
   const [viewMonth, setViewMonth] = React.useState(() => {
     if (value) {
@@ -127,8 +137,11 @@ export const DatePickerPopover = React.forwardRef<
     setOpen(false);
     if (taskTitle) {
       toast({
-        title: "Date updated",
-        description: `"${taskTitle}" scheduled for ${format(date, "EEEE, MMM d")}.`,
+        title: t("task.datePicker.dateUpdated"),
+        description: t("task.datePicker.scheduledFor", {
+          title: taskTitle,
+          date: format(date, "EEEE, MMM d", { locale: getDateLocale() }),
+        }),
       });
     }
   };
@@ -140,8 +153,11 @@ export const DatePickerPopover = React.forwardRef<
     setOpen(false);
     if (taskTitle) {
       toast({
-        title: "Snoozed one day",
-        description: `"${taskTitle}" scheduled for ${format(tomorrow, "EEEE, MMM d")}.`,
+        title: t("task.datePicker.snoozedOneDay"),
+        description: t("task.datePicker.scheduledFor", {
+          title: taskTitle,
+          date: format(tomorrow, "EEEE, MMM d", { locale: getDateLocale() }),
+        }),
       });
     }
   };
@@ -154,8 +170,13 @@ export const DatePickerPopover = React.forwardRef<
     setOpen(false);
     if (taskTitle) {
       toast({
-        title: "Moved to next week",
-        description: `"${taskTitle}" scheduled for ${format(nextMonday, "EEEE, MMM d")}.`,
+        title: t("task.datePicker.movedToNextWeek"),
+        description: t("task.datePicker.scheduledFor", {
+          title: taskTitle,
+          date: format(nextMonday, "EEEE, MMM d", {
+            locale: getDateLocale(),
+          }),
+        }),
       });
     }
   };
@@ -165,8 +186,10 @@ export const DatePickerPopover = React.forwardRef<
     setOpen(false);
     if (taskTitle) {
       toast({
-        title: "Moved to backlog",
-        description: `"${taskTitle}" removed from schedule.`,
+        title: t("task.datePicker.movedToBacklog"),
+        description: t("task.datePicker.removedFromSchedule", {
+          title: taskTitle,
+        }),
       });
     }
   };
@@ -225,8 +248,10 @@ export const DatePickerPopover = React.forwardRef<
 
   // Display value for the trigger button
   const displayValue = value
-    ? format(parse(value, "yyyy-MM-dd", new Date()), "MMM d")
-    : "No date";
+    ? format(parse(value, "yyyy-MM-dd", new Date()), "MMM d", {
+        locale: getDateLocale(),
+      })
+    : t("task.datePicker.noDate");
 
   return (
     <Popover open={open} onOpenChange={handleOpenChange}>
@@ -252,7 +277,7 @@ export const DatePickerPopover = React.forwardRef<
         {/* Move section - Quick actions */}
         <div className="p-2 border-b border-border/50">
           <div className="text-[10px] text-muted-foreground/60 uppercase tracking-wider mb-1.5 px-1">
-            Move:
+            {t("task.datePicker.moveLabel")}
           </div>
 
           {/* Set date input */}
@@ -279,7 +304,7 @@ export const DatePickerPopover = React.forwardRef<
                     setShowDateInput(false);
                   }
                 }}
-                placeholder="Jan 27, 2024"
+                placeholder={t("task.datePicker.placeholder")}
                 className="h-7 text-xs"
               />
             </div>
@@ -289,7 +314,9 @@ export const DatePickerPopover = React.forwardRef<
               onClick={() => setShowDateInput(true)}
               className="w-full flex items-center justify-between px-2 py-1.5 text-xs rounded hover:bg-muted/50 transition-colors"
             >
-              <span className="text-muted-foreground">Set start date @</span>
+              <span className="text-muted-foreground">
+                {t("task.datePicker.setStartDate")}
+              </span>
               <span className="text-[10px] text-muted-foreground/60 px-1 py-0.5 rounded bg-muted/50">
                 @
               </span>
@@ -304,7 +331,7 @@ export const DatePickerPopover = React.forwardRef<
           >
             <span className="flex items-center gap-2">
               <Sun className="h-3.5 w-3.5 text-muted-foreground" />
-              Snooze one day
+              {t("task.datePicker.snoozeOneDay")}
             </span>
             <span className="text-[10px] text-muted-foreground/60 px-1 py-0.5 rounded bg-muted/50">
               D
@@ -319,7 +346,7 @@ export const DatePickerPopover = React.forwardRef<
           >
             <span className="flex items-center gap-2">
               <CalendarArrowUp className="h-3.5 w-3.5 text-muted-foreground" />
-              Move to next week
+              {t("task.datePicker.moveToNextWeek")}
             </span>
             <span className="text-[10px] text-muted-foreground/60 px-1 py-0.5 rounded bg-muted/50 flex items-center gap-0.5">
               <span className="text-[9px]">⇧</span>Z
@@ -334,7 +361,7 @@ export const DatePickerPopover = React.forwardRef<
           >
             <span className="flex items-center gap-2">
               <Archive className="h-3.5 w-3.5 text-muted-foreground" />
-              Move to backlog
+              {t("task.datePicker.moveToBacklog")}
             </span>
             <span className="text-[10px] text-muted-foreground/60 px-1 py-0.5 rounded bg-muted/50">
               Z
@@ -345,7 +372,7 @@ export const DatePickerPopover = React.forwardRef<
         {/* Calendar section */}
         <div className="p-2">
           <div className="text-[10px] text-muted-foreground/60 uppercase tracking-wider mb-1.5 px-1">
-            Start date:
+            {t("task.datePicker.startDate")}
           </div>
 
           {/* Month navigation */}
@@ -358,7 +385,7 @@ export const DatePickerPopover = React.forwardRef<
               <ChevronLeft className="h-4 w-4" />
             </button>
             <span className="text-xs font-medium">
-              {format(viewMonth, "MMMM yyyy")}
+              {format(viewMonth, "MMMM yyyy", { locale: getDateLocale() })}
             </span>
             <button
               type="button"
@@ -371,7 +398,7 @@ export const DatePickerPopover = React.forwardRef<
 
           {/* Weekday headers */}
           <div className="grid grid-cols-7 gap-0.5 mb-1">
-            {WEEKDAYS.map((day) => (
+            {weekdays.map((day) => (
               <div
                 key={day}
                 className="h-6 flex items-center justify-center text-[10px] text-muted-foreground/60 font-medium"

@@ -1,4 +1,5 @@
 import * as React from "react";
+import { useTranslation } from "react-i18next";
 import { Plus } from "lucide-react";
 import { ShortcutHint } from "@/components/ui";
 import { cn } from "@/lib/utils";
@@ -34,6 +35,7 @@ export function AddTaskInline({
   variant,
   showLabel = true,
 }: AddTaskInlineProps) {
+  const { t } = useTranslation();
   const isBar = variant === "bar";
   const [open, setOpen] = React.useState(false);
   const isMobile = useIsMobile();
@@ -68,7 +70,7 @@ export function AddTaskInline({
             "opacity-0 transition-opacity group-hover/add:opacity-100"
         )}
       >
-        Add task
+        {t("kanban.addTask")}
       </span>
       <ShortcutHint shortcutKey="addTask" showOnHover />
     </button>

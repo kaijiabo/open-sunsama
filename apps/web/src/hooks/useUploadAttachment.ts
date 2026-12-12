@@ -1,4 +1,5 @@
 import { useMutation } from "@tanstack/react-query";
+import i18n from "@/i18n";
 import { toast } from "@/hooks/use-toast";
 
 // File size limits
@@ -49,7 +50,7 @@ export function validateFile(file: File): { valid: boolean; error?: string } {
   if (!isFileSupported(file)) {
     return {
       valid: false,
-      error: `File type "${file.type || "unknown"}" is not supported`,
+      error: i18n.t("task.upload.unsupportedType", { type: file.type || "unknown" }),
     };
   }
 
@@ -61,7 +62,7 @@ export function validateFile(file: File): { valid: boolean; error?: string } {
     const maxSizeMB = maxSize / (1024 * 1024);
     return {
       valid: false,
-      error: `File size exceeds ${maxSizeMB}MB limit`,
+      error: i18n.t("task.upload.sizeExceeded", { size: maxSizeMB }),
     };
   }
 
@@ -138,8 +139,8 @@ export function useUploadAttachment() {
     onError: (error) => {
       toast({
         variant: "destructive",
-        title: "Upload failed",
-        description: error instanceof Error ? error.message : "Unknown error",
+        title: i18n.t("task.toast.uploadFailed"),
+        description: error instanceof Error ? error.message : i18n.t("task.error.unknown"),
       });
     },
   });
@@ -170,7 +171,7 @@ export function useUploadMultipleAttachments() {
       if (errors.length > 0) {
         toast({
           variant: "destructive",
-          title: `${errors.length} file(s) failed to upload`,
+          title: i18n.t("task.upload.multipleFailed", { count: errors.length }),
           description: errors.slice(0, 3).join("\n"),
         });
       }

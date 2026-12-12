@@ -1,0 +1,2184 @@
+{
+  "apiKeys": {
+    "activeKeys_one": "Active Keys ({{count}})",
+    "activeKeys_other": "Active Keys ({{count}})",
+    "card": {
+      "active": "Active",
+      "created": "Created {{date}}",
+      "expired": "Expired",
+      "lastUsed": "Last used {{time}}",
+      "moreOptions": "More options",
+      "neverUsed": "Never used",
+      "revoke": "Revoke Key"
+    },
+    "createFirstKey": "Create Your First Key",
+    "created": {
+      "copiedDescription": "API key copied to clipboard",
+      "copiedTitle": "Copied!",
+      "copy": "Copy",
+      "copyFailedDescription": "Could not copy to clipboard",
+      "copyFailedTitle": "Copy failed",
+      "copyNow": "Copy your API key now",
+      "done": "Done",
+      "notice": "This is the only time you'll see this key. Store it securely - you won't be able to retrieve it later.",
+      "title": "API Key Created",
+      "yourKey": "Your API Key"
+    },
+    "description": "Manage API keys for external integrations and third-party applications",
+    "emptyDescription": "You haven't created any API keys yet. Create one to integrate with external applications.",
+    "emptyTitle": "No API Keys",
+    "form": {
+      "cancel": "Cancel",
+      "description": "Create a new API key to access Open Sunsama from external applications",
+      "expirationHint": "Leave empty for no expiration",
+      "expirationLabel": "Expiration Date (optional)",
+      "nameHint": "A descriptive name to help you identify this key",
+      "nameLabel": "Key Name *",
+      "namePlaceholder": "e.g., My Integration",
+      "nameRequired": "Name is required",
+      "permissions": "Permissions",
+      "submit": "Create Key",
+      "title": "Create API Key"
+    },
+    "generateNewKey": "Generate New Key",
+    "loadFailed": "Failed to load API keys: {{error}}",
+    "revoke": {
+      "cancel": "Cancel",
+      "cannotUndo": "This action cannot be undone",
+      "confirm": "Revoke Key",
+      "description": "Are you sure you want to revoke this API key? Any applications or services using this key will immediately lose access.",
+      "title": "Revoke API Key",
+      "warningBody": "Once revoked, this key cannot be reactivated. You will need to create a new key and update all applications using this key.",
+      "warningTitle": "Warning: This action is permanent"
+    },
+    "scopes": {
+      "calendarRead": "Calendar Read",
+      "calendarReadDescription": "View events from connected calendars",
+      "ideasRead": "Ideas Read",
+      "ideasReadDescription": "View idea boards, columns, cards and checklists",
+      "ideasWrite": "Ideas Write",
+      "ideasWriteDescription": "Create, update and delete ideas",
+      "tasksRead": "Tasks Read",
+      "tasksReadDescription": "View tasks",
+      "tasksWrite": "Tasks Write",
+      "tasksWriteDescription": "Create, update, delete tasks",
+      "timeBlocksRead": "Time Blocks Read",
+      "timeBlocksReadDescription": "View time blocks",
+      "timeBlocksWrite": "Time Blocks Write",
+      "timeBlocksWriteDescription": "Create, update, delete time blocks"
+    },
+    "securityBody": "API keys grant access to your Open Sunsama data. Keep them secure and never share them publicly. Keys are only shown once at creation - store them safely. Revoked keys cannot be restored.",
+    "securityTitle": "API Key Security",
+    "title": "API Keys",
+    "toasts": {
+      "createFailed": "Failed to create API key",
+      "created": "API key created",
+      "createdDescription": "\"{{name}}\" has been created. Make sure to copy it now!",
+      "revokeFailed": "Failed to revoke API key",
+      "revoked": "API key revoked",
+      "revokedDescription": "The API key has been permanently revoked."
+    },
+    "unknownError": "Unknown error"
+  },
+  "auth": {
+    "backToLogin": "Back to login",
+    "fields": {
+      "confirmPassword": "Confirm password",
+      "confirmPasswordTitle": "Confirm Password",
+      "email": "Email",
+      "name": "Name",
+      "newPassword": "New Password",
+      "password": "Password"
+    },
+    "forgot": {
+      "description": "Enter your email address and we'll send you a reset link",
+      "sentDescription": "If an account exists for <strong>{{email}}</strong>, we've sent a password reset link.",
+      "sentTitle": "Check your email",
+      "spam": "Didn't receive the email? Check your spam folder or try again.",
+      "submit": "Send Reset Link",
+      "title": "Forgot password?",
+      "tryAnother": "Try another email"
+    },
+    "forgotPassword": "Forgot password?",
+    "login": {
+      "description": "Enter your email and password",
+      "descriptionPasskey": "Use your password or a passkey to continue",
+      "failed": "Login failed",
+      "invalidCredentials": "Invalid credentials",
+      "noAccount": "Don't have an account?",
+      "passkeyFailed": "Passkey sign-in failed",
+      "passkeySubmit": "Sign in with a passkey",
+      "passwordPlaceholder": "Enter your password",
+      "signUp": "Sign up",
+      "submit": "Sign in",
+      "title": "Sign in"
+    },
+    "oauth": {
+      "access": {
+        "edit": "Edit",
+        "view": "View",
+        "viewEdit": "View and edit"
+      },
+      "accessTitle": "{{client}} wants to access your Open Sunsama account",
+      "allowAccess": "Allow access",
+      "cantConnect": "Can't connect this app",
+      "createAccount": "Create an account",
+      "howToConnect": "How to connect an AI assistant",
+      "invalidLink": "This authorization link is invalid.",
+      "isAsking": "It is asking to:",
+      "nothingToAuthorize": "Nothing to authorize",
+      "nothingToAuthorizeDescription": "Start connecting from Claude, ChatGPT, or your AI assistant, and it will bring you here.",
+      "permissions": {
+        "calendarBlocks": "Calendar time blocks",
+        "ideas": "Ideas boards, columns, cards, and checklists",
+        "meetings": "Meetings from your connected calendars",
+        "profile": "Profile (name, email, timezone)",
+        "tasks": "Tasks and subtasks"
+      },
+      "redirectNotice": "You'll be sent back to <span>{{host}}</span>. You can disconnect it anytime in Settings → MCP.",
+      "seoDescription": "Allow an AI assistant to connect to your Open Sunsama account.",
+      "seoTitle": "Authorize access",
+      "signInToContinue": "Sign in to continue",
+      "signedInAs": "Signed in as <span>{{email}}</span>",
+      "switchAccount": "Switch account",
+      "tryAgain": "Something went wrong. Please try connecting again.",
+      "verifiedApp": "Verified app from {{domain}}",
+      "wentWrong": "Something went wrong.",
+      "willBeAble": "It will be able to:"
+    },
+    "passwordRequirements": {
+      "lowercase": "One lowercase letter",
+      "minLength": "At least 8 characters",
+      "number": "One number",
+      "uppercase": "One uppercase letter"
+    },
+    "privacy": "Privacy",
+    "register": {
+      "confirmPlaceholder": "Confirm your password",
+      "couldNotCreate": "Could not create account",
+      "description": "Enter your details to get started",
+      "failed": "Registration failed",
+      "haveAccount": "Already have an account?",
+      "namePlaceholder": "Your name",
+      "passwordPlaceholder": "Create a password",
+      "signIn": "Sign in",
+      "submit": "Create account",
+      "title": "Create account"
+    },
+    "reset": {
+      "confirmPlaceholder": "Confirm your new password",
+      "description": "Enter your new password below",
+      "failed": "Failed to reset password. The link may be invalid or expired.",
+      "invalidToken": "Invalid or missing reset token. Please request a new password reset link.",
+      "missingToken": "Invalid or missing reset token.",
+      "newPasswordPlaceholder": "Enter your new password",
+      "passwordsDontMatch": "Passwords don't match",
+      "passwordsMustMatch": "New password and confirmation must match.",
+      "submit": "Reset Password",
+      "title": "Reset your password"
+    },
+    "resetState": {
+      "continueToLogin": "Continue to Login",
+      "errorTitle": "Reset link invalid",
+      "requestNew": "Request new reset link",
+      "successDescription": "Your password has been reset. You can now log in.",
+      "successTitle": "Password reset successful"
+    },
+    "terms": "Terms",
+    "validation": {
+      "confirmNewPasswordRequired": "Please confirm your new password",
+      "confirmPasswordRequired": "Please confirm your password",
+      "emailRequired": "Email is required",
+      "invalidEmail": "Invalid email address",
+      "lowercase": "Password must contain at least one lowercase letter",
+      "nameMin2": "Name must be at least 2 characters",
+      "nameRequired": "Name is required",
+      "newPasswordRequired": "New password is required",
+      "number": "Password must contain at least one number",
+      "passwordMin6": "Password must be at least 6 characters",
+      "passwordMin8": "Password must be at least 8 characters",
+      "passwordRequired": "Password is required",
+      "passwordsMismatch": "Passwords do not match",
+      "uppercase": "Password must contain at least one uppercase letter"
+    }
+  },
+  "backlog": {
+    "cleanup": {
+      "age": {
+        "days_one": "{{count}} day",
+        "days_other": "{{count}} days",
+        "months_one": "{{count}} month",
+        "months_other": "{{count}} months",
+        "today": "today",
+        "weeks_one": "{{count}} week",
+        "weeks_other": "{{count}} weeks",
+        "years_one": "{{count}} year",
+        "years_other": "{{count}} years"
+      },
+      "bucket": {
+        "0to7d": "Last 7 days",
+        "1to3mo": "1–3 months",
+        "3to6mo": "3–6 months",
+        "6mo": "6 months +",
+        "8to30d": "8–30 days"
+      },
+      "collapse": "Collapse",
+      "confirmDescription": "This can't be undone.",
+      "confirmTitle_one": "Delete {{count}} task permanently?",
+      "confirmTitle_other": "Delete {{count}} tasks permanently?",
+      "deleteCount": "Delete {{count}}",
+      "description_one": "{{count}} undated task · oldest first",
+      "description_other": "{{count}} undated tasks · oldest first",
+      "deselectAll": "Deselect all",
+      "emptyDescription": "No unscheduled tasks to review.",
+      "emptyTitle": "Backlog's clean",
+      "expand": "Expand",
+      "more": "+ {{count}} more",
+      "selectAll": "Select all",
+      "selectGroup": "Select {{label}}",
+      "selected": "{{count}} selected",
+      "title": "Clean up Backlog"
+    }
+  },
+  "board": {
+    "rightPanel": {
+      "backlog": "Backlog",
+      "calendar": "Calendar",
+      "collapse": "Collapse right panel",
+      "connectCalendar": "Connect a calendar",
+      "expand": "Expand right panel",
+      "ideas": "Ideas",
+      "title": "Right panel"
+    }
+  },
+  "calendar": {
+    "account": {
+      "browserDescription": "Your calendars appear here once you approve access.",
+      "browserTitle": "Finish connecting in your browser",
+      "connectFailed": "Failed to connect calendar",
+      "disconnectFailed": "Failed to disconnect account",
+      "disconnected": "Account disconnected",
+      "disconnectedDescription": "The calendar account has been removed.",
+      "icloudConnected": "iCloud connected",
+      "icloudConnectedDescription": "Your iCloud calendar has been connected successfully.",
+      "icloudFailed": "Failed to connect iCloud",
+      "resetSyncDescription": "Wiping local events and re-fetching from your provider.",
+      "resetSyncStarted": "Reset & re-sync started",
+      "syncDescription": "Calendar sync has been initiated.",
+      "syncFailed": "Failed to start sync",
+      "syncStarted": "Sync started"
+    },
+    "createEvent": {
+      "title": "Add event"
+    },
+    "dragOverlay": {
+      "moving": "Moving...",
+      "movingEvent": "Moving event…",
+      "resizing": "Resizing...",
+      "resizingEvent": "Resizing event…"
+    },
+    "eventDetail": {
+      "addLocation": "Add location",
+      "addNotes": "Add notes",
+      "allDay": "All-day",
+      "createTaskFromEvent": "Create task from event",
+      "deleteDialogDescription": "This will remove the event from your calendar provider too. This action can't be undone.",
+      "deleteDialogTitle": "Delete this event?",
+      "deleteEvent": "Delete event",
+      "description": "Description",
+      "editEvent": "Edit event",
+      "endAfterStart": "End must be after start",
+      "endAfterStartDescription": "The event's end time has to come after its start.",
+      "ends": "Ends",
+      "eventDeleted": "Event deleted",
+      "eventTitle": "Event title",
+      "eventUpdated": "Event updated",
+      "externalCalendar": "External calendar",
+      "goingPrompt": "Going?",
+      "going_one": "{{count}} going",
+      "going_other": "{{count}} going",
+      "guests_one": "{{count}} guests",
+      "guests_other": "{{count}} guests",
+      "invalidDate": "Invalid date",
+      "invalidDateDescription": "Please enter valid start and end dates.",
+      "joinMeeting": "Join meeting",
+      "location": "Location",
+      "organizer": "Organizer",
+      "readOnlyNote": "This calendar is read-only — events can't be edited or deleted from here.",
+      "recurringIcloudDescription": "iCloud doesn't support per-instance edits — any change here applies to every occurrence. To edit just one, use the iCloud Calendar app.",
+      "recurringIcloudTitle": "Recurring event · entire series",
+      "recurringInstanceDescription": "Changes here apply to this occurrence only. To edit the whole series, use the calendar provider.",
+      "recurringInstanceTitle": "Recurring event · this instance",
+      "rsvp": {
+        "accepted": "Yes",
+        "declined": "No",
+        "tentative": "Maybe"
+      },
+      "saveChanges": "Save changes",
+      "showAllGuests_one": "Show all {{count}} guests",
+      "showAllGuests_other": "Show all {{count}} guests",
+      "showFewer": "Show fewer",
+      "starts": "Starts",
+      "status": {
+        "awaitingReply": "Awaiting reply",
+        "declined": "Declined",
+        "going": "Going",
+        "maybe": "Maybe"
+      },
+      "titleRequired": "Title required",
+      "titleRequiredDescription": "An event must have a title.",
+      "untitledEvent": "Untitled event",
+      "you": " (you)",
+      "yourAnswer": "Your answer"
+    },
+    "eventForm": {
+      "addLocation": "Add location",
+      "allDay": "All-day",
+      "calendar": "Calendar",
+      "chooseStartEnd": "Choose a start and end time",
+      "created": "Event created",
+      "end": "End",
+      "endAfterStart": "End time must be after start time",
+      "eventTitle": "Event title",
+      "fewerOptions": "Fewer options",
+      "location": "Location",
+      "moreOptions": "More options",
+      "multiDayNeedsCalendar": "Choose a connected calendar for an event spanning multiple days",
+      "pickCalendar": "Pick a calendar",
+      "pickCalendarDescription": "Choose which calendar to add this event to.",
+      "selectCalendar": "Select calendar",
+      "start": "Start"
+    },
+    "externalEvent": {
+      "allDayEvent": "All day event",
+      "aria": "Calendar event: {{title}} from {{start}} to {{end}}",
+      "calendarFallback": "External Calendar",
+      "clickToOpen": "Click to open in calendar",
+      "continuesAcrossDays": "Continues across days",
+      "continuesFromEarlier": "Continues from earlier",
+      "continuesTomorrow": "Continues tomorrow",
+      "dragEnd": "Drag to change end time",
+      "dragStart": "Drag to change start time"
+    },
+    "month": {
+      "completedTooltip": "{{title}} (completed)",
+      "eventCount_one": "{{count}} event",
+      "eventCount_other": "{{count}} events",
+      "loading": "Loading…",
+      "more_one": "+{{count}} more",
+      "more_other": "+{{count}} more"
+    },
+    "multiDay": {
+      "completedItemAria": "Completed: {{title}} at {{time}}",
+      "itemAria": "{{title}} at {{time}}"
+    },
+    "range": {
+      "thisWeek": "This week",
+      "threeDays": "3 days"
+    },
+    "readOnly": "Read-only calendar",
+    "rsvp": {
+      "failed": "Couldn't send your answer",
+      "tryAgain": "Please try again."
+    },
+    "timeline": {
+      "allDay": "All day",
+      "loading": "Loading...",
+      "newBlock": "New block",
+      "newTimeBlock": "New Time Block"
+    },
+    "toolbar": {
+      "blockCount_one": "{{count}} block",
+      "blockCount_other": "{{count}} blocks",
+      "calendarView": "Calendar view",
+      "nextRange": "Next range",
+      "previousRange": "Previous range",
+      "today": "Today"
+    },
+    "unknownError": "Unknown error",
+    "unscheduled": {
+      "empty": "No unscheduled tasks",
+      "emptyHint": "Drag tasks here from the backlog or create new ones",
+      "mobileEmpty": "No unscheduled tasks for today",
+      "mobileHint": "Tap a task to view details, or drag to the timeline",
+      "mobileTitle": "Unscheduled Tasks",
+      "mobileTrigger": "Tasks",
+      "taskAria": "Task: {{title}}",
+      "title": "Unscheduled"
+    },
+    "updateFailed": "Failed to update calendar",
+    "viewMode": {
+      "day": "Day",
+      "month": "Month",
+      "threeDays": "3 days",
+      "week": "Week"
+    },
+    "weekday": {
+      "fri": "Fri",
+      "mon": "Mon",
+      "sat": "Sat",
+      "sun": "Sun",
+      "thu": "Thu",
+      "tue": "Tue",
+      "wed": "Wed"
+    },
+    "writeBack": {
+      "couldnt": {
+        "create": "Couldn't be created.",
+        "delete": "Couldn't be deleted.",
+        "update": "Couldn't be updated."
+      },
+      "failed": {
+        "create": "Failed to create event",
+        "delete": "Failed to delete event",
+        "update": "Failed to update event"
+      },
+      "outOfSync": "Event out of sync",
+      "reconnect": "Reconnect your calendar"
+    }
+  },
+  "commandPalette": {
+    "aiSetup": "AI Setup",
+    "close": "close",
+    "commands": "Commands",
+    "countOfTotal": "{{shown}} of {{total}}",
+    "createTask": "Create \"{{query}}\"",
+    "date": {
+      "backlog": "Backlog",
+      "today": "Today",
+      "tomorrow": "Tomorrow"
+    },
+    "items": {
+      "addTask": "Add New Task",
+      "addToCalendar": "Add to Calendar",
+      "allTasks": "All Tasks",
+      "calendar": "Calendar",
+      "completeTask": "Complete Task",
+      "darkMode": "Dark Mode",
+      "deferNextWeek": "Defer to Next Week",
+      "deleteTask": "Delete Task",
+      "duplicateTask": "Duplicate Task",
+      "importTask": "Import Task from Link",
+      "lightMode": "Light Mode",
+      "mcpSettings": "Connect AI assistants (MCP)",
+      "moveToBacklog": "Move to Backlog",
+      "settings": "Settings",
+      "shortcuts": "Keyboard Shortcuts",
+      "systemTheme": "System Theme",
+      "tasks": "Tasks"
+    },
+    "navigate": "navigate",
+    "noResults": "No tasks, ideas or events match “{{query}}”",
+    "searchPlaceholder": "Search tasks, ideas, events — or run a command…",
+    "sections": {
+      "events": "Events",
+      "ideas": "Ideas",
+      "tasks": "Tasks"
+    },
+    "select": "select",
+    "suggested": "Suggested",
+    "toasts": {
+      "addedToCalendar": "Added to calendar",
+      "movedToBacklog": "Moved to backlog",
+      "taskCompleted": "Task completed",
+      "taskDeferred": "Task deferred",
+      "taskDeleted": "Task deleted",
+      "taskDuplicated": "Task duplicated"
+    }
+  },
+  "common": {
+    "add": "Add",
+    "all": "All",
+    "am": "AM",
+    "back": "Back",
+    "cancel": "Cancel",
+    "clear": "Clear",
+    "close": "Close",
+    "comingSoon": "Coming soon",
+    "confirm": "Confirm",
+    "copied": "Copied",
+    "copy": "Copy",
+    "create": "Create",
+    "delete": "Delete",
+    "deleting": "Deleting...",
+    "disabled": "Disabled",
+    "done": "Done",
+    "edit": "Edit",
+    "enabled": "Enabled",
+    "learnMore": "Learn more",
+    "less": "Less",
+    "loading": "Loading...",
+    "more": "More",
+    "next": "Next",
+    "no": "No",
+    "none": "None",
+    "off": "Off",
+    "on": "On",
+    "optional": "Optional",
+    "pm": "PM",
+    "previous": "Previous",
+    "remove": "Remove",
+    "required": "Required",
+    "retry": "Retry",
+    "save": "Save",
+    "saved": "Saved",
+    "saving": "Saving...",
+    "search": "Search",
+    "showLess": "Show less",
+    "showMore": "Show more",
+    "somethingWentWrong": "Something went wrong",
+    "today": "Today",
+    "tomorrow": "Tomorrow",
+    "update": "Update",
+    "yes": "Yes",
+    "yesterday": "Yesterday"
+  },
+  "errors": {
+    "checkingUpdates": "Checking for updates…",
+    "copied": "Copied",
+    "copyDetails": "Copy details",
+    "description": "Your tasks are safe on the server. Reload to try again. If it keeps happening, reset local data: it clears this device's cached copy and keeps you signed in.",
+    "errorDetails": "Error details",
+    "installLatest": "Install latest version",
+    "installingUpdate": "Installing update…",
+    "recovering": "Something went wrong. Reloading…",
+    "reload": "Reload",
+    "report": "Report the issue",
+    "reset": "Reset local data",
+    "signOut": "Sign out",
+    "title": "Open Sunsama hit an error",
+    "upToDate": "You're on the latest version",
+    "updateFailed": "Update failed. Try again"
+  },
+  "focus": {
+    "calendarSidebar": {
+      "todaySchedule": "Today's schedule"
+    },
+    "complete": {
+      "focused": "focused",
+      "hoursUnit": "h",
+      "minutesUnit": "m",
+      "or": "or",
+      "press": "Press",
+      "subtitle": "Great work. Time to relax.",
+      "tasks": "tasks",
+      "title": "All done for today!",
+      "toReturn": "to return"
+    },
+    "header": {
+      "closeEsc": "Close (Esc)",
+      "label": "Focus",
+      "titlePlaceholder": "Task title..."
+    },
+    "page": {
+      "backToTasks": "Back to tasks",
+      "closeFocusMode": "Close focus mode",
+      "completeTask": "Complete task",
+      "deleteConfirm": "Are you sure you want to delete this task?",
+      "duplicate": "Duplicate",
+      "duplicated": "Task duplicated",
+      "markIncomplete": "Mark incomplete",
+      "moreActions": "More actions",
+      "movedToBacklog": "Moved to backlog",
+      "movedToNextWeek": "Moved to next week",
+      "notFound": "Task not found",
+      "notesPlaceholder": "Notes…",
+      "scheduledFor": "Scheduled for {{date}}.",
+      "snoozedOneDay": "Snoozed one day",
+      "taskTitle": "Task title"
+    }
+  },
+  "ideas": {
+    "addIdea": {
+      "context": "Adding to {{column}}",
+      "placeholder": "Idea…",
+      "title": "Add idea to {{column}}"
+    },
+    "board": {
+      "actions": "Board actions",
+      "clearSearch": "Clear board search",
+      "deleteConfirm": "Delete “{{name}}” and all its ideas?",
+      "new": "New board",
+      "noMatch": "No boards match “{{query}}”.",
+      "search": "Search boards",
+      "searchPlaceholder": "Search boards…",
+      "title": "Boards"
+    },
+    "boardDialog": {
+      "chooseIcon": "Choose icon",
+      "createBoard": "Create board",
+      "description": "Group a kind of idea — movies, startup ideas, books…",
+      "editTitle": "Edit board",
+      "name": "Name",
+      "namePlaceholder": "e.g. Movies to watch",
+      "newTitle": "New board",
+      "saveChanges": "Save changes"
+    },
+    "boardView": {
+      "addColumn": "Add column",
+      "columnNamePlaceholder": "Column name…",
+      "noMatch": "No ideas match “{{query}}”."
+    },
+    "card": {
+      "actions": "Idea actions",
+      "addToToday": "Add to Today",
+      "estimatedTime": "Estimated time",
+      "moveToColumn": "Move to column",
+      "nextWeek": "Next week",
+      "openTask": "Open task",
+      "priority": "Priority",
+      "schedule": "Schedule",
+      "sendToBacklog": "Send to Backlog"
+    },
+    "column": {
+      "actions": "Column actions",
+      "addIdea": "Add idea",
+      "delete": "Delete column",
+      "dragToReorder": "Drag to reorder column",
+      "dropHere": "Drop here",
+      "rename": "Rename"
+    },
+    "editDialog": {
+      "estimate": "Estimate",
+      "notes": "Notes",
+      "notesPlaceholder": "Add details...",
+      "subtasks": "Subtasks",
+      "title": "Edit idea",
+      "titlePlaceholder": "Idea title"
+    },
+    "errors": {
+      "addColumn": "Failed to add column",
+      "addIdea": "Failed to add idea",
+      "createBoard": "Failed to create board",
+      "deleteBoard": "Failed to delete board",
+      "deleteColumn": "Failed to delete column",
+      "deleteIdea": "Failed to delete idea",
+      "promoteIdea": "Failed to promote idea",
+      "renameColumn": "Failed to rename column",
+      "reorderBoards": "Failed to reorder boards",
+      "reorderColumns": "Failed to reorder columns",
+      "reorderIdeas": "Failed to reorder ideas",
+      "unknown": "Unknown error",
+      "updateBoard": "Failed to update board",
+      "updateIdea": "Failed to update idea"
+    },
+    "iconPicker": {
+      "noMatch": "No icons match “{{query}}”",
+      "search_one": "Search {{count}} icon…",
+      "search_other": "Search {{count}} icons…"
+    },
+    "page": {
+      "createFirstBoard": "Create your first board",
+      "emptyDescription": "Make a board per kind of thought — startup ideas, movies, someday projects.",
+      "emptyTitle": "Your idea boards live here",
+      "searchIdeas": "Search ideas…",
+      "switchBoard": "Switch board"
+    },
+    "planner": {
+      "chooseBoard": "Choose ideas board",
+      "columns": "Idea columns",
+      "empty": "Create a board in <link>Ideas</link> to collect and plan your next tasks.",
+      "ideas": "Ideas",
+      "ideasFor": "Ideas for {{column}} go here.",
+      "openBoard": "Open ideas board",
+      "saveLinkedIdea": "Save linked idea",
+      "trayLabel": "Ideas tray"
+    },
+    "promote": {
+      "addedToBacklog": "Added to Backlog",
+      "addedToToday": "Added to Today",
+      "nowInPlanner": "\"{{title}}\" is now in your planner.",
+      "scheduled": "Scheduled"
+    },
+    "rail": {
+      "collapse": "Collapse boards",
+      "expand": "Expand boards"
+    },
+    "saveTask": {
+      "errorTitle": "Could not save idea",
+      "savedDescription": "The idea links to your existing task.",
+      "savedTitle": "Saved to Ideas"
+    },
+    "undo": {
+      "completeIdea": "Complete idea",
+      "completeSubtask": "Complete subtask",
+      "uncompleteIdea": "Uncomplete idea",
+      "uncompleteSubtask": "Uncomplete subtask"
+    }
+  },
+  "integrations": {
+    "alreadyImported": "Already imported",
+    "alreadyImportedDescription": "\"{{title}}\" is already in your backlog.",
+    "connectFailed": "Couldn't connect",
+    "connectedDescription": "You can now import tasks by pasting a link.",
+    "connectedTitle": "{{label}} connected",
+    "disconnectFailed": "Couldn't disconnect",
+    "disconnected": "Disconnected",
+    "disconnectedDescription": "Imported tasks were kept — they just can't be refreshed any more.",
+    "error": {
+      "checkToken": "Check the token",
+      "linkNotRecognized": "Link not recognized",
+      "rateLimited": "Rate limited",
+      "rateLimitedDescription": "The provider is throttling us. Try again in a moment.",
+      "somethingWentWrong": "Something went wrong.",
+      "taskNotFound": "Task not found",
+      "tokenRejected": "Token rejected"
+    },
+    "goneUpstream": "Gone upstream",
+    "goneUpstreamDescription": "That task no longer exists in the source. Your local copy is untouched.",
+    "importFailed": "Couldn't import",
+    "importedDescription": "\"{{title}}\" is in your backlog.",
+    "refreshFailed": "Couldn't refresh",
+    "refreshed": "Refreshed from source",
+    "taskImported": "Task imported"
+  },
+  "kanban": {
+    "addTask": "Add task",
+    "calendar": {
+      "dragEndTitle": "Drag to change end time",
+      "dragStartTitle": "Drag to change start time",
+      "newBlock": "New block",
+      "newTimeBlock": "New Time Block",
+      "projectedTitle": "{{title}} · projected {{time}}",
+      "workdayEnds": "Workday ends",
+      "workdayStarts": "Workday starts"
+    },
+    "sort": {
+      "dateNewest": "Date (Newest first)",
+      "dateOldest": "Date (Oldest first)",
+      "manual": "Manual",
+      "priorityAsc": "Priority (P3 → P0)",
+      "priorityDesc": "Priority (P0 → P3)"
+    },
+    "subtaskAdd": "Subtask",
+    "subtaskAddAria": "Add a subtask",
+    "toolbar": {
+      "boardView": "Board",
+      "goToDate": "Go to date",
+      "goToNextDay": "Go to next day",
+      "goToPreviousDay": "Go to previous day",
+      "goToToday": "Go to today",
+      "nextDay": "Next day",
+      "previousDay": "Previous day",
+      "searchPlaceholder": "Search tasks…",
+      "sortAria": "Sort: {{label}}",
+      "view": "View"
+    }
+  },
+  "languages": {
+    "en": "English",
+    "zh-CN": "简体中文"
+  },
+  "mcp": {
+    "apiKey": {
+      "configLocation": "Configuration file location:",
+      "copyKey": "Copy key",
+      "description": "For the local command-line server (<code>npx @open-sunsama/mcp</code>) or clients that can't sign in with OAuth.",
+      "generateKey": "Generate key",
+      "hideKey": "Hide key",
+      "keyLabel": "MCP API key",
+      "newKey": "New key",
+      "noKey": "No key yet. Generate one to fill in the config below.",
+      "showKey": "Show key",
+      "title": "Use an API key instead"
+    },
+    "clients": {
+      "other": "Other"
+    },
+    "connected": {
+      "connectedAt": "Connected {{time}}",
+      "description": "AI assistants you've allowed to access your account.",
+      "disconnect": "Disconnect",
+      "empty": "Nothing connected yet. Add the connector URL above to Claude or ChatGPT to get started.",
+      "lastUsed": "Last used {{time}}",
+      "title": "Connected apps"
+    },
+    "connector": {
+      "chatgpt": {
+        "hint": "Developer mode is available on paid ChatGPT plans. Workspace admins may need to allow it.",
+        "openButton": "Open ChatGPT plugins",
+        "step1": "In ChatGPT, open <ui>Settings → Security and login</ui> and turn on <ui>Developer mode</ui>.",
+        "step2": "Go to <ui>Plugins</ui>, click <ui>+</ui>, name it <ui>Open Sunsama</ui>, and paste the connector URL under <ui>Connection</ui>.",
+        "step3": "Leave authentication on <ui>OAuth</ui>, check <ui>I understand and want to continue</ui>, click <ui>Create</ui>, sign in to Open Sunsama, and choose <ui>Allow access</ui>."
+      },
+      "claude": {
+        "hint": "Works in claude.ai, Claude Desktop, and the Claude mobile apps. On Team and Enterprise plans, an owner adds it under Organization settings → Connectors first.",
+        "openButton": "Open Claude connectors",
+        "step1": "In Claude, open <ui>Settings → Customize → Connectors</ui> and click <ui>Add</ui>.",
+        "step2": "Name it <ui>Open Sunsama</ui>, paste the connector URL as the <ui>MCP server URL</ui>, and click <ui>Continue</ui>.",
+        "step3": "Keep the detected sign-in settings and click <ui>Add</ui>. Then click <ui>Connect</ui>, sign in to Open Sunsama, and choose <ui>Allow access</ui>."
+      },
+      "claudeCode": {
+        "runInTerminal": "Run this in your terminal:",
+        "thenRun": "Then run <code>/mcp</code> inside Claude Code, pick <name>open-sunsama</name>, and choose Authenticate."
+      },
+      "cursor": {
+        "addButton": "Add to Cursor",
+        "orAdd": "Or add this to <code>~/.cursor/mcp.json</code>, then click <ui>Connect</ui> next to open-sunsama in Cursor Settings → MCP:"
+      },
+      "description": "Add Open Sunsama to Claude, ChatGPT, Cursor, and other MCP clients. You sign in once and approve access. There's no API key to paste.",
+      "other": {
+        "apiKeyHint": "Client can't do OAuth? Use an API key below instead.",
+        "intro": "Any MCP client that supports remote servers with OAuth can connect: add the connector URL as a Streamable HTTP server and it will send you here to sign in.",
+        "windsurf": "Windsurf: add <config>{{config}}</config> under <server>mcpServers</server> in <path>~/.codeium/windsurf/mcp_config.json</path>."
+      },
+      "title": "Connect AI assistants",
+      "urlLabel": "Connector URL",
+      "vscode": {
+        "addButton": "Add to VS Code",
+        "orAdd": "Or add this to <code>.vscode/mcp.json</code>. VS Code opens the sign-in page when the server first starts:"
+      }
+    },
+    "copied": "Copied",
+    "copy": "Copy",
+    "disconnectFailed": "Couldn't disconnect",
+    "disconnectFailedDescription": "Please try again.",
+    "disconnected": "Disconnected",
+    "disconnectedDescription": "The app can no longer access your account.",
+    "keyClients": {
+      "cursorPath": "~/.cursor/mcp.json or Cursor Settings → MCP",
+      "remote": "Remote + header",
+      "remotePath": "Any client that lets you set request headers"
+    },
+    "relative": {
+      "daysAgo": "{{days}}d ago",
+      "hoursAgo": "{{hours}}h ago",
+      "justNow": "just now",
+      "minutesAgo": "{{minutes}}m ago",
+      "never": "never"
+    }
+  },
+  "mobile": {
+    "backlog": {
+      "addTask": "Add task",
+      "adding": "Adding...",
+      "allCaughtUp": "All caught up!",
+      "dragHint": "Tap and hold to drag tasks to schedule them",
+      "empty": "No tasks in your backlog",
+      "placeholder": "What needs to be done?",
+      "submit": "Add Task",
+      "taskCount_one": "{{count}} task",
+      "taskCount_other": "{{count}} tasks",
+      "title": "Backlog"
+    },
+    "calendar": {
+      "addEvent": "Add event",
+      "day": "Day",
+      "newBlock": "New block",
+      "nextDay": "Next day",
+      "nextPeriod": "Next period",
+      "openUnscheduled": "Open unscheduled tasks",
+      "previousDay": "Previous day",
+      "threeDays": "3 days",
+      "week": "Week"
+    },
+    "datePicker": {
+      "fr": "Fr",
+      "mo": "Mo",
+      "nextMonday": "Next Mon",
+      "sa": "Sa",
+      "su": "Su",
+      "th": "Th",
+      "tu": "Tu",
+      "we": "We"
+    },
+    "more": {
+      "account": "Account",
+      "addToHome": "Add to Home Screen",
+      "search": "Search tasks, ideas, events",
+      "taskDefaults": "Task defaults",
+      "work": "Work"
+    },
+    "tasks": {
+      "addTask": "Add task",
+      "addTaskOn": "Add task on {{date}}",
+      "backlogEmptyHint": "Tasks without a date appear here",
+      "dayAriaWithTasks": "{{date}}, {{open}} open of {{total}} tasks",
+      "emptyHint": "Tap the + button to add your first task",
+      "noTasksFor": "No tasks for {{date}}",
+      "noTasksToday": "No tasks for today",
+      "openBacklog": "Open backlog",
+      "pickDate": "Pick a date. Showing {{date}}",
+      "searchPlaceholder": "Search tasks…"
+    },
+    "unscheduled": {
+      "allScheduled": "All scheduled!",
+      "empty": "No unscheduled tasks for today",
+      "tapHint": "Tap a task to view details",
+      "taskCount_one": "{{count}} task",
+      "taskCount_other": "{{count}} tasks",
+      "title": "Unscheduled Tasks"
+    },
+    "viewControls": {
+      "board": "Board",
+      "list": "List",
+      "options": "View options",
+      "sort": "Sort",
+      "sortDateNewest": "Date (Newest first)",
+      "sortDateOldest": "Date (Oldest first)",
+      "sortManual": "Manual",
+      "sortPriorityAsc": "Priority (P3 → P0)",
+      "sortPriorityDesc": "Priority (P0 → P3)",
+      "view": "View"
+    }
+  },
+  "navigation": {
+    "board": "Board",
+    "calendar": "Calendar",
+    "ideas": "Ideas",
+    "keyboardShortcuts": "Keyboard shortcuts",
+    "more": "More",
+    "profile": "Profile",
+    "routines": "Routines",
+    "search": "Search",
+    "settings": "Settings",
+    "tasks": "Tasks"
+  },
+  "priority": {
+    "menu": {
+      "label": "Priority"
+    }
+  },
+  "pwa": {
+    "confirm": {
+      "add": "Add",
+      "install": "Install"
+    },
+    "demo": {
+      "cancel": "Cancel",
+      "month": "September",
+      "weekdays": {
+        "fri": "F",
+        "mon": "M",
+        "sat": "S",
+        "sun": "S",
+        "thu": "T",
+        "tue": "T",
+        "wed": "W"
+      }
+    },
+    "guides": {
+      "androidChrome": {
+        "detail1": "The three-dot menu next to the address bar.",
+        "detail2": "Some phones call it “Install app”.",
+        "detail3": "Open Sunsama lands on your Home screen.",
+        "text1": "Tap ⋮ at the top right",
+        "text2": "Tap “Add to Home screen”",
+        "text3": "Tap “Install”"
+      },
+      "androidFirefox": {
+        "detail3": "Open Sunsama lands on your Home screen.",
+        "text1": "Tap ⋮ next to the address bar",
+        "text2": "Tap “Add app to Home screen”",
+        "text3": "Tap “Add”"
+      },
+      "androidOther": {
+        "detail1": "Usually ⋮ or ≡ next to the address bar.",
+        "detail2": "Or “Install app”.",
+        "detail3": "Open Sunsama lands on your Home screen.",
+        "text1": "Open your browser's menu",
+        "text2": "Tap “Add to Home screen”",
+        "text3": "Confirm"
+      },
+      "androidSamsung": {
+        "detail3": "Open Sunsama lands on your Home screen.",
+        "text1": "Tap ≡ in the bottom bar",
+        "text2": "Tap “Add page to” → “Home screen”",
+        "text3": "Tap “Add”"
+      },
+      "iosChrome": {
+        "detail1": "The square with an arrow, top right.",
+        "detail2": "Scroll the list down if you don't see it.",
+        "detail3": "Open Sunsama lands on your Home Screen.",
+        "text1": "Tap Share in the address bar",
+        "text2": "Tap “Add to Home Screen”",
+        "text3": "Tap “Add”"
+      },
+      "iosOther": {
+        "detail1": "Or open this page in Safari.",
+        "detail3": "Open Sunsama lands on your Home Screen.",
+        "text1": "Tap Share in your browser",
+        "text2": "Tap “Add to Home Screen”",
+        "text3": "Tap “Add”"
+      },
+      "iosSafari": {
+        "detail1": "Then tap Share. On older iPhones, tap the Share button directly.",
+        "detail2": "Scroll the list down if you don't see it.",
+        "detail3": "Open Sunsama lands on your Home Screen.",
+        "text1": "Tap ··· in Safari's toolbar",
+        "text2": "Tap “Add to Home Screen”",
+        "text3": "Tap “Add”"
+      }
+    },
+    "installSheet": {
+      "gotIt": "Got it",
+      "install": "Install app",
+      "notNow": "Not now",
+      "subtitle": "It opens full screen like any app, one tap from your day.",
+      "title": "Put Open Sunsama on your Home Screen"
+    },
+    "menu": {
+      "addAppToHomeScreen": "Add app to Home screen",
+      "addPageTo": "Add page to",
+      "addToFavorites": "Add to Favorites",
+      "addToHomeScreen": "Add to Home Screen",
+      "addToHomeScreenLower": "Add to Home screen",
+      "bookmarks": "Bookmarks",
+      "copy": "Copy",
+      "findOnPage": "Find on Page",
+      "history": "History",
+      "installApp": "Install app",
+      "newTab": "New tab",
+      "settings": "Settings"
+    }
+  },
+  "routines": {
+    "anyTime": "Any time",
+    "at": "at {{time}}",
+    "atApprox": "at ~{{time}}",
+    "description": "Manage your recurring tasks",
+    "dialog": {
+      "cancel": "Cancel",
+      "deleteDescription": "\"{{title}}\" will stop repeating and all incomplete instances will be deleted.",
+      "deleteTitle": "Stop and delete?",
+      "stopDescription": "\"{{title}}\" will stop repeating. Existing instances will be kept.",
+      "stopTitle": "Stop repeating?"
+    },
+    "emptyDescription": "Create a recurring task by right-clicking on any task and selecting \"Repeat...\"",
+    "emptyTitle": "No routines yet",
+    "instances": "Instances",
+    "searchPlaceholder": "Search routines...",
+    "settingsDescription": "Manage your recurring tasks. Create a routine by right-clicking any task and selecting \"Repeat...\"",
+    "started": "Started",
+    "stopAndDelete": "Stop and delete",
+    "stopRepeating": "Stop repeating",
+    "title": "Routines"
+  },
+  "settings": {
+    "appearance": {
+      "accentColor": "Accent Color",
+      "description": "Customize the look and feel of your workspace",
+      "font": "Font",
+      "language": "Language",
+      "languageDescription": "Choose the language used in the app",
+      "theme": "Theme",
+      "themeDark": "Dark",
+      "themeLight": "Light",
+      "themeSystem": "System",
+      "title": "Appearance"
+    },
+    "fonts": {
+      "geist": {
+        "description": "Modern Vercel font",
+        "name": "Geist"
+      },
+      "inter": {
+        "description": "Clean and readable",
+        "name": "Inter"
+      },
+      "jetbrains": {
+        "description": "Developer monospace",
+        "name": "JetBrains Mono"
+      },
+      "system": {
+        "description": "Native system font",
+        "name": "System"
+      }
+    },
+    "tabs": {
+      "api": "API Keys",
+      "appearance": "Appearance",
+      "calendars": "Calendars",
+      "desktop": "Desktop App",
+      "integrations": "Integrations",
+      "mcp": "MCP",
+      "notifications": "Notifications",
+      "profile": "Profile",
+      "routines": "Routines",
+      "security": "Security",
+      "tasks": "Tasks"
+    },
+    "themes": {
+      "amber": {
+        "description": "Golden warmth",
+        "name": "Amber"
+      },
+      "default": {
+        "description": "Classic neutral theme",
+        "name": "Default"
+      },
+      "forest": {
+        "description": "Natural green tones",
+        "name": "Forest"
+      },
+      "lavender": {
+        "description": "Soft purple hues",
+        "name": "Lavender"
+      },
+      "ocean": {
+        "description": "Deep blue waters",
+        "name": "Ocean"
+      },
+      "rose": {
+        "description": "Elegant pink tones",
+        "name": "Rose"
+      },
+      "slate": {
+        "description": "Professional cool gray",
+        "name": "Slate"
+      },
+      "sunset": {
+        "description": "Warm orange glow",
+        "name": "Sunset"
+      }
+    },
+    "calendars": {
+      "addGoogle": "Add Google Calendar",
+      "addICloud": "Add iCloud / CalDAV",
+      "addOutlook": "Add Outlook",
+      "changeColor": "Change calendar color",
+      "clearColor": "Clear color",
+      "clickSync": "Click sync to fetch calendars",
+      "colors": {
+        "banana": "Banana",
+        "basil": "Basil",
+        "birch": "Birch",
+        "blueberry": "Blueberry",
+        "cobalt": "Cobalt",
+        "eucalyptus": "Eucalyptus",
+        "flamingo": "Flamingo",
+        "grape": "Grape",
+        "graphite": "Graphite",
+        "lavender": "Lavender",
+        "peacock": "Peacock",
+        "sage": "Sage",
+        "tangerine": "Tangerine",
+        "tomato": "Tomato"
+      },
+      "connectedAccounts": "Connected Accounts",
+      "disconnectAccount": "Disconnect account",
+      "display": {
+        "actualHidden": "Actual time hidden",
+        "actualShown": "Actual time shown",
+        "declinedHidden": "Declined events hidden",
+        "declinedShown": "Declined events shown",
+        "projectedHidden": "Projected tasks hidden",
+        "projectedShown": "Projected tasks shown",
+        "showActualDescription": "Show when you worked on tasks, from their timers, next to your planned time blocks",
+        "showActualLabel": "Show actual time on calendar",
+        "showDeclinedDescription": "Keep meetings you declined on your calendar, faded and struck through",
+        "showDeclinedLabel": "Show declined events",
+        "showProjectedDescription": "Draw dotted blocks on the board's calendar for tasks with no time block yet",
+        "showProjectedLabel": "Show projected tasks",
+        "title": "Calendar Display"
+      },
+      "emptyDescription": "Connect a calendar account to see your events alongside tasks",
+      "emptyTitle": "No calendars connected",
+      "events": "Events",
+      "icloud": {
+        "appleHint": "For iCloud, create an app-specific password from Apple.",
+        "cancel": "Cancel",
+        "connect": "Connect",
+        "description": "Connect iCloud with an app-specific password, or any CalDAV server (Nextcloud, Fastmail, etc.)",
+        "emailLabel": "Apple ID / CalDAV Email",
+        "emailRequired": "Apple ID email is required",
+        "learnMore": "Learn how to create one",
+        "optional": "(optional)",
+        "passwordLabel": "App-Specific / CalDAV Password",
+        "passwordRequired": "App-specific password is required",
+        "title": "Connect iCloud / CalDAV Calendar",
+        "urlHint": "Leave empty for iCloud, or enter your CalDAV server URL (e.g., https://cloud.example.com/remote.php/dav for Nextcloud)",
+        "urlLabel": "CalDAV URL"
+      },
+      "integration": {
+        "description": "Connect your calendars to see events alongside tasks and avoid double-booking",
+        "descriptionLoading": "Connect your calendars to see events alongside tasks",
+        "title": "Calendar Integration"
+      },
+      "loading": "Loading...",
+      "moreOptions": "More options",
+      "noCalendars": "No calendars found",
+      "readOnly": "Read-only",
+      "readOnlyCalendar": "Read-only calendar",
+      "readOnlyDefaultHint": "Read-only calendars can't be a default for new events",
+      "remove": {
+        "cancel": "Cancel",
+        "cannotUndo": "This action cannot be undone",
+        "confirm": "Remove Account",
+        "description": "Are you sure you want to disconnect this calendar account? All synced events will be removed from Open Sunsama.",
+        "title": "Remove Calendar Account"
+      },
+      "resetResync": "Reset & re-sync",
+      "setDefaultEvents": "Set as default for new events",
+      "setDefaultTasks": "Set as default for tasks",
+      "sync": {
+        "daysAgo": "{{days}}d ago",
+        "error": "Error",
+        "hoursAgo": "{{hours}}h ago",
+        "justNow": "Just now",
+        "minutesAgo": "{{minutes}}m ago",
+        "never": "Never",
+        "syncing": "Syncing"
+      },
+      "syncNow": "Sync now",
+      "syncingCalendars": "Syncing calendars...",
+      "tasks": "Tasks",
+      "workingHours": {
+        "description": "Set your working hours for auto-scheduling. Tasks will be scheduled within these hours when possible.",
+        "endAfterStart": "End time must be after start time",
+        "endTime": "End time",
+        "startBeforeEnd": "Start time must be before end time",
+        "startTime": "Start time",
+        "title": "Working Hours",
+        "to": "to",
+        "updated": "Working hours updated"
+      }
+    },
+    "desktop": {
+      "allPlatforms": "All Platforms",
+      "comingSoon": "Coming soon",
+      "description": "Download the native desktop app for a faster experience",
+      "download": "Download",
+      "features": {
+        "globalHotkeysDescription": "Quick capture from anywhere",
+        "globalHotkeysTitle": "Global Hotkeys",
+        "nativeNotificationsDescription": "Never miss a reminder",
+        "nativeNotificationsTitle": "Native Notifications",
+        "offlineSupportDescription": "Work without internet",
+        "offlineSupportTitle": "Offline Support",
+        "systemTrayDescription": "Always accessible",
+        "systemTrayTitle": "System Tray"
+      },
+      "platforms": {
+        "appleSilicon": "M1/M2/M3/M4",
+        "intel": "Intel Macs",
+        "linux": "AppImage",
+        "windows": "Windows 10+"
+      },
+      "recommended": "Recommended for your system",
+      "title": "Desktop App",
+      "viewAllReleases": "View all releases & changelog"
+    },
+    "integrations": {
+      "connect": {
+        "cancel": "Cancel",
+        "connect": "Connect",
+        "fieldRequired": "{{field}} is required",
+        "findCredentials": "Where do I find this?",
+        "title": "Connect {{name}}"
+      },
+      "connected": "Connected",
+      "description": "Connect a tool, then pull individual tasks in by pasting their link: press <kbd>⌘K</kbd> and choose <command>Import Task from Link</command>, or use the button below. Nothing syncs automatically and nothing is written back.",
+      "disconnect": "Disconnect",
+      "disconnectConfirm": "Disconnect {{label}}? Imported tasks are kept, they just can't be refreshed any more.",
+      "emptyAvailable": "No task sources available yet.",
+      "emptyConnected": "No task sources connected yet.",
+      "importTask": "Import a task",
+      "providers": {
+        "todoistBlurb": "Import one task at a time into your backlog. Nothing is written back to Todoist."
+      },
+      "title": "Task sources"
+    },
+    "notifications": {
+      "browser": {
+        "blockedHint": "Notifications are blocked in browser settings",
+        "description": "Get notifications in your browser",
+        "title": "Browser Notifications",
+        "unsupportedHint": "Your browser doesn't support notifications"
+      },
+      "configure": "Configure",
+      "description": "Configure how you receive notifications",
+      "dialog": {
+        "cancel": "Cancel",
+        "saveChanges": "Save Changes"
+      },
+      "email": {
+        "description": "Receive daily summary emails",
+        "title": "Email Notifications"
+      },
+      "emailDialog": {
+        "dailySummary": "Daily Summary",
+        "dailySummaryDescription": "Receive a daily summary of your tasks and schedule",
+        "description": "Configure which email notifications you want to receive.",
+        "enableDescription": "Receive important updates via email",
+        "enableLabel": "Enable Email Notifications",
+        "enablePrompt": "Enable email notifications to configure additional options.",
+        "title": "Email Notifications"
+      },
+      "launchAtLogin": "Launch at login",
+      "launchAtLoginDescription": "Start Open Sunsama minimized to the system tray",
+      "loadFailed": "Failed to load notification preferences",
+      "push": {
+        "disableFailed": "Failed to disable push notifications",
+        "disabledDescription": "Push notifications have been turned off.",
+        "disabledTitle": "Push notifications disabled",
+        "enableFailed": "Failed to enable push notifications",
+        "enabledDescription": "You will receive push notifications for task reminders.",
+        "enabledTitle": "Push notifications enabled",
+        "notConfigured": "Push notifications not configured on server",
+        "notSupported": "Push notifications not supported in this browser",
+        "permissionDenied": "Notification permission denied",
+        "saveFailed": "Failed to save subscription on server",
+        "serviceWorkerFailed": "Failed to register service worker",
+        "updateFailed": "Failed to update push notifications"
+      },
+      "reminderTiming": {
+        "fifteenMinutes": "15 minutes before",
+        "fiveMinutes": "5 minutes before",
+        "oneHour": "1 hour before",
+        "thirtyMinutes": "30 minutes before",
+        "twoHours": "2 hours before"
+      },
+      "status": {
+        "dailySummary": "Daily summary",
+        "disabled": "Disabled",
+        "enabled": "Enabled",
+        "minutesBefore_one": "{{count}} min before",
+        "minutesBefore_other": "{{count}} min before",
+        "oneHourBefore": "1 hour before",
+        "twoHoursBefore": "2 hours before"
+      },
+      "statusLabel": "Status: {{status}}",
+      "taskReminderDialog": {
+        "description": "Configure when you want to be reminded about upcoming scheduled tasks.",
+        "enableDescription": "Receive notifications before scheduled tasks",
+        "enableLabel": "Enable Task Reminders",
+        "reminderTiming": "Reminder Timing",
+        "selectTiming": "Select timing",
+        "timingHint": "How long before a scheduled task to send the reminder",
+        "title": "Task Reminders"
+      },
+      "taskReminders": {
+        "description": "Get notified before scheduled tasks",
+        "title": "Task Reminders"
+      },
+      "title": "Notifications",
+      "toasts": {
+        "browserDisabledDescription": "You will no longer receive browser notifications.",
+        "browserDisabledTitle": "Browser notifications disabled",
+        "browserEnabledDescription": "You will now receive browser notifications.",
+        "browserEnabledTitle": "Browser notifications enabled",
+        "emailUpdatedDescription": "Your email notification settings have been saved.",
+        "emailUpdatedTitle": "Email notifications updated",
+        "launchDisabledDescription": "Open Sunsama will no longer start when you sign in.",
+        "launchDisabledTitle": "Launch at login disabled",
+        "launchEnabledDescription": "Open Sunsama will start minimized when you sign in.",
+        "launchEnabledTitle": "Launch at login enabled",
+        "launchFailedDescription": "Please try again.",
+        "launchFailedTitle": "Could not update launch setting",
+        "notSupportedDescription": "Browser notifications are not supported in this browser.",
+        "notSupportedTitle": "Not supported",
+        "permissionDeniedDescription": "Please enable notifications in your browser settings.",
+        "permissionDeniedTitle": "Permission denied",
+        "taskRemindersUpdatedDescription": "Your task reminder settings have been saved.",
+        "taskRemindersUpdatedTitle": "Task reminders updated"
+      },
+      "unknownError": "Unknown error",
+      "updatePreferencesFailed": "Failed to update preferences"
+    },
+    "profile": {
+      "avatarHint": "JPG, PNG or GIF. Max 2MB.",
+      "changeAvatar": "Change avatar",
+      "changeAvatarButton": "Change Avatar",
+      "description": "Update your personal information and preferences",
+      "displayName": "Display Name",
+      "email": "Email",
+      "emailHint": "Email cannot be changed",
+      "invalidFileTitle": "Invalid file",
+      "nameRequired": "Name is required",
+      "noTimezoneFound": "No timezone found.",
+      "saveChanges": "Save Changes",
+      "searchTimezonesAriaLabel": "Search timezones",
+      "searchTimezonesPlaceholder": "Search timezones...",
+      "selectTimezone": "Select a timezone",
+      "timezone": "Timezone",
+      "timezonesAriaLabel": "Timezones",
+      "title": "Profile",
+      "updateFailedFallback": "Could not update profile",
+      "updateFailedTitle": "Update failed",
+      "updatedDescription": "Your profile has been updated successfully.",
+      "updatedTitle": "Profile updated",
+      "uploadAvatar": "Upload avatar",
+      "uploading": "Uploading..."
+    },
+    "security": {
+      "addPasskey": "Add passkey",
+      "added": "Added {{date}}",
+      "changeFailedFallback": "Could not change password. Please check your current password.",
+      "changeFailedTitle": "Failed to change password",
+      "changePasswordButton": "Change Password",
+      "changedDescription": "Your password has been updated successfully.",
+      "changedTitle": "Password changed",
+      "confirmPassword": "Confirm New Password",
+      "confirmPasswordPlaceholder": "Confirm your new password",
+      "confirmRequired": "Please confirm your new password",
+      "currentPassword": "Current Password",
+      "currentPasswordPlaceholder": "Enter your current password",
+      "currentPasswordRequired": "Current password is required",
+      "lastUsed": "Last used {{date}}",
+      "lowercase": "Password must contain at least one lowercase letter",
+      "minLength": "Password must be at least 8 characters",
+      "mismatchDescription": "New password and confirmation must match.",
+      "mismatchTitle": "Passwords don't match",
+      "newPassword": "New Password",
+      "newPasswordPlaceholder": "Enter your new password",
+      "newPasswordRequired": "New password is required",
+      "noPasskeys": "No passkeys added yet. Your password remains available for sign-in.",
+      "number": "Password must contain at least one number",
+      "passkeyAdded": "Passkey added",
+      "passkeyAddedDescription": "You can now sign in with this passkey.",
+      "passkeyName": "Passkey name",
+      "passkeyNamePlaceholder": "e.g. 1Password or personal laptop",
+      "passkeyRemoved": "Passkey removed",
+      "passkeyRequestFailed": "Passkey request failed",
+      "passkeyUnsupported": "To add a passkey, open this account in a supported browser using HTTPS or localhost.",
+      "passkeysDescription": "Sign in with your fingerprint, face, security key, or a password manager like 1Password.",
+      "passkeysLoadFailed": "Could not load passkeys.",
+      "passkeysLoading": "Loading passkeys…",
+      "passkeysTitle": "Passkeys",
+      "passwordDescription": "Update your password to keep your account secure",
+      "passwordTitle": "Change Password",
+      "passwordsDoNotMatch": "Passwords do not match",
+      "remove": "Remove",
+      "removePasskey": "Remove {{name}}",
+      "requirements": {
+        "lowercase": "One lowercase letter",
+        "minLength": "At least 8 characters",
+        "number": "One number",
+        "uppercase": "One uppercase letter"
+      },
+      "retry": "Retry",
+      "uppercase": "Password must contain at least one uppercase letter"
+    },
+    "tasks": {
+      "description": "Configure task behavior",
+      "homeTab": {
+        "defaultView": "Default home view",
+        "description": "Choose which tab opens by default when you visit /app",
+        "syncHint": "This preference is synced across your devices.",
+        "title": "Home Tab"
+      },
+      "loadFailed": "Failed to load task settings",
+      "options": {
+        "backlog": "Backlog",
+        "board": "Board",
+        "bottom": "Bottom",
+        "calendar": "Calendar",
+        "nextDay": "Next day",
+        "tasks": "Tasks",
+        "top": "Top"
+      },
+      "rollover": {
+        "description": "Configure how incomplete tasks are handled at the end of each day",
+        "destination": "Rollover destination",
+        "destinationHint": "Where should incomplete tasks go?",
+        "position": "Rollover position",
+        "positionHint": "Where in the list should rolled-over tasks appear?",
+        "title": "Task Rollover"
+      },
+      "title": "Tasks",
+      "toasts": {
+        "destinationUpdatedDescription": "Tasks will now rollover to: {{label}}",
+        "destinationUpdatedTitle": "Rollover destination updated",
+        "homeTabUpdatedDescription": "Opening /app now goes to {{label}}.",
+        "homeTabUpdatedTitle": "Home tab updated",
+        "positionUpdatedDescription": "Rolled-over tasks will appear at the {{position}} of the list",
+        "positionUpdatedTitle": "Rollover position updated"
+      },
+      "unknownError": "Unknown error"
+    }
+  },
+  "shell": {
+    "backlog": {
+      "addTask": "Add a task to the backlog",
+      "cleanUp": "Clean up backlog",
+      "completed_one": "Completed ({{count}})",
+      "completed_other": "Completed ({{count}})",
+      "empty": "No unscheduled tasks",
+      "emptyHint": "Drag a card here to take it off its day",
+      "title": "Backlog",
+      "truncated": "Showing first {{limit}} tasks. Some tasks may be hidden."
+    },
+    "header": {
+      "documentation": "Documentation",
+      "getDesktopApp": "Get Desktop App",
+      "keyboardShortcutsHint": "Keyboard shortcuts · ?",
+      "logout": "Log out",
+      "sendFeedback": "Send feedback"
+    },
+    "theme": "Theme",
+    "user": "User"
+  },
+  "shortcuts": {
+    "categories": {
+      "calendar": "Calendar",
+      "desktop": "Desktop App",
+      "focus": "Focus Mode",
+      "general": "General",
+      "navigation": "Navigation",
+      "task": "Task Actions"
+    },
+    "items": {
+      "addTask": "Add new task",
+      "addToCalendar": "Add to calendar (while hovering)",
+      "boardView": "Switch to Board view",
+      "calendarDayView": "Switch to day view",
+      "calendarMonthView": "Switch to month view",
+      "calendarNext": "Next range",
+      "calendarPrevious": "Previous range",
+      "calendarThreeDayView": "Switch to 3-day view",
+      "calendarToday": "Jump to today",
+      "calendarWeekView": "Switch to week view",
+      "completeTask": "Complete task (while hovering)",
+      "deferToNextWeek": "Defer to next week (while hovering)",
+      "deferToTomorrow": "Defer to tomorrow (while hovering)",
+      "deleteTask": "Delete task (while hovering)",
+      "desktopCalendar": "Go to Calendar",
+      "desktopNewTask": "New task",
+      "desktopQuickAdd": "Add task for today, from any app",
+      "desktopStartFocus": "Focus on current task, from any app",
+      "desktopToday": "Go to Today",
+      "desktopToggleWindow": "Show or hide Open Sunsama",
+      "duplicate": "Duplicate task (while hovering)",
+      "editActualTime": "Edit actual time",
+      "editEstimate": "Edit planned time (while hovering)",
+      "editPlannedTime": "Edit planned time",
+      "editPriority": "Set priority while creating or editing a task",
+      "focus": "Focus on task (while hovering)",
+      "focusToday": "Go to today’s date",
+      "hideSubtasks": "Toggle hide subtasks (while hovering)",
+      "moveToBacklog": "Move to backlog (while hovering)",
+      "moveToBottom": "Move task to bottom",
+      "moveToTop": "Move task to top",
+      "nextDay": "Go to next day",
+      "previousDay": "Go to previous day",
+      "redo": "Redo last action",
+      "search": "Search tasks",
+      "showShortcuts": "Show keyboard shortcuts",
+      "todayView": "Switch to Today view",
+      "toggleFocusTimer": "Start/pause timer",
+      "undo": "Undo last action"
+    },
+    "title": "Keyboard Shortcuts",
+    "toasts": {
+      "addedToCalendar": "Added to calendar",
+      "connectionCheck": "Check your connection and try again.",
+      "deferredToNextWeek": "Deferred to next week",
+      "deferredToNextWeekDescription": "\"{{title}}\" → {{date}}",
+      "deferredToTomorrow": "Deferred to tomorrow",
+      "deferredToTomorrowDescription": "\"{{title}}\" moved to {{date}}",
+      "focusFailed": "Couldn't start focus mode",
+      "movedToBacklog": "Moved to backlog",
+      "movedToBottom": "Moved to bottom",
+      "movedToTop": "Moved to top",
+      "nothingPlanned": "Nothing planned for today",
+      "nothingPlannedDescription": "Press {{quickAdd}} to add a task, then {{focus}} to focus on it.",
+      "subtaskCompleted": "Subtask completed",
+      "subtaskUncompleted": "Subtask uncompleted",
+      "subtasksHidden": "Subtasks hidden",
+      "subtasksShown": "Subtasks shown",
+      "taskCompleted": "Task completed",
+      "taskDuplicated": "Task duplicated",
+      "taskUncompleted": "Task uncompleted"
+    },
+    "toggleHint": "Press <kbd>?</kbd> to toggle this menu"
+  },
+  "subtask": {
+    "deleteAria": "Delete subtask: {{title}}",
+    "editAria": "Edit subtask: {{title}}",
+    "error": {
+      "create": "Failed to create subtask",
+      "delete": "Failed to delete subtask",
+      "reorder": "Failed to reorder subtasks",
+      "update": "Failed to update subtask"
+    },
+    "header": "Subtasks",
+    "listLabel": "Subtasks",
+    "progressAria": "Subtasks completed",
+    "reorderAria": "Reorder subtask: {{title}}",
+    "undo": {
+      "complete": "Complete subtask",
+      "uncomplete": "Uncomplete subtask"
+    }
+  },
+  "task": {
+    "attachments": {
+      "attachFile": "Attach file",
+      "deleteConfirm": "Delete?",
+      "loadFailed": "Failed to load attachments",
+      "uploading": "Uploading..."
+    },
+    "card": {
+      "blockedOnCalendar": "Blocked on the calendar",
+      "completeTask": "Complete task",
+      "editPlannedTime": "Edit planned time",
+      "markIncomplete": "Mark incomplete",
+      "moreSubtasks": "+{{count}} more",
+      "plannedTime": "Planned time",
+      "projectedStart": "Projected start, from the order of the day's list",
+      "setPlannedTime": "Set planned time"
+    },
+    "composer": {
+      "addSubtasks": "Add subtasks",
+      "addingToBottom": "Adding to bottom",
+      "addingToTop": "Adding to top",
+      "addsToBottom": "Adds to the bottom",
+      "addsToTop": "Adds to the top",
+      "hintForSubtasks": "for subtasks",
+      "hintNextSubtask": "next subtask",
+      "hintToAdd": "to add",
+      "hintToAddDot": "to add",
+      "hintTwiceOr": "twice or",
+      "placeholder": "Task description…",
+      "plannedTime": "Planned time",
+      "subtaskAria": "Subtask {{number}}"
+    },
+    "datePicker": {
+      "dateUpdated": "Date updated",
+      "moveLabel": "Move:",
+      "moveToBacklog": "Move to backlog",
+      "moveToNextWeek": "Move to next week",
+      "movedToBacklog": "Moved to backlog",
+      "movedToNextWeek": "Moved to next week",
+      "noDate": "No date",
+      "placeholder": "Jan 27, 2024",
+      "removedFromSchedule": "\"{{title}}\" removed from schedule.",
+      "scheduledFor": "\"{{title}}\" scheduled for {{date}}.",
+      "setStartDate": "Set start date @",
+      "snoozeOneDay": "Snooze one day",
+      "snoozedOneDay": "Snoozed one day",
+      "startDate": "Start date:",
+      "weekday": {
+        "fri": "Fr",
+        "mon": "Mo",
+        "sat": "Sa",
+        "sun": "Su",
+        "thu": "Th",
+        "tue": "Tu",
+        "wed": "We"
+      }
+    },
+    "dayColumn": {
+      "actualVsPlannedTitle": "Actual vs planned time. Click for planned time.",
+      "completedCount": "Completed ({{number}})",
+      "loadFailed": "Failed to load",
+      "openTasks": "{{number}} open tasks",
+      "plannedTimeTitle": "Planned time. Click for actual vs planned."
+    },
+    "detail": {
+      "completed": "Completed",
+      "deleteConfirm": "Delete?",
+      "markComplete": "Mark Complete",
+      "markIncomplete": "Mark Incomplete",
+      "pending": "Pending",
+      "title": "Task Details"
+    },
+    "duration": {
+      "planned": "Planned"
+    },
+    "error": {
+      "batchDelete": "Failed to delete tasks",
+      "create": "Failed to create task",
+      "createSeries": "Failed to create recurring task",
+      "delete": "Failed to delete task",
+      "deleteSeriesInstances": "Failed to delete instances",
+      "move": "Failed to move task",
+      "reorder": "Failed to reorder tasks",
+      "stopSeries": "Failed to stop recurring task",
+      "syncSeriesInstances": "Failed to sync instances",
+      "unknown": "Unknown error",
+      "update": "Failed to update task",
+      "updateSeries": "Failed to update recurring task"
+    },
+    "fields": {
+      "addNotes": "Add notes...",
+      "estimatedTime": "Estimated Time",
+      "notes": "Notes",
+      "notesPlaceholder": "Notes...",
+      "scheduledDate": "Scheduled Date",
+      "title": "Title"
+    },
+    "import": {
+      "connected": "Connected:",
+      "description": "Paste a link or id from a connected source. The task lands in your backlog — nothing is written back.",
+      "noSources": "No sources connected",
+      "noSourcesDescription": "Connect one in Settings → Integrations, then come back and paste a link.",
+      "pasteRequired": "Paste a task link or id",
+      "referenceLabel": "Task link or id",
+      "submit": "Import",
+      "title": "Import a task"
+    },
+    "list": {
+      "backlog": "Backlog",
+      "empty": "No tasks found",
+      "filter": {
+        "active": "Active",
+        "all": "All",
+        "completed": "Completed"
+      },
+      "loadFailed": "Failed to load tasks",
+      "loadMore": "Load more tasks",
+      "loadingMore": "Loading…",
+      "new": "New",
+      "overdueLabel": "{{date}} · Overdue",
+      "search": "Search all tasks",
+      "searchPlaceholder": "Search all tasks…",
+      "tasksCount": "{{count}} tasks",
+      "tryAgain": "Please try again"
+    },
+    "menu": {
+      "addToCalendar": "Add to calendar",
+      "deferToBacklog": "Defer to backlog",
+      "deferToNextWeek": "Defer to next week",
+      "duplicate": "Duplicate",
+      "focus": "Focus",
+      "hideSubtasks": "Hide subtasks",
+      "moveToBottom": "Move to bottom",
+      "moveToTop": "Move to top",
+      "priority": "Priority",
+      "remove": "Remove from tasks",
+      "repeat": "Repeat...",
+      "showSubtasks": "Show subtasks",
+      "undo": "Undo"
+    },
+    "modal": {
+      "actual": "Actual",
+      "addTask": "Add task",
+      "addToBottomAria": "Adding to bottom of the day",
+      "addToTopAria": "Adding to top of the day",
+      "adding": "Adding…",
+      "backlog": "Backlog",
+      "bottom": "Bottom",
+      "composeTitlePlaceholder": "What needs to be done?",
+      "deleteDescription": "Are you sure you want to delete this task? This action cannot be undone.",
+      "deleteTitle": "Delete task",
+      "duplicated": "Task duplicated",
+      "focusMode": "Focus mode",
+      "markComplete": "Mark complete",
+      "moreActions": "More actions",
+      "movedToBacklogDescription": "\"{{title}}\" removed from schedule.",
+      "movedToNextWeekDescription": "\"{{title}}\" scheduled for {{date}}.",
+      "newTask": "New task",
+      "notesPlaceholder": "Notes…",
+      "openInFocusMode": "Open in focus mode",
+      "priorityAria": "Priority: {{priority}} {{description}}",
+      "repeatEllipsis": "Repeat…",
+      "snoozedOneDayDescription": "\"{{title}}\" scheduled for {{date}}.",
+      "start": "Start",
+      "startDate": "Start date",
+      "startTimer": "Start timer",
+      "stop": "Stop",
+      "stopTimer": "Stop timer",
+      "taskFallback": "Task",
+      "titlePlaceholder": "Task title",
+      "top": "Top"
+    },
+    "repeat": {
+      "atRoughly": "At roughly (optional)",
+      "daySeparator": ", ",
+      "days": {
+        "everyDay": "Every day",
+        "fri": "Fri",
+        "mon": "Mon",
+        "sat": "Sat",
+        "sun": "Sun",
+        "thu": "Thu",
+        "tue": "Tue",
+        "wed": "Wed",
+        "weekdays": "Weekdays"
+      },
+      "frequency": {
+        "month1": "Every month",
+        "month2": "Every other month",
+        "month3": "Every 3 months",
+        "month6": "Every 6 months",
+        "week1": "Every week",
+        "week2": "Every other week",
+        "week3": "Every third week",
+        "week4": "Every fourth week",
+        "week6": "Every sixth week"
+      },
+      "onDayLabel": "On day",
+      "onLabel": "On",
+      "onTheLabel": "On the",
+      "ordinal": {
+        "first": "first",
+        "fourth": "fourth",
+        "last": "last",
+        "second": "second",
+        "third": "third"
+      },
+      "repeatsLabel": "Repeats",
+      "setupTitle": "Set up repeat",
+      "summary": {
+        "daily1": "every day",
+        "daily2": "every other day",
+        "dailyN": "every {{frequency}}{{suffix}} day",
+        "monthlyDate1": "every month on the {{ordinal}}",
+        "monthlyDate2": "every other month on the {{ordinal}}",
+        "monthlyDateN": "every {{frequency}}{{suffix}} month on the {{ordinal}}",
+        "monthlyWeekday1": "every month on the {{week}} {{day}}",
+        "monthlyWeekday2": "every other month on the {{week}} {{day}}",
+        "monthlyWeekdayN": "every {{frequency}}{{suffix}} month on the {{week}} {{day}}",
+        "ordinalDay": "{{day}}{{daySuffix}}",
+        "weekdays": "every weekday",
+        "weekly1": "every week",
+        "weekly1Days": "every week on {{days}}",
+        "weekly2": "every other week",
+        "weekly2Days": "every other week on {{days}}",
+        "weeklyN": "every {{frequency}}{{suffix}} week",
+        "weeklyNDays": "every {{frequency}}{{suffix}} week on {{days}}",
+        "yearly1": "every year",
+        "yearly2": "every other year",
+        "yearlyN": "every {{frequency}}{{suffix}} year"
+      },
+      "timePlaceholder12": "e.g. 9am, 2:30pm",
+      "timePlaceholder24": "e.g. 09:00, 14:30",
+      "trigger": "Repeat",
+      "type": {
+        "daily": "Daily",
+        "monthlyDate": "Monthly on day...",
+        "monthlyWeekday": "Monthly on the first...",
+        "weekdays": "Weekdays",
+        "weekly": "Weekly",
+        "yearly": "Yearly"
+      },
+      "weekday": {
+        "friday": "Friday",
+        "monday": "Monday",
+        "saturday": "Saturday",
+        "sunday": "Sunday",
+        "thursday": "Thursday",
+        "tuesday": "Tuesday",
+        "wednesday": "Wednesday"
+      }
+    },
+    "row": {
+      "collapseSubtasks": "Collapse subtasks",
+      "complete": "Complete task",
+      "editPlannedTime": "Edit planned time",
+      "expandSubtasks": "Expand subtasks",
+      "reopen": "Reopen task",
+      "subtaskComplete": "Complete {{title}}",
+      "subtaskReopen": "Reopen {{title}}"
+    },
+    "series": {
+      "deleteDescription": "This will stop the task from repeating and delete all incomplete instances. Completed instances will be kept.",
+      "deleteTitle": "Stop and delete?",
+      "instance": "· Instance #{{number}}",
+      "manageRoutines": "Manage routines",
+      "nextInstance": "Next instance",
+      "previousInstance": "Previous instance",
+      "repeats": "Repeats {{schedule}}",
+      "stopAndDelete": "Stop and delete",
+      "stopAndDeleteIncomplete": "Stop and delete incomplete",
+      "stopDescription": "This task will stop repeating. Existing instances will be kept.",
+      "stopRepeating": "Stop repeating",
+      "stopTitle": "Stop repeating?",
+      "updateAll": "Update all incomplete"
+    },
+    "source": {
+      "openIn": "Open in {{provider}}",
+      "pullRequest": "Pull request",
+      "refresh": "Pull the latest values from {{provider}}",
+      "removed": "Removed in {{provider}} — open anyway"
+    },
+    "time": {
+      "addEstimate": "Add estimate",
+      "custom": "Custom...",
+      "formats": "Formats: 30, 30m, 1h, 1.5h, 1h30m",
+      "placeholder": "e.g. 30m, 1.5h"
+    },
+    "timeBlocks": {
+      "empty": "No time blocks scheduled for this task.",
+      "label": "Time Blocks"
+    },
+    "timer": {
+      "startError": "Couldn't start the timer",
+      "stopError": "Couldn't stop the timer"
+    },
+    "timing": {
+      "deleteAria": "Delete subtask: {{title}}",
+      "deleteSubtask": "Delete subtask",
+      "fieldTime": "{{label}} time",
+      "moreOptionsAria": "More options for {{title}}",
+      "none": "none",
+      "plannedTimeAria": "Planned time: {{duration}}",
+      "set": "Set",
+      "startTimerAria": "Start subtask timer: {{title}}",
+      "stopTimerAria": "Stop subtask timer: {{title}}",
+      "subtaskOptions": "Subtask options",
+      "timeForAria": "{{label}} time for {{title}}: {{value}}"
+    },
+    "toast": {
+      "attachmentDeleteFailed": "Delete failed",
+      "attachmentDeleteFailedDescription": "Could not delete file",
+      "attachmentDeleted": "File deleted",
+      "attachmentDeletedDescription": "The attachment has been deleted.",
+      "batchDeletedDescription": "They've been permanently removed.",
+      "batchDeleted_one": "Deleted {{count}} task",
+      "batchDeleted_other": "Deleted {{count}} tasks",
+      "cannotUndo": "Cannot undo",
+      "cannotUndoDescription": "Task deletion cannot be undone.",
+      "created": "Task created",
+      "createdDescription": "\"{{title}}\" has been created.",
+      "deferred": "Task deferred",
+      "deferredDescription": "\"{{title}}\" moved to {{date}}.",
+      "deferredToBacklogDescription": "\"{{title}}\" moved to backlog.",
+      "deleted": "Task deleted",
+      "deletedDescription": "The task has been deleted.",
+      "duplicated": "Task duplicated",
+      "duplicatedDescription": "A copy of \"{{title}}\" has been created.",
+      "movedToBottom": "Task moved to bottom",
+      "movedToBottomDescription": "\"{{title}}\" moved to bottom of the list.",
+      "movedToTop": "Task moved to top",
+      "movedToTopDescription": "\"{{title}}\" moved to top of the list.",
+      "priorityUpdated": "Priority updated",
+      "priorityUpdatedDescription": "\"{{title}}\" priority set to {{priority}}.",
+      "recurringCreated": "Recurring task created",
+      "recurringCreatedDescription": "\"{{title}}\" will repeat {{recurrence}}",
+      "recurringStopped": "Stopped repeating",
+      "recurringStoppedDescription": "This task will no longer repeat.",
+      "recurringUpdated": "Recurring task updated",
+      "recurringUpdatedDescription": "The recurrence settings have been updated.",
+      "removed": "Task removed",
+      "removedDescription": "\"{{title}}\" has been removed.",
+      "seriesDeleted": "Stopped and deleted",
+      "seriesDeletedDescription": "Deleted {{count}} incomplete instances.",
+      "seriesUpdated": "Instances updated",
+      "seriesUpdatedDescription": "Updated {{count}} incomplete instances.",
+      "subtasksHidden": "Subtasks hidden",
+      "subtasksShown": "Subtasks shown",
+      "uploadFailed": "Upload failed",
+      "uploadFailedDescription": "Could not upload file",
+      "uploaded": "File uploaded",
+      "uploadedDescription": "\"{{filename}}\" has been uploaded."
+    },
+    "undo": {
+      "changePriority": "Change priority",
+      "complete": "Complete task",
+      "create": "Create task",
+      "delete": "Delete task",
+      "edit": "Edit task",
+      "move": "Move task",
+      "reorder": "Reorder tasks",
+      "uncomplete": "Uncomplete task"
+    },
+    "upload": {
+      "failed": "Upload failed",
+      "multipleFailed": "{{count}} file(s) failed to upload",
+      "sizeExceeded": "File size exceeds {{size}}MB limit",
+      "unsupportedType": "File type \"{{type}}\" is not supported"
+    }
+  },
+  "timeBlock": {
+    "aria": {
+      "completed": "Completed time block: {{title}} from {{start}} to {{end}}",
+      "default": "Time block: {{title}} from {{start}} to {{end}}"
+    },
+    "colors": {
+      "amber": "Amber",
+      "blue": "Blue",
+      "green": "Green",
+      "indigo": "Indigo",
+      "pink": "Pink",
+      "purple": "Purple",
+      "red": "Red",
+      "sky": "Sky"
+    },
+    "contextMenu": {
+      "deleted": "Time block deleted",
+      "deletedDescription": "\"{{title}}\" has been removed from your calendar.",
+      "edit": "Edit",
+      "editBlock": "Edit Time Block",
+      "openTask": "Open Task",
+      "taskUnlinked": "Task unlinked",
+      "unlinkTask": "Unlink Task",
+      "unlinkedDescription": "\"{{title}}\" is no longer linked to a task."
+    },
+    "createFailed": "Failed to create time block",
+    "created": "Time block created",
+    "createdDescription": "\"{{title}}\" has been scheduled.",
+    "deleteFailed": "Failed to delete time block",
+    "deleted": "Time block deleted",
+    "deletedDescription": "The time block has been deleted.",
+    "details": {
+      "addNotes": "Add notes",
+      "deleteConfirm": "Delete?",
+      "notes": "Notes",
+      "subtasks": "Subtasks",
+      "title": "Time Block Details"
+    },
+    "dragEnd": "Drag to change end time",
+    "dragStart": "Drag to change start time",
+    "form": {
+      "durationHoursMinutes": "{{hours}}h {{minutes}}m",
+      "durationHours_one": "{{count}}h",
+      "durationHours_other": "{{count}}h",
+      "durationMinutes_one": "{{count}}m",
+      "durationMinutes_other": "{{count}}m",
+      "titlePlaceholder": "Time block title"
+    },
+    "resizeFailed": "Failed to resize time block",
+    "scheduleFailed": "Failed to schedule task",
+    "scheduled": "Task scheduled",
+    "scheduledDescription": "\"{{title}}\" has been added to your calendar.",
+    "startFailed": "Failed to start time block",
+    "started": "Time block started",
+    "startedDescription": "Timer is now running.",
+    "stopFailed": "Failed to stop time block",
+    "stopped": "Time block stopped",
+    "stoppedDescription": "Timer has been stopped.",
+    "tooltip": {
+      "completed": "{{title}} (completed)"
+    },
+    "unknownError": "Unknown error",
+    "updateFailed": "Failed to update time block"
+  },
+  "timer": {
+    "actual": "Actual",
+    "hoursMinutes": "{{hours}}h {{minutes}}m",
+    "hours_one": "{{count}}h",
+    "hours_other": "{{count}}h",
+    "minutes_one": "{{count}}m",
+    "minutes_other": "{{count}}m",
+    "noEstimate": "No estimate",
+    "planned": "Planned",
+    "start": "Start",
+    "startTimer": "Start timer",
+    "stop": "Stop",
+    "stopTimer": "Stop timer"
+  },
+  "ui": {
+    "duration": {
+      "compactHours": "{{count}}h",
+      "compactHoursMinutes": "{{hours}}h {{minutes}}m",
+      "compactMinutes": "{{count}}m",
+      "hoursMinutes": "{{hours}}h {{minutes}}m",
+      "hours_one": "{{count}} hour",
+      "hours_other": "{{count}} hours",
+      "minutes": "{{count}} min"
+    },
+    "durationPresets": {
+      "hour1": "1 hour",
+      "hour1_5": "1.5 hours",
+      "hour2": "2 hours",
+      "hour4": "4 hours",
+      "hour6": "6 hours",
+      "hour8": "8 hours",
+      "min10": "10 min",
+      "min15": "15 min",
+      "min30": "30 min",
+      "min45": "45 min",
+      "min5": "5 min"
+    },
+    "relativeTime": {
+      "justNow": "Just now",
+      "lastUsed": "Last used {{time}}"
+    },
+    "durationPicker": {
+      "actual": "Actual",
+      "clear": "Clear",
+      "clearTime": "Clear {{label}}",
+      "hint": "Type 45, 1:30 or 1.5h",
+      "hours_one": "{{count}} hr",
+      "hours_other": "{{count}} hr",
+      "minutes_one": "{{count}} min",
+      "minutes_other": "{{count}} min",
+      "planned": "Planned",
+      "saveHint": "{{duration}} · ↵ to save",
+      "tryFormat": "Try 45, 1:30 or 1.5h"
+    },
+    "fileUpload": {
+      "downloadFile": "Download file",
+      "dropFiles": "Drop files here",
+      "failedImage": "Failed to load image",
+      "failedVideo": "Failed to load video",
+      "file": "File",
+      "loadingVideo": "Loading video...",
+      "pleaseWait": "Please wait...",
+      "preview": "Preview {{filename}}",
+      "previewImage": "Preview image",
+      "removeFile": "Remove file",
+      "removeImage": "Remove image",
+      "removeVideo": "Remove video"
+    },
+    "image": "Image",
+    "lightbox": {
+      "download": "Download",
+      "openInNewTab": "Open in new tab",
+      "previewUnavailable": "Preview isn’t available for this file type.",
+      "videoUnsupported": "Your browser does not support the video tag."
+    },
+    "monthGrid": {
+      "fri": "F",
+      "mon": "M",
+      "nextMonth": "Next month",
+      "previousMonth": "Previous month",
+      "sat": "S",
+      "sun": "S",
+      "thu": "T",
+      "tue": "T",
+      "wed": "W"
+    },
+    "notes": {
+      "addNotes": "Add notes..."
+    },
+    "priority": {
+      "p0": "P0 · Urgent",
+      "p1": "P1 · High",
+      "p2": "P2 · Normal",
+      "p3": "P3 · Low"
+    },
+    "priorityDescriptions": {
+      "p0": "Urgent",
+      "p1": "High",
+      "p2": "Normal",
+      "p3": "Low"
+    },
+    "richText": {
+      "addDescription": "Add a description...",
+      "attach": "Attach",
+      "attachFile": "Attach file",
+      "image": "Image",
+      "insertImage": "Insert image",
+      "invalidFile": "Invalid file",
+      "uploading": "Uploading..."
+    },
+    "search": {
+      "clear": "Clear search",
+      "label": "Search",
+      "placeholder": "Search…"
+    },
+    "timePicker": {
+      "time": "Time"
+    }
+  },
+  "update": {
+    "banner": {
+      "available": "Version {{version}} is available",
+      "downloading": "Downloading update...",
+      "downloadingPercent": "Downloading update... {{percent}}%",
+      "installing": "Installing update...",
+      "updateNow": "Update now"
+    },
+    "menu": {
+      "checkFailed": "Couldn't check for updates",
+      "checkForUpdates": "Check for updates",
+      "downloadingRestart": "Downloading update. The app will restart when ready.",
+      "failed": "Update failed",
+      "installing": "Installing {{version}}…",
+      "latestVersion": "Open Sunsama {{version}} is the latest version.",
+      "onLatestVersion": "You're on the latest version.",
+      "readyToInstall": "A new version of Open Sunsama is ready to install.",
+      "tryAgainLater": "Please try again later.",
+      "upToDate": "You're up to date",
+      "updateNow": "Update now",
+      "versionAvailable": "Version {{version}} available"
+    }
+  },
+  "workSession": {
+    "worked": "Worked {{start}} – {{end}}",
+    "workingSince": "Working since {{time}}"
+  }
+}

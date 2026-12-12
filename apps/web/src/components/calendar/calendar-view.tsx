@@ -34,6 +34,7 @@ import {
 import { useAuth } from "@/hooks/useAuth";
 import { useSavePreferences } from "@/hooks/useUserPreferences";
 import { isCalendarReadOnlyForUi } from "@/lib/calendar-providers";
+import { getDateLocale } from "@/lib/date-locale";
 import {
   useCalendarEvents,
   useCalendars,
@@ -787,7 +788,9 @@ export function CalendarView({
               tasks={unscheduledTasks}
               isLoading={isLoading}
               scheduledDate={dateString}
-              dateLabel={format(selectedDate, "EEE, MMM d")}
+              dateLabel={format(selectedDate, "EEE, MMM d", {
+                locale: getDateLocale(),
+              })}
               onTaskDragStart={handleMultiDayTaskDragStart}
               className="w-64"
               {...(onTaskClick ? { onTaskClick } : {})}

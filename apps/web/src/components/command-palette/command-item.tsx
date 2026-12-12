@@ -1,4 +1,5 @@
 import * as React from "react";
+import { useTranslation } from "react-i18next";
 import {
   LayoutDashboard,
   Calendar,
@@ -60,6 +61,7 @@ interface CommandItemProps {
 }
 
 export function CommandItem({ command, isSelected, onClick }: CommandItemProps) {
+  const { t } = useTranslation();
   const Icon = ICON_MAP[command.icon] || Settings;
 
   return (
@@ -72,7 +74,7 @@ export function CommandItem({ command, isSelected, onClick }: CommandItemProps) 
       )}
     >
       <Icon className="h-4 w-4 text-muted-foreground shrink-0" />
-      <span className="text-[13px] flex-1 truncate">{command.title}</span>
+      <span className="text-[13px] flex-1 truncate">{t(command.titleKey)}</span>
       {command.shortcut && <Kbd className="text-[10px]">{command.shortcut}</Kbd>}
     </button>
   );

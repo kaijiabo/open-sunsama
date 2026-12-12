@@ -1,7 +1,9 @@
 import { format } from "date-fns";
+import { useTranslation } from "react-i18next";
 import { Clock } from "lucide-react";
 import type { TimeBlock } from "@open-sunsama/types";
 import { formatDuration } from "@/lib/utils";
+import { getDateLocale } from "@/lib/date-locale";
 import { Label, Badge } from "@/components/ui";
 import { timePattern } from "@/lib/time-format";
 
@@ -20,7 +22,7 @@ export function TimeBlockItem({ timeBlock }: TimeBlockItemProps) {
     <div className="flex items-center justify-between rounded-lg border bg-muted/30 px-3 py-2">
       <div>
         <p className="text-sm font-medium">
-          {format(startTime, "EEE, MMM d")}
+          {format(startTime, "EEE, MMM d", { locale: getDateLocale() })}
         </p>
         <p className="text-xs text-muted-foreground">
           {format(startTime, timePattern())} - {format(endTime, timePattern())}
@@ -36,11 +38,12 @@ interface TimeBlocksListProps {
 }
 
 export function TimeBlocksList({ timeBlocks }: TimeBlocksListProps) {
+  const { t } = useTranslation();
   return (
     <div className="space-y-2">
       <Label className="flex items-center gap-2 text-muted-foreground">
         <Clock className="h-4 w-4" />
-        Time Blocks
+        {t("task.timeBlocks.label")}
       </Label>
       {timeBlocks && timeBlocks.length > 0 ? (
         <div className="space-y-2">
@@ -50,7 +53,7 @@ export function TimeBlocksList({ timeBlocks }: TimeBlocksListProps) {
         </div>
       ) : (
         <p className="text-sm text-muted-foreground">
-          No time blocks scheduled for this task.
+          {t("task.timeBlocks.empty")}
         </p>
       )}
     </div>

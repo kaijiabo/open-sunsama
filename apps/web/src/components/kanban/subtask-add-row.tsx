@@ -1,4 +1,5 @@
 import * as React from "react";
+import { useTranslation } from "react-i18next";
 import { Plus } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useSubtaskStyles } from "./subtask-size";
@@ -30,9 +31,10 @@ export const SubtaskAddRow = React.forwardRef<
   HTMLInputElement,
   SubtaskAddRowProps
 >(function SubtaskAddRow(
-  { onAdd, placeholder = "Add subtask", autoFocus, className },
+  { onAdd, placeholder, autoFocus, className },
   ref
 ) {
+  const { t } = useTranslation();
   const [draft, setDraft] = React.useState("");
   const size = useSubtaskStyles();
   const inputRef = React.useRef<HTMLInputElement>(null);
@@ -77,8 +79,8 @@ export const SubtaskAddRow = React.forwardRef<
         type="text"
         value={draft}
         autoFocus={autoFocus}
-        aria-label="Add a subtask"
-        placeholder={placeholder}
+        aria-label={t("kanban.subtaskAddAria")}
+        placeholder={placeholder ?? t("kanban.subtaskAdd")}
         // Lets the task modal keep Escape for clearing the draft instead of closing.
         data-escape-local={draft ? "true" : undefined}
         onChange={(e) => setDraft(e.target.value)}

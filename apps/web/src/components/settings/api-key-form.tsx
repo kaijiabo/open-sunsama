@@ -1,4 +1,5 @@
 import * as React from "react";
+import { useTranslation } from "react-i18next";
 import { useForm } from "react-hook-form";
 import { Loader2 } from "lucide-react";
 import {
@@ -30,13 +31,41 @@ interface FormData {
 }
 
 const AVAILABLE_SCOPES = [
-  { id: "tasks:read", label: "Tasks Read", description: "View tasks" },
-  { id: "tasks:write", label: "Tasks Write", description: "Create, update, delete tasks" },
-  { id: "time-blocks:read", label: "Time Blocks Read", description: "View time blocks" },
-  { id: "time-blocks:write", label: "Time Blocks Write", description: "Create, update, delete time blocks" },
-  { id: "calendar:read", label: "Calendar Read", description: "View events from connected calendars" },
-  { id: "ideas:read", label: "Ideas Read", description: "View idea boards, columns, cards and checklists" },
-  { id: "ideas:write", label: "Ideas Write", description: "Create, update and delete ideas" },
+  {
+    id: "tasks:read",
+    labelKey: "apiKeys.scopes.tasksRead",
+    descriptionKey: "apiKeys.scopes.tasksReadDescription",
+  },
+  {
+    id: "tasks:write",
+    labelKey: "apiKeys.scopes.tasksWrite",
+    descriptionKey: "apiKeys.scopes.tasksWriteDescription",
+  },
+  {
+    id: "time-blocks:read",
+    labelKey: "apiKeys.scopes.timeBlocksRead",
+    descriptionKey: "apiKeys.scopes.timeBlocksReadDescription",
+  },
+  {
+    id: "time-blocks:write",
+    labelKey: "apiKeys.scopes.timeBlocksWrite",
+    descriptionKey: "apiKeys.scopes.timeBlocksWriteDescription",
+  },
+  {
+    id: "calendar:read",
+    labelKey: "apiKeys.scopes.calendarRead",
+    descriptionKey: "apiKeys.scopes.calendarReadDescription",
+  },
+  {
+    id: "ideas:read",
+    labelKey: "apiKeys.scopes.ideasRead",
+    descriptionKey: "apiKeys.scopes.ideasReadDescription",
+  },
+  {
+    id: "ideas:write",
+    labelKey: "apiKeys.scopes.ideasWrite",
+    descriptionKey: "apiKeys.scopes.ideasWriteDescription",
+  },
 ] as const;
 
 interface ApiKeyFormProps {
@@ -52,6 +81,7 @@ export function ApiKeyForm({
   onClose,
   onSubmit,
 }: ApiKeyFormProps) {
+  const { t } = useTranslation();
   const {
     register,
     handleSubmit,
@@ -104,9 +134,9 @@ export function ApiKeyForm({
     <Dialog open={open} onOpenChange={handleClose}>
       <DialogContent className="sm:max-w-lg">
         <DialogHeader>
-          <DialogTitle>Create API Key</DialogTitle>
+          <DialogTitle>{t("apiKeys.form.title")}</DialogTitle>
           <DialogDescription>
-            Create a new API key to access Open Sunsama from external applications
+            {t("apiKeys.form.description")}
           </DialogDescription>
         </DialogHeader>
 
@@ -114,24 +144,24 @@ export function ApiKeyForm({
           <div className="space-y-4 py-4">
             {/* Name Input */}
             <div className="space-y-2">
-              <Label htmlFor="name">Key Name *</Label>
+              <Label htmlFor="name">{t("apiKeys.form.nameLabel")}</Label>
               <Input
                 id="name"
-                placeholder="e.g., My Integration"
-                {...register("name", { required: "Name is required" })}
+                placeholder={t("apiKeys.form.namePlaceholder")}
+                {...register("name", { required: t("apiKeys.form.nameRequired") })}
                 disabled={isLoading}
               />
               {errors.name && (
                 <p className="text-sm text-destructive">{errors.name.message}</p>
               )}
               <p className="text-xs text-muted-foreground">
-                A descriptive name to help you identify this key
+                {t("apiKeys.form.nameHint")}
               </p>
             </div>
 
             {/* Expiration Date */}
             <div className="space-y-2">
-              <Label htmlFor="expiresAt">Expiration Date (optional)</Label>
+              <Label htmlFor="expiresAt">{t("apiKeys.form.expirationLabel")}</Label>
               <Input
                 id="expiresAt"
                 type="date"
@@ -140,13 +170,13 @@ export function ApiKeyForm({
                 min={new Date().toISOString().split("T")[0]}
               />
               <p className="text-xs text-muted-foreground">
-                Leave empty for no expiration
+                {t("apiKeys.form.expirationHint")}
               </p>
             </div>
 
             {/* Scopes */}
             <div className="space-y-2">
-              <Label>Permissions</Label>
+              <Label>{t("apiKeys.form.permissions")}</Label>
               <div className="grid gap-2">
                 {AVAILABLE_SCOPES.map((scope) => (
                   <label
@@ -166,9 +196,9 @@ export function ApiKeyForm({
                       disabled={isLoading}
                     />
                     <div className="flex-1">
-                      <p className="text-sm font-medium">{scope.label}</p>
+                      <p className="text-sm font-medium">{t(scope.labelKey)}</p>
                       <p className="text-xs text-muted-foreground">
-                        {scope.description}
+                        {t(scope.descriptionKey)}
                       </p>
                     </div>
                   </label>
@@ -184,11 +214,11 @@ export function ApiKeyForm({
               onClick={handleClose}
               disabled={isLoading}
             >
-              Cancel
+              {t("apiKeys.form.cancel")}
             </Button>
             <Button type="submit" disabled={isLoading}>
               {isLoading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
-              Create Key
+              {t("apiKeys.form.submit")}
             </Button>
           </DialogFooter>
         </form>

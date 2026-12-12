@@ -1,4 +1,5 @@
 import * as React from "react";
+import { useTranslation } from "react-i18next";
 import {
   Upload,
   Download,
@@ -29,6 +30,7 @@ interface TaskAttachmentsProps {
  * Displays and manages file attachments for a task
  */
 export function TaskAttachments({ taskId }: TaskAttachmentsProps) {
+  const { t } = useTranslation();
   const {
     attachments,
     isLoading,
@@ -97,7 +99,8 @@ export function TaskAttachments({ taskId }: TaskAttachmentsProps) {
           next.set(file.name, {
             progress: 0,
             status: "error",
-            error: err instanceof Error ? err.message : "Upload failed",
+            error:
+              err instanceof Error ? err.message : t("task.upload.failed"),
           });
           return next;
         });
@@ -184,7 +187,7 @@ export function TaskAttachments({ taskId }: TaskAttachmentsProps) {
       return (
         <div className="flex items-center gap-2 text-destructive py-4">
           <AlertCircle className="h-4 w-4" />
-          <span className="text-sm">Failed to load attachments</span>
+          <span className="text-sm">{t("task.attachments.loadFailed")}</span>
         </div>
       );
     }
@@ -223,7 +226,11 @@ export function TaskAttachments({ taskId }: TaskAttachmentsProps) {
         ) : (
           <Upload className="h-3.5 w-3.5" />
         )}
-        <span>{isUploading ? "Uploading..." : "Attach file"}</span>
+        <span>
+          {isUploading
+            ? t("task.attachments.uploading")
+            : t("task.attachments.attachFile")}
+        </span>
       </button>
 
       {/* Upload Progress / Errors */}
@@ -584,6 +591,7 @@ function DeleteConfirmation({
   onCancel,
   compact,
 }: DeleteConfirmationProps) {
+  const { t } = useTranslation();
   if (compact) {
     return (
       <div className="flex items-center gap-1">
@@ -597,7 +605,7 @@ function DeleteConfirmation({
               className="h-7 px-2 text-xs"
               onClick={onConfirm}
             >
-              Delete
+              {t("common.delete")}
             </Button>
             <Button
               variant="ghost"
@@ -605,7 +613,7 @@ function DeleteConfirmation({
               className="h-7 px-2 text-xs"
               onClick={onCancel}
             >
-              Cancel
+              {t("common.cancel")}
             </Button>
           </>
         )}
@@ -619,7 +627,9 @@ function DeleteConfirmation({
         <Loader2 className="h-5 w-5 animate-spin text-white" />
       ) : (
         <>
-          <p className="text-xs text-white text-center">Delete?</p>
+          <p className="text-xs text-white text-center">
+            {t("task.attachments.deleteConfirm")}
+          </p>
           <div className="flex gap-1">
             <Button
               variant="destructive"
@@ -630,7 +640,7 @@ function DeleteConfirmation({
                 onConfirm();
               }}
             >
-              Yes
+              {t("common.yes")}
             </Button>
             <Button
               variant="secondary"
@@ -641,7 +651,7 @@ function DeleteConfirmation({
                 onCancel();
               }}
             >
-              No
+              {t("common.no")}
             </Button>
           </div>
         </>

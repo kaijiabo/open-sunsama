@@ -1,5 +1,7 @@
 import { usePriorityShortcut } from "@/hooks/useKeyboardShortcuts";
 import * as React from "react";
+import { useTranslation } from "react-i18next";
+import type { TFunction } from "i18next";
 import { format, isToday, isTomorrow, parse } from "date-fns";
 import { ArrowDown, ArrowUp, Calendar, Clock, ListPlus } from "lucide-react";
 import type { TaskPriority } from "@open-sunsama/types";
@@ -11,6 +13,7 @@ import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover
 import { DurationPicker } from "@/components/ui/duration-picker";
 import { WithShortcut } from "@/components/ui/with-shortcut";
 import { PriorityIcon, PRIORITY_META } from "@/components/ui/priority-badge";
+import { getDateLocale } from "@/lib/date-locale";
 import { PriorityMenu } from "./priority-menu";
 import { DatePickerPopover } from "./task-date-picker";
 import { parseSubtaskTitles } from "./subtask-add-row";
@@ -53,12 +56,12 @@ interface AddTaskComposerProps {
   context?: string;
 }
 
-function dateLabel(date: string | null): string {
-  if (!date) return "Backlog";
+function dateLabel(date: string | null, t: TFunction): string {
+  if (!date) return t("task.modal.backlog");
   const d = parse(date, "yyyy-MM-dd", new Date());
-  if (isToday(d)) return "Today";
-  if (isTomorrow(d)) return "Tomorrow";
-  return format(d, "EEE, MMM d");
+  if (isToday(d)) return t("common.today");
+  if (isTomorrow(d)) return t("common.tomorrow");
+  return format(d, "EEE, MMM d", { locale: getDateLocale() });
 }
 
 const chip =
@@ -76,9 +79,10 @@ export function AddTaskComposer({
   onSubmit,
   showDate = true,
   showPosition = true,
-  placeholder = "Task description…",
+  placeholder,
   context,
 }: AddTaskComposerProps) {
+  const { t } = useTranslation();
   const [title, setTitle] = React.useState(initialTitle);
   const [date, setDate] = React.useState<string | null>(scheduledDate);
   const [planned, setPlanned] = React.useState<number | null>(null);
@@ -246,13 +250,13 @@ export function AddTaskComposer({
           }
         }}
         onPaste={(e) => pasteLines(e, null, setTitle)}
-        placeholder={placeholder}
-        aria-label="Task title"
+        placeholder={placeholder ?? t("task.composer.placeholder")}
+        aria-label={t("task.modal.titlePlaceholder")}
         maxLength={500}
         className="w-full bg-transparent px-4 pb-2 pt-3.5 text-[15px] outline-hidden placeholder:text-muted-foreground/60"
       />
       {lines.length > 0 && (
-        <ul className="px-4 pb-1.5" aria-label="Subtasks">
+        <ul className="px-4 pb-1.5" aria-label={t("subtask.header")}>
           {lines.map((line, index) => (
             <li key={line.id} className="flex items-center gap-2.5 py-0.5">
               <span className="h-3.5 w-3.5 shrink-0 rounded-full border-[1.5px] border-muted-foreground/40" />
@@ -277,8 +281,10 @@ export function AddTaskComposer({
                     )
                   )
                 }
-                placeholder="Subtask"
-                aria-label={`Subtask ${index + 1}`}
+                placeholder={t("kanban.subtaskAdd")}
+                aria-label={t("task.composer.subtaskAria", {
+                  number: index + 1,
+                })}
                 maxLength={500}
                 className="min-w-0 flex-1 bg-transparent text-sm outline-hidden placeholder:text-muted-foreground/50"
               />
@@ -292,21 +298,27 @@ export function AddTaskComposer({
             context
           ) : lines.length ? (
             <>
-              <Key>Enter</Key> next subtask · <Key>Enter</Key> twice or{" "}
+              <Key>Enter</Key> {t("task.composer.hintNextSubtask")} ·{" "}
+              <Key>Enter</Key> {t("task.composer.hintTwiceOr")}{" "}
               <Key>{MOD_KEY}</Key>
-              <Key>Enter</Key> to add
+              <Key>Enter</Key> {t("task.composer.hintToAdd")}
             </>
           ) : title.trim() ? (
             <>
-              <Key>Enter</Key> to add · <Key>Tab</Key> for subtasks
+              <Key>Enter</Key> {t("task.composer.hintToAddDot")} ·{" "}
+              <Key>Tab</Key> {t("task.composer.hintForSubtasks")}
             </>
           ) : null}
         </span>
         <div className="ml-auto flex items-center gap-0.5">
-          <WithShortcut label="Add subtasks" keys={["Tab"]} side="bottom">
+          <WithShortcut
+            label={t("task.composer.addSubtasks")}
+            keys={["Tab"]}
+            side="bottom"
+          >
             <button
               type="button"
-              aria-label="Add subtasks"
+              aria-label={t("task.composer.addSubtasks")}
               onClick={() => insertLines(lines.at(-1)?.id ?? null, [""])}
               className={chip}
             >
@@ -317,7 +329,7 @@ export function AddTaskComposer({
             </button>
           </WithShortcut>
           {showDate && (
-          <WithShortcut label="Start date" side="bottom">
+          <WithShortcut label={t("task.modal.startDate")} side="bottom">
             <span>
               <DatePickerPopover
                 value={date}
@@ -328,7 +340,7 @@ export function AddTaskComposer({
                 className={cn(chip, "font-normal")}
               >
                 <Calendar className="h-3.5 w-3.5" />
-                {dateLabel(date)}
+                {dateLabel(date, t)}
               </DatePickerPopover>
             </span>
           </WithShortcut>
@@ -336,7 +348,10 @@ export function AddTaskComposer({
 
           <Popover open={plannedOpen} onOpenChange={setPlannedOpen}>
             <PopoverTrigger asChild>
-              <WithShortcut label="Planned time" side="bottom">
+              <WithShortcut
+                label={t("task.composer.plannedTime")}
+                side="bottom"
+              >
                 <button type="button" className={cn(chip, planned && "text-foreground")}>
                   <Clock className="h-3.5 w-3.5" />
                   <span className="tabular-nums">
@@ -373,7 +388,10 @@ export function AddTaskComposer({
               >
                 <button
                   type="button"
-                  aria-label={`Priority: ${priority} ${PRIORITY_META[priority].description}`}
+                  aria-label={t("task.modal.priorityAria", {
+                    priority,
+                    description: PRIORITY_META[priority].description,
+                  })}
                   className={chip}
                 >
                   <PriorityIcon priority={priority} />
@@ -403,13 +421,21 @@ export function AddTaskComposer({
 
           {showPosition && (
           <WithShortcut
-            label={isTop ? "Adds to the top" : "Adds to the bottom"}
+            label={
+              isTop
+                ? t("task.composer.addsToTop")
+                : t("task.composer.addsToBottom")
+            }
             keys={[ALT_KEY, isTop ? "↓" : "↑"]}
             side="bottom"
           >
             <button
               type="button"
-              aria-label={isTop ? "Adding to top" : "Adding to bottom"}
+              aria-label={
+                isTop
+                  ? t("task.composer.addingToTop")
+                  : t("task.composer.addingToBottom")
+              }
               onClick={() => {
                 setAddPosition(isTop ? "bottom" : "top");
                 refocus();

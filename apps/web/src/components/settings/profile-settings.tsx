@@ -1,4 +1,5 @@
 import * as React from "react";
+import { useTranslation } from "react-i18next";
 import { Controller, useForm } from "react-hook-form";
 import { Loader2, Camera } from "lucide-react";
 import { useAuth } from "@/hooks/useAuth";
@@ -31,6 +32,7 @@ interface ProfileForm {
  * Profile settings component for updating user personal information
  */
 export function ProfileSettings() {
+  const { t } = useTranslation();
   const { user, updateUser } = useAuth();
   const [isLoading, setIsLoading] = React.useState(false);
   const fileInputRef = React.useRef<HTMLInputElement>(null);
@@ -72,7 +74,7 @@ export function ProfileSettings() {
     if (!validation.valid) {
       toast({
         variant: "destructive",
-        title: "Invalid file",
+        title: t("settings.profile.invalidFileTitle"),
         description: validation.error,
       });
       // Reset the input
@@ -104,15 +106,17 @@ export function ProfileSettings() {
         timezoneManuallySet: dirtyFields.timezone === true,
       });
       toast({
-        title: "Profile updated",
-        description: "Your profile has been updated successfully.",
+        title: t("settings.profile.updatedTitle"),
+        description: t("settings.profile.updatedDescription"),
       });
     } catch (error) {
       toast({
         variant: "destructive",
-        title: "Update failed",
+        title: t("settings.profile.updateFailedTitle"),
         description:
-          error instanceof Error ? error.message : "Could not update profile",
+          error instanceof Error
+            ? error.message
+            : t("settings.profile.updateFailedFallback"),
       });
     } finally {
       setIsLoading(false);
@@ -122,9 +126,9 @@ export function ProfileSettings() {
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Profile</CardTitle>
+        <CardTitle>{t("settings.profile.title")}</CardTitle>
         <CardDescription>
-          Update your personal information and preferences
+          {t("settings.profile.description")}
         </CardDescription>
       </CardHeader>
       <CardContent>
@@ -138,7 +142,7 @@ export function ProfileSettings() {
               accept="image/*"
               onChange={handleFileChange}
               className="hidden"
-              aria-label="Upload avatar"
+              aria-label={t("settings.profile.uploadAvatar")}
             />
             
             {/* Clickable avatar with hover overlay */}
@@ -147,7 +151,7 @@ export function ProfileSettings() {
               onClick={handleAvatarClick}
               disabled={isUploadingAvatar}
               className="group relative rounded-full focus:outline-hidden focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
-              aria-label="Change avatar"
+              aria-label={t("settings.profile.changeAvatar")}
             >
               <Avatar className="h-20 w-20">
                 <AvatarImage src={getAvatarUrl(user?.avatarUrl)} />
@@ -183,14 +187,14 @@ export function ProfileSettings() {
                 {isUploadingAvatar ? (
                   <>
                     <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                    Uploading...
+                    {t("settings.profile.uploading")}
                   </>
                 ) : (
-                  "Change Avatar"
+                  t("settings.profile.changeAvatarButton")
                 )}
               </Button>
               <p className="mt-1 text-xs text-muted-foreground">
-                JPG, PNG or GIF. Max 2MB.
+                {t("settings.profile.avatarHint")}
               </p>
             </div>
           </div>
@@ -200,10 +204,12 @@ export function ProfileSettings() {
           {/* Form Fields */}
           <div className="grid gap-4">
             <div className="grid gap-2">
-              <Label htmlFor="name">Display Name</Label>
+              <Label htmlFor="name">{t("settings.profile.displayName")}</Label>
               <Input
                 id="name"
-                {...register("name", { required: "Name is required" })}
+                {...register("name", {
+                  required: t("settings.profile.nameRequired"),
+                })}
                 disabled={isLoading}
               />
               {errors.name && (
@@ -212,7 +218,7 @@ export function ProfileSettings() {
             </div>
 
             <div className="grid gap-2">
-              <Label htmlFor="email">Email</Label>
+              <Label htmlFor="email">{t("settings.profile.email")}</Label>
               <Input
                 id="email"
                 type="email"
@@ -221,12 +227,12 @@ export function ProfileSettings() {
                 className="bg-muted"
               />
               <p className="text-xs text-muted-foreground">
-                Email cannot be changed
+                {t("settings.profile.emailHint")}
               </p>
             </div>
 
             <div className="grid gap-2">
-              <Label htmlFor="timezone">Timezone</Label>
+              <Label htmlFor="timezone">{t("settings.profile.timezone")}</Label>
               <Controller
                 name="timezone"
                 control={control}
@@ -245,7 +251,7 @@ export function ProfileSettings() {
           <div className="flex justify-end">
             <Button type="submit" disabled={isLoading || !isDirty}>
               {isLoading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
-              Save Changes
+              {t("settings.profile.saveChanges")}
             </Button>
           </div>
         </form>

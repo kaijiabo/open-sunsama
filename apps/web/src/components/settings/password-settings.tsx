@@ -1,4 +1,5 @@
 import * as React from "react";
+import { useTranslation } from "react-i18next";
 import { useForm } from "react-hook-form";
 import { Loader2, Eye, EyeOff, Check } from "lucide-react";
 import {
@@ -25,6 +26,13 @@ const PASSWORD_REQUIREMENTS = [
   { label: "One uppercase letter", test: (p: string) => /[A-Z]/.test(p) },
   { label: "One lowercase letter", test: (p: string) => /[a-z]/.test(p) },
   { label: "One number", test: (p: string) => /[0-9]/.test(p) },
+];
+
+const PASSWORD_REQUIREMENT_LABEL_KEYS = [
+  "settings.security.requirements.minLength",
+  "settings.security.requirements.uppercase",
+  "settings.security.requirements.lowercase",
+  "settings.security.requirements.number",
 ];
 
 interface PasswordInputProps {
@@ -86,6 +94,7 @@ function PasswordInput({
 }
 
 export function PasswordSettings() {
+  const { t } = useTranslation();
   const [isLoading, setIsLoading] = React.useState(false);
   const [showCurrentPassword, setShowCurrentPassword] = React.useState(false);
   const [showNewPassword, setShowNewPassword] = React.useState(false);
@@ -111,8 +120,8 @@ export function PasswordSettings() {
     if (data.newPassword !== data.confirmPassword) {
       toast({
         variant: "destructive",
-        title: "Passwords don't match",
-        description: "New password and confirmation must match.",
+        title: t("settings.security.mismatchTitle"),
+        description: t("settings.security.mismatchDescription"),
       });
       return;
     }
@@ -126,17 +135,19 @@ export function PasswordSettings() {
       });
       
       toast({
-        title: "Password changed",
-        description: "Your password has been updated successfully.",
+        title: t("settings.security.changedTitle"),
+        description: t("settings.security.changedDescription"),
       });
       
       reset();
     } catch (error) {
       toast({
         variant: "destructive",
-        title: "Failed to change password",
+        title: t("settings.security.changeFailedTitle"),
         description:
-          error instanceof Error ? error.message : "Could not change password. Please check your current password.",
+          error instanceof Error
+            ? error.message
+            : t("settings.security.changeFailedFallback"),
       });
     } finally {
       setIsLoading(false);
@@ -146,31 +157,33 @@ export function PasswordSettings() {
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Change Password</CardTitle>
+        <CardTitle>{t("settings.security.passwordTitle")}</CardTitle>
         <CardDescription>
-          Update your password to keep your account secure
+          {t("settings.security.passwordDescription")}
         </CardDescription>
       </CardHeader>
       <CardContent>
         <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
           <PasswordInput
             id="currentPassword"
-            label="Current Password"
-            placeholder="Enter your current password"
+            label={t("settings.security.currentPassword")}
+            placeholder={t("settings.security.currentPasswordPlaceholder")}
             autoComplete="current-password"
             showPassword={showCurrentPassword}
             onToggleShow={() => setShowCurrentPassword(!showCurrentPassword)}
             disabled={isLoading}
             error={errors.currentPassword?.message}
             register={register}
-            registerOptions={{ required: "Current password is required" }}
+            registerOptions={{
+              required: t("settings.security.currentPasswordRequired"),
+            }}
           />
 
           <div className="grid gap-2">
             <PasswordInput
               id="newPassword"
-              label="New Password"
-              placeholder="Enter your new password"
+              label={t("settings.security.newPassword")}
+              placeholder={t("settings.security.newPasswordPlaceholder")}
               autoComplete="new-password"
               showPassword={showNewPassword}
               onToggleShow={() => setShowNewPassword(!showNewPassword)}
@@ -178,21 +191,20 @@ export function PasswordSettings() {
               error={errors.newPassword?.message}
               register={register}
               registerOptions={{
-                required: "New password is required",
+                required: t("settings.security.newPasswordRequired"),
                 minLength: {
                   value: 8,
-                  message: "Password must be at least 8 characters",
+                  message: t("settings.security.minLength"),
                 },
                 validate: {
                   hasUppercase: (value) =>
                     /[A-Z]/.test(value) ||
-                    "Password must contain at least one uppercase letter",
+                    t("settings.security.uppercase"),
                   hasLowercase: (value) =>
                     /[a-z]/.test(value) ||
-                    "Password must contain at least one lowercase letter",
+                    t("settings.security.lowercase"),
                   hasNumber: (value) =>
-                    /[0-9]/.test(value) ||
-                    "Password must contain at least one number",
+                    /[0-9]/.test(value) || t("settings.security.number"),
                 },
               }}
             />
@@ -212,7 +224,7 @@ export function PasswordSettings() {
                       <Check
                         className={`h-3 w-3 ${passed ? "opacity-100" : "opacity-30"}`}
                       />
-                      {req.label}
+                      {t(PASSWORD_REQUIREMENT_LABEL_KEYS[index]!)}
                     </div>
                   );
                 })}
@@ -222,8 +234,8 @@ export function PasswordSettings() {
 
           <PasswordInput
             id="confirmPassword"
-            label="Confirm New Password"
-            placeholder="Confirm your new password"
+            label={t("settings.security.confirmPassword")}
+            placeholder={t("settings.security.confirmPasswordPlaceholder")}
             autoComplete="new-password"
             showPassword={showConfirmPassword}
             onToggleShow={() => setShowConfirmPassword(!showConfirmPassword)}
@@ -231,15 +243,17 @@ export function PasswordSettings() {
             error={errors.confirmPassword?.message}
             register={register}
             registerOptions={{
-              required: "Please confirm your new password",
+              required: t("settings.security.confirmRequired"),
               validate: (value) =>
-                value === newPassword || "Passwords do not match",
+                value === newPassword ||
+                t("settings.security.passwordsDoNotMatch"),
             }}
           />
 
           <div className="flex justify-end">
             <Button type="submit" disabled={isLoading}>
-              {isLoading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}Change Password
+              {isLoading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
+              {t("settings.security.changePasswordButton")}
             </Button>
           </div>
         </form>

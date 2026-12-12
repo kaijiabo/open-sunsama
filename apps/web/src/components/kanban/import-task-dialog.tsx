@@ -1,4 +1,5 @@
 import * as React from "react";
+import { useTranslation } from "react-i18next";
 import { Loader2, Plug } from "lucide-react";
 import {
   Dialog,
@@ -33,6 +34,7 @@ export function ImportTaskDialog({
   open,
   onOpenChange,
 }: ImportTaskDialogProps) {
+  const { t } = useTranslation();
   const [reference, setReference] = React.useState("");
   const [error, setError] = React.useState<string | null>(null);
 
@@ -64,7 +66,7 @@ export function ImportTaskDialog({
     setError(null);
 
     if (!reference.trim()) {
-      setError("Paste a task link or id");
+      setError(t("task.import.pasteRequired"));
       return;
     }
 
@@ -84,10 +86,9 @@ export function ImportTaskDialog({
       <DialogContent className="sm:max-w-md">
         <form onSubmit={handleSubmit}>
           <DialogHeader>
-            <DialogTitle>Import a task</DialogTitle>
+            <DialogTitle>{t("task.import.title")}</DialogTitle>
             <DialogDescription>
-              Paste a link or id from a connected source. The task lands in
-              your backlog — nothing is written back.
+              {t("task.import.description")}
             </DialogDescription>
           </DialogHeader>
 
@@ -96,17 +97,16 @@ export function ImportTaskDialog({
               <div className="flex items-start gap-3 rounded-md border border-dashed p-4">
                 <Plug className="mt-0.5 h-4 w-4 shrink-0 text-muted-foreground" />
                 <div className="space-y-1 text-sm">
-                  <p className="font-medium">No sources connected</p>
+                  <p className="font-medium">{t("task.import.noSources")}</p>
                   <p className="text-muted-foreground">
-                    Connect one in Settings → Integrations, then come back and
-                    paste a link.
+                    {t("task.import.noSourcesDescription")}
                   </p>
                 </div>
               </div>
             ) : (
               <>
                 <div className="space-y-2">
-                  <Label htmlFor="import-reference">Task link or id</Label>
+                  <Label htmlFor="import-reference">{t("task.import.referenceLabel")}</Label>
                   <Input
                     id="import-reference"
                     autoFocus
@@ -119,7 +119,7 @@ export function ImportTaskDialog({
                 </div>
 
                 <div className="flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
-                  <span>Connected:</span>
+                  <span>{t("task.import.connected")}</span>
                   {accounts.map((account) => {
                     const config = getIntegrationProviderConfig(
                       account.provider
@@ -153,7 +153,7 @@ export function ImportTaskDialog({
               onClick={() => handleOpenChange(false)}
               disabled={importMutation.isPending}
             >
-              Cancel
+              {t("common.cancel")}
             </Button>
             <Button
               type="submit"
@@ -162,7 +162,7 @@ export function ImportTaskDialog({
               {importMutation.isPending && (
                 <Loader2 className="mr-2 h-4 w-4 animate-spin" />
               )}
-              Import
+              {t("task.import.submit")}
             </Button>
           </DialogFooter>
         </form>

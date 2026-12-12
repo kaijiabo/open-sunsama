@@ -1,7 +1,9 @@
 import * as React from "react";
+import { useTranslation } from "react-i18next";
 import { cva, type VariantProps } from "class-variance-authority";
 import { AlertTriangle, Flag } from "lucide-react";
 import { cn } from "@/lib/utils";
+import i18n from "@/i18n";
 import type { TaskPriority } from "@open-sunsama/types";
 
 /**
@@ -96,18 +98,18 @@ export const PRIORITY_META: Record<
   TaskPriority,
   { description: string; key: string; flagClass: string; filled: boolean }
 > = {
-  P0: { description: "Urgent", key: "0", flagClass: "text-red-500", filled: true },
-  P1: { description: "High", key: "1", flagClass: "text-orange-500", filled: true },
-  P2: { description: "Normal", key: "2", flagClass: "text-muted-foreground", filled: false },
-  P3: { description: "Low", key: "3", flagClass: "text-muted-foreground/60", filled: true },
+  P0: { get description() { return i18n.t("ui.priorityDescriptions.p0"); }, key: "0", flagClass: "text-red-500", filled: true },
+  P1: { get description() { return i18n.t("ui.priorityDescriptions.p1"); }, key: "1", flagClass: "text-orange-500", filled: true },
+  P2: { get description() { return i18n.t("ui.priorityDescriptions.p2"); }, key: "2", flagClass: "text-muted-foreground", filled: false },
+  P3: { get description() { return i18n.t("ui.priorityDescriptions.p3"); }, key: "3", flagClass: "text-muted-foreground/60", filled: true },
 };
 
-/** "P1 · High" */
+/** "P1 · High" — getters follow the active language at read time. */
 const PRIORITY_LABELS: Record<TaskPriority, string> = {
-  P0: `P0 · ${PRIORITY_META.P0.description}`,
-  P1: `P1 · ${PRIORITY_META.P1.description}`,
-  P2: `P2 · ${PRIORITY_META.P2.description}`,
-  P3: `P3 · ${PRIORITY_META.P3.description}`,
+  get P0() { return i18n.t("ui.priority.p0"); },
+  get P1() { return i18n.t("ui.priority.p1"); },
+  get P2() { return i18n.t("ui.priority.p2"); },
+  get P3() { return i18n.t("ui.priority.p3"); },
 };
 
 const PRIORITY_SHORT_LABELS: Record<TaskPriority, string> = {
@@ -132,10 +134,11 @@ export function PriorityBadge({
   showDot = true,
   ...props
 }: PriorityBadgeProps) {
+  const { t } = useTranslation();
   return (
     <div
       className={cn(priorityBadgeVariants({ priority, size }), className)}
-      title={PRIORITY_LABELS[priority]}
+      title={t(`ui.priority.${priority.toLowerCase()}`)}
       {...props}
     >
       {showDot && (
@@ -162,10 +165,11 @@ export function PriorityDot({
   size?: "sm" | "default" | "lg";
   className?: string;
 }) {
+  const { t } = useTranslation();
   return (
     <span
       className={cn(priorityDotVariants({ priority, size }), className)}
-      title={PRIORITY_LABELS[priority]}
+      title={t(`ui.priority.${priority.toLowerCase()}`)}
     />
   );
 }
@@ -182,6 +186,7 @@ export function PriorityIcon({
   size?: "sm" | "default" | "lg";
   className?: string;
 }) {
+  const { t } = useTranslation();
   const sizeClasses = { sm: "h-3 w-3", default: "h-3.5 w-3.5", lg: "h-4 w-4" };
   const meta = PRIORITY_META[priority];
   return (
@@ -189,7 +194,7 @@ export function PriorityIcon({
       className={cn(sizeClasses[size], meta.flagClass, className)}
       fill={meta.filled ? "currentColor" : "none"}
       strokeWidth={meta.filled ? 0 : 2}
-      aria-label={PRIORITY_LABELS[priority]}
+      aria-label={t(`ui.priority.${priority.toLowerCase()}`)}
     />
   );
 }
@@ -209,6 +214,7 @@ export function PriorityTag({
   showIcon = true,
   className,
 }: PriorityTagProps) {
+  const { t } = useTranslation();
   // Only show tag for urgent (P0) and high (P1) priorities
   // P2 and P3 are hidden to keep the UI clean
   if (priority === "P2" || priority === "P3") {
@@ -218,7 +224,7 @@ export function PriorityTag({
   return (
     <span
       className={cn(priorityTagVariants({ priority }), className)}
-      title={PRIORITY_LABELS[priority]}
+      title={t(`ui.priority.${priority.toLowerCase()}`)}
     >
       {showIcon && priority === "P0" && (
         <AlertTriangle className="h-2.5 w-2.5" />
@@ -240,6 +246,7 @@ export function PriorityLabel({
   priority: TaskPriority;
   className?: string;
 }) {
+  const { t } = useTranslation();
   const styleClasses: Record<TaskPriority, string> = {
     P0: "bg-red-500/15 text-red-600 dark:text-red-400",
     P1: "bg-orange-500/15 text-orange-600 dark:text-orange-400",
@@ -254,7 +261,7 @@ export function PriorityLabel({
         styleClasses[priority],
         className
       )}
-      title={PRIORITY_LABELS[priority]}
+      title={t(`ui.priority.${priority.toLowerCase()}`)}
     >
       {priority}
     </span>

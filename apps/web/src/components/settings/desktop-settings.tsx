@@ -1,4 +1,5 @@
 import * as React from "react";
+import { useTranslation } from "react-i18next";
 import { Download, Monitor, Apple, Cpu, ExternalLink, CheckCircle2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -10,14 +11,14 @@ interface PlatformInfo {
   key: PlatformKey;
   name: string;
   icon: typeof Monitor;
-  description: string;
+  descriptionKey: string;
 }
 
 const PLATFORMS: PlatformInfo[] = [
-  { key: "macos-arm64", name: "macOS (Apple Silicon)", icon: Apple, description: "M1/M2/M3/M4" },
-  { key: "macos-x64", name: "macOS (Intel)", icon: Apple, description: "Intel Macs" },
-  { key: "windows", name: "Windows", icon: Monitor, description: "Windows 10+" },
-  { key: "linux", name: "Linux", icon: Cpu, description: "AppImage" },
+  { key: "macos-arm64", name: "macOS (Apple Silicon)", icon: Apple, descriptionKey: "settings.desktop.platforms.appleSilicon" },
+  { key: "macos-x64", name: "macOS (Intel)", icon: Apple, descriptionKey: "settings.desktop.platforms.intel" },
+  { key: "windows", name: "Windows", icon: Monitor, descriptionKey: "settings.desktop.platforms.windows" },
+  { key: "linux", name: "Linux", icon: Cpu, descriptionKey: "settings.desktop.platforms.linux" },
 ];
 
 interface Release {
@@ -47,6 +48,7 @@ function detectPlatform(): PlatformKey {
 }
 
 export function DesktopSettings() {
+  const { t } = useTranslation();
   const [releases, setReleases] = React.useState<Record<PlatformKey, Release | undefined>>({
     windows: undefined,
     "macos-arm64": undefined,
@@ -81,19 +83,31 @@ export function DesktopSettings() {
     <div className="space-y-8">
       {/* Header */}
       <div>
-        <h2 className="text-lg font-semibold">Desktop App</h2>
+        <h2 className="text-lg font-semibold">{t("settings.desktop.title")}</h2>
         <p className="text-sm text-muted-foreground mt-1">
-          Download the native desktop app for a faster experience
+          {t("settings.desktop.description")}
         </p>
       </div>
 
       {/* Features */}
       <div className="grid grid-cols-2 gap-3">
         {[
-          { title: "Global Hotkeys", desc: "Quick capture from anywhere" },
-          { title: "System Tray", desc: "Always accessible" },
-          { title: "Native Notifications", desc: "Never miss a reminder" },
-          { title: "Offline Support", desc: "Work without internet" },
+          {
+            title: t("settings.desktop.features.globalHotkeysTitle"),
+            desc: t("settings.desktop.features.globalHotkeysDescription"),
+          },
+          {
+            title: t("settings.desktop.features.systemTrayTitle"),
+            desc: t("settings.desktop.features.systemTrayDescription"),
+          },
+          {
+            title: t("settings.desktop.features.nativeNotificationsTitle"),
+            desc: t("settings.desktop.features.nativeNotificationsDescription"),
+          },
+          {
+            title: t("settings.desktop.features.offlineSupportTitle"),
+            desc: t("settings.desktop.features.offlineSupportDescription"),
+          },
         ].map((feature) => (
           <div key={feature.title} className="flex items-start gap-2 p-3 rounded-lg bg-muted/30 border border-border/40">
             <CheckCircle2 className="h-4 w-4 text-primary mt-0.5 shrink-0" />
@@ -112,7 +126,9 @@ export function DesktopSettings() {
         <div className="p-4 rounded-lg border border-primary/30 bg-primary/5">
           <div className="flex items-center justify-between">
             <div>
-              <p className="text-sm font-medium">Recommended for your system</p>
+              <p className="text-sm font-medium">
+                {t("settings.desktop.recommended")}
+              </p>
               <p className="text-xs text-muted-foreground mt-0.5">
                 {PLATFORMS.find(p => p.key === detectedPlatform)?.name} • v{detectedRelease.version} • {formatFileSize(detectedRelease.fileSize)}
               </p>
@@ -120,7 +136,7 @@ export function DesktopSettings() {
             <Button asChild>
               <a href={detectedRelease.downloadUrl} download>
                 <Download className="h-4 w-4" />
-                Download
+                {t("settings.desktop.download")}
               </a>
             </Button>
           </div>
@@ -129,7 +145,7 @@ export function DesktopSettings() {
 
       {/* All Platforms */}
       <div className="space-y-3">
-        <p className="text-sm font-medium">All Platforms</p>
+        <p className="text-sm font-medium">{t("settings.desktop.allPlatforms")}</p>
         <div className="space-y-2">
           {PLATFORMS.map((platform) => {
             const Icon = platform.icon;
@@ -154,7 +170,7 @@ export function DesktopSettings() {
                   <div>
                     <p className="text-sm font-medium">{platform.name}</p>
                     <p className="text-xs text-muted-foreground">
-                      {platform.description}
+                      {t(platform.descriptionKey)}
                       {release && ` • ${formatFileSize(release.fileSize)}`}
                     </p>
                   </div>
@@ -165,12 +181,12 @@ export function DesktopSettings() {
                   <Button variant={isDetected ? "default" : "outline"} size="sm" asChild>
                     <a href={release.downloadUrl} download>
                       <Download className="h-3.5 w-3.5" />
-                      Download
+                      {t("settings.desktop.download")}
                     </a>
                   </Button>
                 ) : (
                   <Button variant="outline" size="sm" disabled>
-                    Coming soon
+                    {t("settings.desktop.comingSoon")}
                   </Button>
                 )}
               </div>
@@ -187,7 +203,7 @@ export function DesktopSettings() {
           rel="noopener noreferrer"
           className="inline-flex items-center gap-1.5 text-sm text-primary hover:underline"
         >
-          View all releases & changelog
+          {t("settings.desktop.viewAllReleases")}
           <ExternalLink className="h-3.5 w-3.5" />
         </a>
       </div>

@@ -4,6 +4,7 @@ import { toast } from "@/hooks/use-toast";
 import { timeBlockKeys } from "@/lib/query-keys";
 import { useUpdateTimeBlock } from "./useTimeBlockMutations";
 import { useApiClient } from "@/lib/api";
+import i18n from "@/i18n";
 
 /**
  * Start a time block (for time tracking)
@@ -31,15 +32,16 @@ export function useStartTimeBlock() {
       queryClient.invalidateQueries({ queryKey: timeBlockKeys.lists() });
 
       toast({
-        title: "Time block started",
-        description: "Timer is now running.",
+        title: i18n.t("timeBlock.started"),
+        description: i18n.t("timeBlock.startedDescription"),
       });
     },
     onError: (error) => {
       toast({
         variant: "destructive",
-        title: "Failed to start time block",
-        description: error instanceof Error ? error.message : "Unknown error",
+        title: i18n.t("timeBlock.startFailed"),
+        description:
+          error instanceof Error ? error.message : i18n.t("timeBlock.unknownError"),
       });
     },
   });
@@ -71,15 +73,16 @@ export function useStopTimeBlock() {
       queryClient.invalidateQueries({ queryKey: timeBlockKeys.lists() });
 
       toast({
-        title: "Time block stopped",
-        description: "Timer has been stopped.",
+        title: i18n.t("timeBlock.stopped"),
+        description: i18n.t("timeBlock.stoppedDescription"),
       });
     },
     onError: (error) => {
       toast({
         variant: "destructive",
-        title: "Failed to stop time block",
-        description: error instanceof Error ? error.message : "Unknown error",
+        title: i18n.t("timeBlock.stopFailed"),
+        description:
+          error instanceof Error ? error.message : i18n.t("timeBlock.unknownError"),
       });
     },
   });
@@ -136,8 +139,9 @@ export function useCascadeResizeTimeBlock() {
     onError: (error) => {
       toast({
         variant: "destructive",
-        title: "Failed to resize time block",
-        description: error instanceof Error ? error.message : "Unknown error",
+        title: i18n.t("timeBlock.resizeFailed"),
+        description:
+          error instanceof Error ? error.message : i18n.t("timeBlock.unknownError"),
       });
     },
   });

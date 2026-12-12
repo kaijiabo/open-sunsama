@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui";
 import { AddTaskComposer } from "@/components/kanban/add-task-composer";
 import { useCreateIdea } from "@/hooks/useIdeas";
@@ -22,6 +23,7 @@ export function AddIdeaModal({
   columnId,
   columnName,
 }: AddIdeaModalProps) {
+  const { t } = useTranslation();
   const createIdea = useCreateIdea(boardId);
   const createSubtask = useCreateIdeaSubtask();
 
@@ -31,14 +33,16 @@ export function AddIdeaModal({
         className="top-[18vh] max-w-xl translate-y-0 gap-0 overflow-visible rounded-xl border-border/40 bg-popover p-0 shadow-2xl [&>button]:hidden"
         aria-describedby={undefined}
       >
-        <DialogTitle className="sr-only">Add idea to {columnName}</DialogTitle>
+        <DialogTitle className="sr-only">
+          {t("ideas.addIdea.title", { column: columnName })}
+        </DialogTitle>
         {open && (
           <AddTaskComposer
             scheduledDate={null}
             showDate={false}
             showPosition={false}
-            placeholder="Idea…"
-            context={`Adding to ${columnName}`}
+            placeholder={t("ideas.addIdea.placeholder")}
+            context={t("ideas.addIdea.context", { column: columnName })}
             onDone={() => onOpenChange(false)}
             onSubmit={(values) => {
               void createIdea

@@ -1,4 +1,5 @@
 import * as React from "react";
+import { useTranslation } from "react-i18next";
 import { Search, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 
@@ -19,10 +20,11 @@ interface ViewSearchProps {
 export function ViewSearch({
   value,
   onChange,
-  placeholder = "Search…",
+  placeholder,
   label,
   className,
 }: ViewSearchProps) {
+  const { t } = useTranslation();
   const [open, setOpen] = React.useState(false);
   const inputRef = React.useRef<HTMLInputElement>(null);
 
@@ -41,7 +43,7 @@ export function ViewSearch({
       <button
         type="button"
         onClick={openSearch}
-        aria-label="Search"
+        aria-label={t("ui.search.label")}
         className={cn(
           "flex h-8 items-center gap-1.5 rounded-md border border-input px-2.5 text-sm text-muted-foreground transition-colors hover:bg-muted hover:text-foreground",
           className
@@ -74,14 +76,14 @@ export function ViewSearch({
         onBlur={() => {
           if (!value) setOpen(false);
         }}
-        placeholder={placeholder}
+        placeholder={placeholder ?? t("ui.search.placeholder")}
         className="w-36 min-w-0 bg-transparent text-sm outline-hidden placeholder:text-muted-foreground sm:w-48"
       />
       {value && (
         <button
           type="button"
           onClick={close}
-          aria-label="Clear search"
+          aria-label={t("ui.search.clear")}
           className="flex h-5 w-5 shrink-0 items-center justify-center rounded text-muted-foreground hover:bg-muted hover:text-foreground"
         >
           <X className="h-3.5 w-3.5" />

@@ -1,4 +1,5 @@
 import * as React from "react";
+import { useTranslation } from "react-i18next";
 import { Loader2, ExternalLink, Cloud } from "lucide-react";
 import {
   Dialog,
@@ -28,6 +29,7 @@ export function ICloudConnectDialog({
   open,
   onOpenChange,
 }: ICloudConnectDialogProps) {
+  const { t } = useTranslation();
   const [email, setEmail] = React.useState("");
   const [appPassword, setAppPassword] = React.useState("");
   const [caldavUrl, setCaldavUrl] = React.useState("");
@@ -40,12 +42,12 @@ export function ICloudConnectDialog({
     setError(null);
 
     if (!email.trim()) {
-      setError("Apple ID email is required");
+      setError(t("settings.calendars.icloud.emailRequired"));
       return;
     }
 
     if (!appPassword.trim()) {
-      setError("App-specific password is required");
+      setError(t("settings.calendars.icloud.passwordRequired"));
       return;
     }
 
@@ -90,9 +92,9 @@ export function ICloudConnectDialog({
               <Cloud className="h-5 w-5 text-zinc-600 dark:text-zinc-400" />
             </div>
             <div>
-              <DialogTitle>Connect iCloud / CalDAV Calendar</DialogTitle>
+              <DialogTitle>{t("settings.calendars.icloud.title")}</DialogTitle>
               <DialogDescription>
-                Connect iCloud with an app-specific password, or any CalDAV server (Nextcloud, Fastmail, etc.)
+                {t("settings.calendars.icloud.description")}
               </DialogDescription>
             </div>
           </div>
@@ -100,7 +102,9 @@ export function ICloudConnectDialog({
 
         <form onSubmit={handleSubmit} className="space-y-4 py-4">
           <div className="space-y-2">
-            <Label htmlFor="icloud-email">Apple ID / CalDAV Email</Label>
+            <Label htmlFor="icloud-email">
+              {t("settings.calendars.icloud.emailLabel")}
+            </Label>
             <Input
               id="icloud-email"
               type="email"
@@ -113,7 +117,9 @@ export function ICloudConnectDialog({
           </div>
 
           <div className="space-y-2">
-            <Label htmlFor="icloud-password">App-Specific / CalDAV Password</Label>
+            <Label htmlFor="icloud-password">
+              {t("settings.calendars.icloud.passwordLabel")}
+            </Label>
             <Input
               id="icloud-password"
               type="password"
@@ -124,14 +130,14 @@ export function ICloudConnectDialog({
               autoComplete="current-password"
             />
             <p className="text-xs text-muted-foreground">
-              For iCloud, create an app-specific password from Apple.{" "}
+              {t("settings.calendars.icloud.appleHint")}{" "}
               <a
                 href="https://support.apple.com/en-us/102654"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-1 text-primary hover:underline"
               >
-                Learn how to create one
+                {t("settings.calendars.icloud.learnMore")}
                 <ExternalLink className="h-3 w-3" />
               </a>
             </p>
@@ -139,8 +145,10 @@ export function ICloudConnectDialog({
 
           <div className="space-y-2">
             <Label htmlFor="icloud-caldav-url">
-              CalDAV URL{" "}
-              <span className="font-normal text-muted-foreground">(optional)</span>
+              {t("settings.calendars.icloud.urlLabel")}{" "}
+              <span className="font-normal text-muted-foreground">
+                {t("settings.calendars.icloud.optional")}
+              </span>
             </Label>
             <Input
               id="icloud-caldav-url"
@@ -151,7 +159,7 @@ export function ICloudConnectDialog({
               disabled={connectMutation.isPending}
             />
             <p className="text-xs text-muted-foreground">
-              Leave empty for iCloud, or enter your CalDAV server URL (e.g., https://cloud.example.com/remote.php/dav for Nextcloud)
+              {t("settings.calendars.icloud.urlHint")}
             </p>
           </div>
 
@@ -168,13 +176,13 @@ export function ICloudConnectDialog({
               onClick={() => handleOpenChange(false)}
               disabled={connectMutation.isPending}
             >
-              Cancel
+              {t("settings.calendars.icloud.cancel")}
             </Button>
             <Button type="submit" disabled={connectMutation.isPending}>
               {connectMutation.isPending && (
                 <Loader2 className="mr-2 h-4 w-4 animate-spin" />
               )}
-              Connect
+              {t("settings.calendars.icloud.connect")}
             </Button>
           </DialogFooter>
         </form>

@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { MoreVertical, Trash2 } from "lucide-react";
 import {
   Badge,
@@ -19,6 +20,7 @@ export function IntegrationAccountCard({
   account,
   onDisconnect,
 }: IntegrationAccountCardProps) {
+  const { t } = useTranslation();
   const config = getIntegrationProviderConfig(account.provider);
   const Icon = config.icon;
 
@@ -37,7 +39,7 @@ export function IntegrationAccountCard({
 
         <div className="flex shrink-0 items-center gap-2">
           <Badge variant="outline" className="text-muted-foreground">
-            Connected
+            {t("settings.integrations.connected")}
           </Badge>
 
           <DropdownMenu>
@@ -52,7 +54,7 @@ export function IntegrationAccountCard({
                 onSelect={onDisconnect}
               >
                 <Trash2 className="mr-2 h-4 w-4" />
-                Disconnect
+                {t("settings.integrations.disconnect")}
               </DropdownMenuItem>
             </DropdownMenuContent>
           </DropdownMenu>

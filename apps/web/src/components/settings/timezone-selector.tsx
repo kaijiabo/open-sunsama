@@ -1,4 +1,5 @@
 import * as React from "react";
+import { useTranslation } from "react-i18next";
 import { Check, ChevronDown, Search } from "lucide-react";
 import { Button, Input } from "@/components/ui";
 import {
@@ -25,6 +26,7 @@ export function TimezoneSelector({
   disabled = false,
   id = "timezone",
 }: TimezoneSelectorProps) {
+  const { t } = useTranslation();
   const [open, setOpen] = React.useState(false);
   const [query, setQuery] = React.useState("");
   const searchRef = React.useRef<HTMLInputElement>(null);
@@ -51,11 +53,13 @@ export function TimezoneSelector({
           role="combobox"
           aria-expanded={open}
           aria-controls="timezone-options"
-          aria-label="Timezone"
+          aria-label={t("settings.profile.timezone")}
           disabled={disabled}
           className="h-10 w-full justify-between px-3 font-normal"
         >
-          <span className="truncate">{value || "Select a timezone"}</span>
+          <span className="truncate">
+            {value || t("settings.profile.selectTimezone")}
+          </span>
           <ChevronDown className="ml-2 h-4 w-4 shrink-0 opacity-50" />
         </Button>
       </PopoverTrigger>
@@ -69,18 +73,18 @@ export function TimezoneSelector({
             ref={searchRef}
             value={query}
             onChange={(event) => setQuery(event.target.value)}
-            placeholder="Search timezones..."
+            placeholder={t("settings.profile.searchTimezonesPlaceholder")}
             role="combobox"
             aria-controls="timezone-options"
             aria-expanded={open}
-            aria-label="Search timezones"
+            aria-label={t("settings.profile.searchTimezonesAriaLabel")}
             className="h-9 pl-9"
           />
         </div>
         <div
           id="timezone-options"
           role="listbox"
-          aria-label="Timezones"
+          aria-label={t("settings.profile.timezonesAriaLabel")}
           className="mt-2 max-h-64 overflow-y-auto"
         >
           {filteredTimezones.length > 0 ? (
@@ -110,7 +114,7 @@ export function TimezoneSelector({
             ))
           ) : (
             <p className="px-2 py-4 text-center text-sm text-muted-foreground">
-              No timezone found.
+              {t("settings.profile.noTimezoneFound")}
             </p>
           )}
         </div>

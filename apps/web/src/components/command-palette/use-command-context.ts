@@ -10,6 +10,7 @@ import { useCreateTask, useCompleteTask, useDeleteTask, useMoveTask } from "@/ho
 import { useQuickSchedule } from "@/hooks";
 import { toast } from "@/hooks/use-toast";
 import { getCurrentView } from "@/lib/route-utils";
+import i18n from "@/i18n";
 import type { CommandContext } from "./commands";
 
 interface UseCommandContextOptions {
@@ -51,11 +52,11 @@ export function useCommandContext({ onAddTask, onImportTask, closeSearch }: UseC
     // Task actions
     completeTask: (id) => {
       completeTaskMutation.mutate({ id, completed: true });
-      toast({ title: "Task completed" });
+      toast({ title: i18n.t("commandPalette.toasts.taskCompleted") });
     },
     deleteTask: (id) => {
       deleteTaskMutation.mutate(id);
-      toast({ title: "Task deleted" });
+      toast({ title: i18n.t("commandPalette.toasts.taskDeleted") });
     },
     duplicateTask: (task) => {
       createTask.mutate({
@@ -65,11 +66,15 @@ export function useCommandContext({ onAddTask, onImportTask, closeSearch }: UseC
         estimatedMins: task.estimatedMins ?? undefined,
         notes: task.notes ?? undefined,
       });
-      toast({ title: "Task duplicated" });
+      toast({ title: i18n.t("commandPalette.toasts.taskDuplicated") });
     },
     deferTask: (id, date) => {
       moveTask.mutate({ id, targetDate: date });
-      toast({ title: date ? "Task deferred" : "Moved to backlog" });
+      toast({
+        title: date
+          ? i18n.t("commandPalette.toasts.taskDeferred")
+          : i18n.t("commandPalette.toasts.movedToBacklog"),
+      });
     },
     scheduleTask: (id) => {
       const taskDate = hoveredTask?.scheduledDate || format(new Date(), "yyyy-MM-dd");
@@ -77,7 +82,7 @@ export function useCommandContext({ onAddTask, onImportTask, closeSearch }: UseC
         taskId: id, 
         startTime: `${taskDate}T09:00:00`,
       });
-      toast({ title: "Added to calendar" });
+      toast({ title: i18n.t("commandPalette.toasts.addedToCalendar") });
     },
   }), [
     navigate, 

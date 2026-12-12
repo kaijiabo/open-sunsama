@@ -1,4 +1,6 @@
 import * as React from "react";
+import { useTranslation } from "react-i18next";
+import type { TFunction } from "i18next";
 import {
   ChevronLeft,
   ChevronRight,
@@ -12,6 +14,7 @@ import { format, isToday } from "date-fns";
 import type { BoardMode } from "./kanban-board";
 import type { TaskSortBy } from "@open-sunsama/types";
 import { cn } from "@/lib/utils";
+import { getDateLocale } from "@/lib/date-locale";
 import {
   Button,
   DropdownMenu,
@@ -45,12 +48,12 @@ export function parseSortOption(sort: SortOption): { field: TaskSortBy; directio
   }
 }
 
-const SORT_OPTIONS: { value: SortOption; label: string }[] = [
-  { value: "position", label: "Manual" },
-  { value: "priority-desc", label: "Priority (P0 → P3)" },
-  { value: "priority-asc", label: "Priority (P3 → P0)" },
-  { value: "createdAt-desc", label: "Date (Newest first)" },
-  { value: "createdAt-asc", label: "Date (Oldest first)" },
+const getSortOptions = (t: TFunction): { value: SortOption; label: string }[] => [
+  { value: "position", label: t("kanban.sort.manual") },
+  { value: "priority-desc", label: t("kanban.sort.priorityDesc") },
+  { value: "priority-asc", label: t("kanban.sort.priorityAsc") },
+  { value: "createdAt-desc", label: t("kanban.sort.dateNewest") },
+  { value: "createdAt-asc", label: t("kanban.sort.dateOldest") },
 ];
 
 // localStorage key for persisting sort preference
@@ -110,29 +113,31 @@ export function KanbanBoardToolbar({
   searchQuery,
   onSearchQueryChange,
 }: KanbanBoardToolbarProps) {
+  const { t } = useTranslation();
   const [goToOpen, setGoToOpen] = React.useState(false);
   const go = (action: () => void) => {
     action();
     setGoToOpen(false);
   };
   const goToRows = [
-    { label: "Go to today", shortcut: SHORTCUTS.focusToday, action: onNavigateToday },
-    { label: "Go to next day", shortcut: SHORTCUTS.nextDay, action: onNavigateNext },
-    { label: "Go to previous day", shortcut: SHORTCUTS.previousDay, action: onNavigatePrevious },
+    { label: t("kanban.toolbar.goToToday"), shortcut: SHORTCUTS.focusToday, action: onNavigateToday },
+    { label: t("kanban.toolbar.goToNextDay"), shortcut: SHORTCUTS.nextDay, action: onNavigateNext },
+    { label: t("kanban.toolbar.goToPreviousDay"), shortcut: SHORTCUTS.previousDay, action: onNavigatePrevious },
   ];
-  const currentSortLabel = SORT_OPTIONS.find((o) => o.value === sortBy)?.label ?? "Manual";
+  const sortOptions = getSortOptions(t);
+  const currentSortLabel = sortOptions.find((o) => o.value === sortBy)?.label ?? t("kanban.sort.manual");
 
   return (
     <div className="flex h-12 flex-shrink-0 items-center justify-between px-3 sm:px-4">
       <div className="flex items-center gap-2 sm:gap-3">
         {/* Navigation Arrows */}
         <div className="flex items-center gap-0.5 sm:gap-1">
-          <WithShortcut label="Previous day" shortcut="previousDay" side="bottom">
+          <WithShortcut label={t("kanban.toolbar.previousDay")} shortcut="previousDay" side="bottom">
             <Button
               variant="ghost"
               size="icon"
               onClick={onNavigatePrevious}
-              aria-label="Previous day"
+              aria-label={t("kanban.toolbar.previousDay")}
               className="h-7 w-7"
             >
               <ChevronLeft className="h-4 w-4" />
@@ -141,13 +146,15 @@ export function KanbanBoardToolbar({
           {/* Sunsama's date menu: jump to today, step a day, or pick any date. */}
           <Popover open={goToOpen} onOpenChange={setGoToOpen}>
             <PopoverTrigger asChild>
-              <WithShortcut label="Go to date" side="bottom">
+              <WithShortcut label={t("kanban.toolbar.goToDate")} side="bottom">
                 <Button variant="ghost" className="h-7 gap-1.5 px-2 text-[13px]">
                   <CalendarDays className="h-4 w-4 text-muted-foreground" />
                   {/* One day at a time shows which day it is. */}
                   {mode === "day" && firstVisibleDate && !isToday(firstVisibleDate)
-                    ? format(firstVisibleDate, "EEE, MMM d")
-                    : "Today"}
+                    ? format(firstVisibleDate, "EEE, MMM d", {
+                        locale: getDateLocale(),
+                      })
+                    : t("common.today")}
                 </Button>
               </WithShortcut>
             </PopoverTrigger>
@@ -175,12 +182,12 @@ export function KanbanBoardToolbar({
               </div>
             </PopoverContent>
           </Popover>
-          <WithShortcut label="Next day" shortcut="nextDay" side="bottom">
+          <WithShortcut label={t("kanban.toolbar.nextDay")} shortcut="nextDay" side="bottom">
             <Button
               variant="ghost"
               size="icon"
               onClick={onNavigateNext}
-              aria-label="Next day"
+              aria-label={t("kanban.toolbar.nextDay")}
               className="h-7 w-7"
             >
               <ChevronRight className="h-4 w-4" />
@@ -195,13 +202,13 @@ export function KanbanBoardToolbar({
         {/* Today (one day) or Board (several days), as in Sunsama */}
         <div
           role="radiogroup"
-          aria-label="View"
+          aria-label={t("kanban.toolbar.view")}
           className="flex h-7 items-center rounded-md bg-muted/50 p-0.5"
         >
           {(
             [
-              { value: "day", label: "Today", icon: Square, shortcut: "todayView" },
-              { value: "board", label: "Board", icon: Columns3, shortcut: "boardView" },
+              { value: "day", label: t("common.today"), icon: Square, shortcut: "todayView" },
+              { value: "board", label: t("kanban.toolbar.boardView"), icon: Columns3, shortcut: "boardView" },
             ] as const
           ).map(({ value, label, icon: Icon, shortcut }) => (
             <WithShortcut key={value} label={label} shortcut={shortcut} side="bottom">
@@ -229,7 +236,7 @@ export function KanbanBoardToolbar({
         <ViewSearch
           value={searchQuery}
           onChange={onSearchQueryChange}
-          placeholder="Search tasks…"
+          placeholder={t("kanban.toolbar.searchPlaceholder")}
         />
 
         {/* Sort Dropdown */}
@@ -239,8 +246,10 @@ export function KanbanBoardToolbar({
               variant="ghost"
               size="sm"
               className="relative h-7 w-7 p-0 text-muted-foreground hover:text-foreground"
-              aria-label={`Sort: ${currentSortLabel}`}
-              title={`Sort: ${currentSortLabel}`}
+              aria-label={t("kanban.toolbar.sortAria", {
+                label: currentSortLabel,
+              })}
+              title={t("kanban.toolbar.sortAria", { label: currentSortLabel })}
             >
               <ArrowUpDown className="h-4 w-4" />
               {/* Name the order only when it isn't the default */}
@@ -250,7 +259,7 @@ export function KanbanBoardToolbar({
             </Button>
           </DropdownMenuTrigger>
           <DropdownMenuContent align="end" className="w-52">
-            {SORT_OPTIONS.map((option) => (
+            {sortOptions.map((option) => (
               <DropdownMenuItem
                 key={option.value}
                 onClick={() => onSortChange(option.value)}

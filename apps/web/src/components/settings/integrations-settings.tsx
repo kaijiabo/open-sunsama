@@ -1,4 +1,5 @@
 import * as React from "react";
+import { Trans, useTranslation } from "react-i18next";
 import { Download, Loader2, Plug, Plus } from "lucide-react";
 import {
   Button,
@@ -20,6 +21,7 @@ import { IntegrationAccountCard } from "./integration-account-card";
 import { getIntegrationProviderConfig } from "./integration-provider-icons";
 
 export function IntegrationsSettings() {
+  const { t } = useTranslation();
   const { data: providers = [] } = useIntegrationProviders();
   const { data: accounts = [], isLoading } = useIntegrationAccounts();
   const disconnectMutation = useDisconnectIntegration();
@@ -33,7 +35,7 @@ export function IntegrationsSettings() {
     // proportionate — nothing here is destructive.
     if (
       !window.confirm(
-        `Disconnect ${label}? Imported tasks are kept, they just can't be refreshed any more.`
+        t("settings.integrations.disconnectConfirm", { label })
       )
     ) {
       return;
@@ -47,14 +49,16 @@ export function IntegrationsSettings() {
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
             <Plug className="h-5 w-5" />
-            Task sources
+            {t("settings.integrations.title")}
           </CardTitle>
           <CardDescription>
-            Connect a tool, then pull individual tasks in by pasting their
-            link: press <span className="font-medium">⌘K</span> and choose{" "}
-            <span className="font-medium">Import Task from Link</span>, or use
-            the button below. Nothing syncs automatically and nothing is
-            written back.
+            <Trans
+              i18nKey="settings.integrations.description"
+              components={{
+                kbd: <span className="font-medium" />,
+                command: <span className="font-medium" />,
+              }}
+            />
           </CardDescription>
         </CardHeader>
 
@@ -77,7 +81,9 @@ export function IntegrationsSettings() {
             </div>
           ) : (
             <p className="py-2 text-sm text-muted-foreground">
-              {providers.length ? "No task sources connected yet." : "No task sources available yet."}
+              {providers.length
+                ? t("settings.integrations.emptyConnected")
+                : t("settings.integrations.emptyAvailable")}
             </p>
           )}
 
@@ -85,7 +91,7 @@ export function IntegrationsSettings() {
             {accounts.length > 0 && (
               <Button onClick={() => setIsImportOpen(true)}>
                 <Download className="mr-2 h-4 w-4" />
-                Import a task
+                {t("settings.integrations.importTask")}
               </Button>
             )}
             {providers.map((provider) => {

@@ -14,6 +14,7 @@ import type {
 } from "@open-sunsama/types";
 import { format } from "date-fns";
 import { getApi } from "@/lib/api";
+import i18n from "@/i18n";
 import { toast } from "@/hooks/use-toast";
 import { useAuth } from "@/hooks/useAuth";
 import { useUndoRedo } from "@/hooks/useUndoRedo";
@@ -343,8 +344,8 @@ export function useCreateTask() {
       }
       toast({
         variant: "destructive",
-        title: "Failed to create task",
-        description: error instanceof Error ? error.message : "Unknown error",
+        title: i18n.t("task.error.create"),
+        description: error instanceof Error ? error.message : i18n.t("task.error.unknown"),
       });
     },
     onSuccess: (newTask, input, context) => {
@@ -379,7 +380,7 @@ export function useCreateTask() {
       try {
         const holder = { id: newTask.id };
         record({
-          label: "Create task",
+          label: i18n.t("task.undo.create"),
           undo: async () => {
             await getApi().tasks.delete(holder.id);
             invalidateTaskCaches(queryClient);
@@ -395,8 +396,8 @@ export function useCreateTask() {
       }
 
       toast({
-        title: "Task created",
-        description: `"${newTask.title}" has been created.`,
+        title: i18n.t("task.toast.created"),
+        description: i18n.t("task.toast.createdDescription", { title: newTask.title }),
       });
     },
     onSettled: async () => {
@@ -499,8 +500,8 @@ export function useUpdateTask() {
       });
       toast({
         variant: "destructive",
-        title: "Failed to update task",
-        description: error instanceof Error ? error.message : "Unknown error",
+        title: i18n.t("task.error.update"),
+        description: error instanceof Error ? error.message : i18n.t("task.error.unknown"),
       });
     },
     onSuccess: (updatedTask, variables, context) => {
@@ -545,10 +546,10 @@ export function useUpdateTask() {
           const id = variables.id;
           const label =
             changedKeys.length === 1 && changedKeys[0] === "scheduledDate"
-              ? "Move task"
+              ? i18n.t("task.undo.move")
               : changedKeys.length === 1 && changedKeys[0] === "priority"
-                ? "Change priority"
-                : "Edit task";
+                ? i18n.t("task.undo.changePriority")
+                : i18n.t("task.undo.edit");
           record({
             label,
             undo: async () => {
@@ -637,8 +638,8 @@ export function useDeleteTask() {
       }
       toast({
         variant: "destructive",
-        title: "Failed to delete task",
-        description: error instanceof Error ? error.message : "Unknown error",
+        title: i18n.t("task.error.delete"),
+        description: error instanceof Error ? error.message : i18n.t("task.error.unknown"),
       });
     },
     onSuccess: (_deletedId, id, context) => {
@@ -659,7 +660,7 @@ export function useDeleteTask() {
         if (task) {
           const holder = { id: task.id };
           record({
-            label: "Delete task",
+            label: i18n.t("task.undo.delete"),
             undo: async () => {
               const recreated = await getApi().tasks.create({
                 title: task.title,
@@ -682,8 +683,8 @@ export function useDeleteTask() {
       }
 
       toast({
-        title: "Task deleted",
-        description: "The task has been deleted.",
+        title: i18n.t("task.toast.deleted"),
+        description: i18n.t("task.toast.deletedDescription"),
       });
     },
   });
@@ -773,16 +774,16 @@ export function useBatchDeleteTasks() {
       });
       toast({
         variant: "destructive",
-        title: "Failed to delete tasks",
-        description: error instanceof Error ? error.message : "Unknown error",
+        title: i18n.t("task.error.batchDelete"),
+        description: error instanceof Error ? error.message : i18n.t("task.error.unknown"),
       });
     },
     onSuccess: (ids) => {
       // Calendar time blocks may reference deleted tasks.
       queryClient.invalidateQueries({ queryKey: timeBlockKeys.lists() });
       toast({
-        title: `Deleted ${ids.length} task${ids.length === 1 ? "" : "s"}`,
-        description: "They've been permanently removed.",
+        title: i18n.t("task.toast.batchDeleted", { count: ids.length }),
+        description: i18n.t("task.toast.batchDeletedDescription"),
       });
     },
   });
@@ -948,8 +949,8 @@ export function useCompleteTask() {
       });
       toast({
         variant: "destructive",
-        title: "Failed to update task",
-        description: error instanceof Error ? error.message : "Unknown error",
+        title: i18n.t("task.error.update"),
+        description: error instanceof Error ? error.message : i18n.t("task.error.unknown"),
       });
     },
     onSuccess: (updatedTask, variables, context) => {
@@ -962,7 +963,7 @@ export function useCompleteTask() {
         const { id, completed } = variables;
         const movedFromDate = context?.movedFromDate ?? null;
         record({
-          label: completed ? "Complete task" : "Uncomplete task",
+          label: completed ? i18n.t("task.undo.complete") : i18n.t("task.undo.uncomplete"),
           undo: async () => {
             const api = getApi();
             let task: Task;
@@ -1078,8 +1079,8 @@ export function useMoveTask() {
       });
       toast({
         variant: "destructive",
-        title: "Failed to move task",
-        description: _error instanceof Error ? _error.message : "Unknown error",
+        title: i18n.t("task.error.move"),
+        description: _error instanceof Error ? _error.message : i18n.t("task.error.unknown"),
       });
     },
     onSuccess: (movedTask, variables, context) => {
@@ -1103,7 +1104,7 @@ export function useMoveTask() {
         const prevDate = context?.previousScheduledDate ?? null;
         if (prevDate !== targetDate) {
           record({
-            label: "Move task",
+            label: i18n.t("task.undo.move"),
             undo: async () => {
               await getApi().tasks.update(id, { scheduledDate: prevDate });
               invalidateTaskCaches(queryClient);
@@ -1324,8 +1325,8 @@ export function useReorderTasks() {
       });
       toast({
         variant: "destructive",
-        title: "Failed to reorder tasks",
-        description: error instanceof Error ? error.message : "Unknown error",
+        title: i18n.t("task.error.reorder"),
+        description: error instanceof Error ? error.message : i18n.t("task.error.unknown"),
       });
     },
     onSuccess: (serverTasks, variables, context) => {
@@ -1369,7 +1370,7 @@ export function useReorderTasks() {
         );
         if (buckets.length > 0) {
           record({
-            label: buckets.length > 1 ? "Move task" : "Reorder tasks",
+            label: buckets.length > 1 ? i18n.t("task.undo.move") : i18n.t("task.undo.reorder"),
             undo: async () => {
               for (const [bucket, order] of buckets) {
                 await getApi().tasks.reorder({ date: bucket, taskIds: order });

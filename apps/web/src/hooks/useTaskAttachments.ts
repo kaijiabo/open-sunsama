@@ -1,5 +1,6 @@
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import type { Attachment } from "@open-sunsama/types";
+import i18n from "@/i18n";
 import { toast } from "@/hooks/use-toast";
 import { validateFile } from "./useUploadAttachment";
 
@@ -121,15 +122,15 @@ export function useTaskAttachments(taskId: string) {
       );
 
       toast({
-        title: "File uploaded",
-        description: `"${newAttachment.filename}" has been uploaded.`,
+        title: i18n.t("task.toast.uploaded"),
+        description: i18n.t("task.toast.uploadedDescription", { filename: newAttachment.filename }),
       });
     },
     onError: (error) => {
       toast({
         variant: "destructive",
-        title: "Upload failed",
-        description: error instanceof Error ? error.message : "Could not upload file",
+        title: i18n.t("task.toast.uploadFailed"),
+        description: error instanceof Error ? error.message : i18n.t("task.toast.uploadFailedDescription"),
       });
     },
   });
@@ -170,15 +171,15 @@ export function useTaskAttachments(taskId: string) {
       );
 
       toast({
-        title: "File deleted",
-        description: "The attachment has been deleted.",
+        title: i18n.t("task.toast.attachmentDeleted"),
+        description: i18n.t("task.toast.attachmentDeletedDescription"),
       });
     },
     onError: (error) => {
       toast({
         variant: "destructive",
-        title: "Delete failed",
-        description: error instanceof Error ? error.message : "Could not delete file",
+        title: i18n.t("task.toast.attachmentDeleteFailed"),
+        description: error instanceof Error ? error.message : i18n.t("task.toast.attachmentDeleteFailedDescription"),
       });
     },
   });

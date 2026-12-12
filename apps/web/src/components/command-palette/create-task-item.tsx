@@ -1,4 +1,5 @@
 import * as React from "react";
+import { useTranslation } from "react-i18next";
 import { Plus, Loader2 } from "lucide-react";
 import { cn } from "@/lib/utils";
 
@@ -15,6 +16,7 @@ export function CreateTaskItem({
   isCreating,
   onClick,
 }: CreateTaskItemProps) {
+  const { t } = useTranslation();
   return (
     <button
       data-selected={isSelected}
@@ -26,7 +28,9 @@ export function CreateTaskItem({
       )}
     >
       <Plus className="h-4 w-4 text-primary shrink-0" />
-      <span className="text-[13px] text-primary flex-1">Create "{query}"</span>
+      <span className="text-[13px] text-primary flex-1">
+        {t("commandPalette.createTask", { query })}
+      </span>
       {isCreating && <Loader2 className="h-3 w-3 animate-spin" />}
     </button>
   );

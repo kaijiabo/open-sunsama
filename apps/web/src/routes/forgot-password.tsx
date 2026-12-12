@@ -1,5 +1,6 @@
 import * as React from "react";
 import { useNavigate } from "@tanstack/react-router";
+import { Trans, useTranslation } from "react-i18next";
 import { useForm } from "react-hook-form";
 import { Loader2, ArrowLeft, Mail, CheckCircle2 } from "lucide-react";
 import { AuthLayout, AuthHeader, AuthFooter } from "@/components/layout/auth-layout";
@@ -11,6 +12,7 @@ interface ForgotPasswordForm {
 }
 
 export default function ForgotPasswordPage() {
+  const { t } = useTranslation();
   const navigate = useNavigate();
   const [isLoading, setIsLoading] = React.useState(false);
   const [isSubmitted, setIsSubmitted] = React.useState(false);
@@ -45,12 +47,16 @@ export default function ForgotPasswordPage() {
           <div className="flex h-12 w-12 items-center justify-center rounded-full bg-green-100 dark:bg-green-900/20">
             <CheckCircle2 className="h-6 w-6 text-green-600 dark:text-green-400" />
           </div>
-          <h1 className="text-lg font-semibold tracking-tight">Check your email</h1>
+          <h1 className="text-lg font-semibold tracking-tight">{t("auth.forgot.sentTitle")}</h1>
           <p className="text-sm text-muted-foreground max-w-[300px]">
-            If an account exists for <strong>{submittedEmail}</strong>, we've sent a password reset link.
+            <Trans
+              i18nKey="auth.forgot.sentDescription"
+              values={{ email: submittedEmail }}
+              components={{ strong: <strong /> }}
+            />
           </p>
           <p className="text-xs text-muted-foreground">
-            Didn't receive the email? Check your spam folder or try again.
+            {t("auth.forgot.spam")}
           </p>
         </div>
 
@@ -61,7 +67,7 @@ export default function ForgotPasswordPage() {
             className="w-full h-9 text-[13px]"
             onClick={() => setIsSubmitted(false)}
           >
-            Try another email
+            {t("auth.forgot.tryAnother")}
           </Button>
           <Button
             variant="ghost"
@@ -70,7 +76,7 @@ export default function ForgotPasswordPage() {
             onClick={() => navigate({ to: "/login" })}
           >
             <ArrowLeft className="mr-1.5 h-3.5 w-3.5" />
-            Back to login
+            {t("auth.backToLogin")}
           </Button>
         </div>
       </AuthLayout>
@@ -80,13 +86,13 @@ export default function ForgotPasswordPage() {
   return (
     <AuthLayout>
       <AuthHeader
-        title="Forgot password?"
-        description="Enter your email address and we'll send you a reset link"
+        title={t("auth.forgot.title")}
+        description={t("auth.forgot.description")}
       />
 
       <form onSubmit={handleSubmit(onSubmit)} className="grid gap-4">
         <div className="grid gap-2">
-          <Label htmlFor="email">Email</Label>
+          <Label htmlFor="email">{t("auth.fields.email")}</Label>
           <div className="relative">
             <Mail className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
             <Input
@@ -99,10 +105,10 @@ export default function ForgotPasswordPage() {
               disabled={isLoading}
               className="pl-10"
               {...register("email", {
-                required: "Email is required",
+                required: t("auth.validation.emailRequired"),
                 pattern: {
                   value: /^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}$/i,
-                  message: "Invalid email address",
+                  message: t("auth.validation.invalidEmail"),
                 },
               })}
             />
@@ -114,7 +120,7 @@ export default function ForgotPasswordPage() {
 
         <Button type="submit" disabled={isLoading} className="w-full h-9 text-[13px]">
           {isLoading && <Loader2 className="mr-1.5 h-3.5 w-3.5 animate-spin" />}
-          Send Reset Link
+          {t("auth.forgot.submit")}
         </Button>
       </form>
 
@@ -125,7 +131,7 @@ export default function ForgotPasswordPage() {
           onClick={() => navigate({ to: "/login" })}
         >
           <ArrowLeft className="mr-2 h-4 w-4" />
-          Back to login
+          {t("auth.backToLogin")}
         </Button>
       </AuthFooter>
     </AuthLayout>

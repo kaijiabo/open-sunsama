@@ -1,4 +1,5 @@
 import * as React from "react";
+import { useTranslation } from "react-i18next";
 import { Download } from "lucide-react";
 import { Dialog, DialogTitle, DialogDescription } from "@/components/ui";
 import { BottomSheetContent } from "@/components/ui/bottom-sheet";
@@ -25,6 +26,7 @@ interface InstallAppSheetProps {
  * Where the browser supports it (Chrome on Android), one button installs.
  */
 export function InstallAppSheet({ open, onOpenChange }: InstallAppSheetProps) {
+  const { t } = useTranslation();
   const guide = React.useMemo(() => installGuideFor(currentInstallPlatform()), []);
   const canInstall = React.useSyncExternalStore(subscribeInstallPrompt, canPromptInstall, () => false);
   const [phase, setPhase] = React.useState<DemoPhase>(0);
@@ -57,10 +59,10 @@ export function InstallAppSheet({ open, onOpenChange }: InstallAppSheetProps) {
       <BottomSheetContent onDismiss={() => onOpenChange(false)}>
         <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 pb-5">
           <DialogTitle className="text-center text-[19px] font-semibold leading-snug tracking-tight">
-            Put Open Sunsama on your Home Screen
+            {t("pwa.installSheet.title")}
           </DialogTitle>
           <DialogDescription className="mx-auto mt-1.5 max-w-[300px] text-center text-sm text-muted-foreground">
-            It opens full screen like any app, one tap from your day.
+            {t("pwa.installSheet.subtitle")}
           </DialogDescription>
 
           <div className="relative mx-auto mt-4 flex justify-center overflow-hidden rounded-[28px] bg-linear-to-b from-orange-50 to-orange-100/40 py-5 dark:from-orange-500/10 dark:to-transparent">
@@ -94,10 +96,12 @@ export function InstallAppSheet({ open, onOpenChange }: InstallAppSheetProps) {
                     {i + 1}
                   </span>
                   <span className="min-w-0">
-                    <span className="block text-[15px] font-medium leading-snug">{step.text}</span>
+                    <span className="block text-[15px] font-medium leading-snug">
+                      {t(step.text)}
+                    </span>
                     {step.detail && (
                       <span className="mt-0.5 block text-[13px] leading-snug text-muted-foreground">
-                        {step.detail}
+                        {t(step.detail)}
                       </span>
                     )}
                   </span>
@@ -115,7 +119,7 @@ export function InstallAppSheet({ open, onOpenChange }: InstallAppSheetProps) {
                 onClick={() => onOpenChange(false)}
                 className="h-11 flex-1 rounded-full text-[15px] font-medium text-muted-foreground active:bg-muted"
               >
-                Not now
+                {t("pwa.installSheet.notNow")}
               </button>
               <button
                 type="button"
@@ -123,7 +127,7 @@ export function InstallAppSheet({ open, onOpenChange }: InstallAppSheetProps) {
                 className="flex h-11 flex-2 items-center justify-center gap-2 rounded-full bg-primary text-[15px] font-semibold text-primary-foreground shadow-xs shadow-primary/30 active:scale-[0.98]"
               >
                 <Download className="h-4 w-4" />
-                Install app
+                {t("pwa.installSheet.install")}
               </button>
             </>
           ) : (
@@ -133,14 +137,14 @@ export function InstallAppSheet({ open, onOpenChange }: InstallAppSheetProps) {
                 onClick={() => onOpenChange(false)}
                 className="h-11 flex-1 rounded-full text-[15px] font-medium text-muted-foreground active:bg-muted"
               >
-                Not now
+                {t("pwa.installSheet.notNow")}
               </button>
               <button
                 type="button"
                 onClick={() => onOpenChange(false)}
                 className="h-11 flex-2 rounded-full bg-foreground text-[15px] font-semibold text-background active:scale-[0.98]"
               >
-                Got it
+                {t("pwa.installSheet.gotIt")}
               </button>
             </>
           )}

@@ -5,6 +5,7 @@ import type {
   CreateApiKeyResponse,
 } from "@open-sunsama/types";
 import { getApi } from "@/lib/api";
+import i18n from "@/i18n";
 import { toast } from "@/hooks/use-toast";
 
 /**
@@ -45,15 +46,18 @@ export function useCreateApiKey() {
       queryClient.invalidateQueries({ queryKey: apiKeyKeys.lists() });
 
       toast({
-        title: "API key created",
-        description: `"${response.apiKey.name}" has been created. Make sure to copy it now!`,
+        title: i18n.t("apiKeys.toasts.created"),
+        description: i18n.t("apiKeys.toasts.createdDescription", {
+          name: response.apiKey.name,
+        }),
       });
     },
     onError: (error) => {
       toast({
         variant: "destructive",
-        title: "Failed to create API key",
-        description: error instanceof Error ? error.message : "Unknown error",
+        title: i18n.t("apiKeys.toasts.createFailed"),
+        description:
+          error instanceof Error ? error.message : i18n.t("apiKeys.unknownError"),
       });
     },
   });
@@ -76,15 +80,16 @@ export function useRevokeApiKey() {
       queryClient.invalidateQueries({ queryKey: apiKeyKeys.lists() });
 
       toast({
-        title: "API key revoked",
-        description: "The API key has been permanently revoked.",
+        title: i18n.t("apiKeys.toasts.revoked"),
+        description: i18n.t("apiKeys.toasts.revokedDescription"),
       });
     },
     onError: (error) => {
       toast({
         variant: "destructive",
-        title: "Failed to revoke API key",
-        description: error instanceof Error ? error.message : "Unknown error",
+        title: i18n.t("apiKeys.toasts.revokeFailed"),
+        description:
+          error instanceof Error ? error.message : i18n.t("apiKeys.unknownError"),
       });
     },
   });

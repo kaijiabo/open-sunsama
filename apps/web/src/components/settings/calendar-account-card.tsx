@@ -1,3 +1,5 @@
+import { useTranslation } from "react-i18next";
+import type { TFunction } from "i18next";
 import {
   Loader2,
   RefreshCw,
@@ -26,8 +28,8 @@ import { PROVIDER_CONFIG } from "./calendar-provider-icons";
 /**
  * Format a date string for display as "last synced" time
  */
-function formatSyncTime(dateString: string | null): string {
-  if (!dateString) return "Never";
+function formatSyncTime(dateString: string | null, t: TFunction): string {
+  if (!dateString) return t("settings.calendars.sync.never");
   
   const date = new Date(dateString);
   const now = new Date();
@@ -36,10 +38,13 @@ function formatSyncTime(dateString: string | null): string {
   const diffHours = Math.floor(diffMs / 3600000);
   const diffDays = Math.floor(diffMs / 86400000);
 
-  if (diffMins < 1) return "Just now";
-  if (diffMins < 60) return `${diffMins}m ago`;
-  if (diffHours < 24) return `${diffHours}h ago`;
-  if (diffDays < 7) return `${diffDays}d ago`;
+  if (diffMins < 1) return t("settings.calendars.sync.justNow");
+  if (diffMins < 60)
+    return t("settings.calendars.sync.minutesAgo", { minutes: diffMins });
+  if (diffHours < 24)
+    return t("settings.calendars.sync.hoursAgo", { hours: diffHours });
+  if (diffDays < 7)
+    return t("settings.calendars.sync.daysAgo", { days: diffDays });
   
   return date.toLocaleDateString();
 }
@@ -56,11 +61,12 @@ export function SyncStatusBadge({
   lastSyncedAt: string | null;
   syncError: string | null;
 }) {
+  const { t } = useTranslation();
   if (status === "syncing") {
     return (
       <Badge variant="secondary" className="gap-1">
         <Loader2 className="h-3 w-3 animate-spin" />
-        Syncing
+        {t("settings.calendars.sync.syncing")}
       </Badge>
     );
   }
@@ -69,7 +75,7 @@ export function SyncStatusBadge({
     return (
       <Badge variant="destructive" className="gap-1" title={syncError || undefined}>
         <AlertCircle className="h-3 w-3" />
-        Error
+        {t("settings.calendars.sync.error")}
       </Badge>
     );
   }
@@ -77,7 +83,7 @@ export function SyncStatusBadge({
   return (
     <Badge variant="outline" className="gap-1 text-muted-foreground">
       <Clock className="h-3 w-3" />
-      {formatSyncTime(lastSyncedAt)}
+      {formatSyncTime(lastSyncedAt, t)}
     </Badge>
   );
 }
@@ -109,6 +115,7 @@ export function CalendarItem({
   onSetColor: (color: string | null) => void;
   isUpdating: boolean;
 }) {
+  const { t } = useTranslation();
   return (
     <div className="flex items-center justify-between gap-2 py-2">
       <div className="flex min-w-0 flex-1 items-center gap-2.5">
@@ -134,10 +141,13 @@ export function CalendarItem({
         </span>
         {calendar.isReadOnly && (
           <span
-            title="Read-only calendar"
+            title={t("settings.calendars.readOnlyCalendar")}
             className="inline-flex shrink-0 items-center text-muted-foreground/60"
           >
-            <Lock className="h-3.5 w-3.5" aria-label="Read-only" />
+            <Lock
+              className="h-3.5 w-3.5"
+              aria-label={t("settings.calendars.readOnly")}
+            />
           </span>
         )}
       </div>
@@ -159,12 +169,12 @@ export function CalendarItem({
           )}
           title={
             calendar.isReadOnly
-              ? "Read-only calendars can't be a default for new events"
-              : "Set as default for new events"
+              ? t("settings.calendars.readOnlyDefaultHint")
+              : t("settings.calendars.setDefaultEvents")
           }
         >
           {defaultForEvents && <CheckCircle2 className="h-3 w-3" />}
-          Events
+          {t("settings.calendars.events")}
         </button>
         <button
           type="button"
@@ -178,10 +188,10 @@ export function CalendarItem({
             (!calendar.isEnabled || isUpdating || calendar.isReadOnly) &&
               "cursor-not-allowed opacity-50"
           )}
-          title="Set as default for tasks"
+          title={t("settings.calendars.setDefaultTasks")}
         >
           {defaultForTasks && <CheckCircle2 className="h-3 w-3" />}
-          Tasks
+          {t("settings.calendars.tasks")}
         </button>
       </div>
     </div>
@@ -223,6 +233,7 @@ export function AccountCard({
   isSyncing: boolean;
   isUpdatingCalendar: boolean;
 }) {
+  const { t } = useTranslation();
   const config = PROVIDER_CONFIG[account.provider];
   const Icon = config.icon;
 
@@ -269,7 +280,7 @@ export function AccountCard({
             size="sm"
             onClick={onSync}
             disabled={isSyncing || account.syncStatus === "syncing"}
-            title="Sync now"
+            title={t("settings.calendars.syncNow")}
           >
             <RefreshCw
               className={cn("h-4 w-4", isSyncing && "animate-spin")}
@@ -277,7 +288,11 @@ export function AccountCard({
           </Button>
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
-              <Button variant="ghost" size="sm" title="More options">
+              <Button
+                variant="ghost"
+                size="sm"
+                title={t("settings.calendars.moreOptions")}
+              >
                 <MoreVertical className="h-4 w-4" />
               </Button>
             </DropdownMenuTrigger>
@@ -287,14 +302,14 @@ export function AccountCard({
                 disabled={isSyncing || account.syncStatus === "syncing"}
               >
                 <RotateCcw className="mr-2 h-4 w-4" />
-                Reset & re-sync
+                {t("settings.calendars.resetResync")}
               </DropdownMenuItem>
               <DropdownMenuItem
                 onClick={onRemove}
                 className="text-destructive focus:text-destructive"
               >
                 <Trash2 className="mr-2 h-4 w-4" />
-                Disconnect account
+                {t("settings.calendars.disconnectAccount")}
               </DropdownMenuItem>
             </DropdownMenuContent>
           </DropdownMenu>
@@ -308,15 +323,17 @@ export function AccountCard({
           account.syncStatus === "syncing" || isSyncing ? (
             <div className="flex items-center justify-center gap-2 py-4">
               <Loader2 className="h-4 w-4 animate-spin text-muted-foreground" />
-              <span className="text-sm text-muted-foreground">Syncing calendars...</span>
+              <span className="text-sm text-muted-foreground">
+                {t("settings.calendars.syncingCalendars")}
+              </span>
             </div>
           ) : !account.lastSyncedAt ? (
             <p className="py-4 text-center text-sm text-muted-foreground">
-              Click sync to fetch calendars
+              {t("settings.calendars.clickSync")}
             </p>
           ) : (
             <p className="py-4 text-center text-sm text-muted-foreground">
-              No calendars found
+              {t("settings.calendars.noCalendars")}
             </p>
           )
         ) : (

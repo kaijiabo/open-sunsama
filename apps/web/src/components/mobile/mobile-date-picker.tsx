@@ -1,4 +1,5 @@
 import * as React from "react";
+import { useTranslation } from "react-i18next";
 import {
   format,
   addDays,
@@ -15,10 +16,19 @@ import {
 } from "date-fns";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { getDateLocale } from "@/lib/date-locale";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 
 /** Month calendar in a popover, with Today / Tomorrow / Next Mon shortcuts. */
-const WEEKDAYS = ["Su", "Mo", "Tu", "We", "Th", "Fr", "Sa"];
+const WEEKDAY_KEYS = [
+  "mobile.datePicker.su",
+  "mobile.datePicker.mo",
+  "mobile.datePicker.tu",
+  "mobile.datePicker.we",
+  "mobile.datePicker.th",
+  "mobile.datePicker.fr",
+  "mobile.datePicker.sa",
+];
 
 export function MobileDatePicker({
   value,
@@ -29,6 +39,7 @@ export function MobileDatePicker({
   onChange: (date: Date) => void;
   children: React.ReactNode;
 }) {
+  const { t } = useTranslation();
   const [open, setOpen] = React.useState(false);
   const [viewMonth, setViewMonth] = React.useState(() => startOfMonth(value));
 
@@ -73,7 +84,7 @@ export function MobileDatePicker({
                 : "bg-muted hover:bg-muted/80 text-foreground"
             )}
           >
-            Today
+            {t("common.today")}
           </button>
           <button
             onClick={() => {
@@ -82,7 +93,7 @@ export function MobileDatePicker({
             }}
             className="px-3 py-1.5 text-xs font-medium rounded-full bg-muted hover:bg-muted/80 text-foreground transition-colors"
           >
-            Tomorrow
+            {t("common.tomorrow")}
           </button>
           <button
             onClick={() => {
@@ -94,7 +105,7 @@ export function MobileDatePicker({
             }}
             className="px-3 py-1.5 text-xs font-medium rounded-full bg-muted hover:bg-muted/80 text-foreground transition-colors"
           >
-            Next Mon
+            {t("mobile.datePicker.nextMonday")}
           </button>
         </div>
 
@@ -109,7 +120,7 @@ export function MobileDatePicker({
               <ChevronLeft className="h-4 w-4" />
             </button>
             <span className="text-sm font-medium">
-              {format(viewMonth, "MMMM yyyy")}
+              {format(viewMonth, "MMMM yyyy", { locale: getDateLocale() })}
             </span>
             <button
               onClick={() => setViewMonth(addMonths(viewMonth, 1))}
@@ -121,12 +132,12 @@ export function MobileDatePicker({
 
           {/* Weekday headers */}
           <div className="grid grid-cols-7 gap-0.5 mb-1">
-            {WEEKDAYS.map((day) => (
+            {WEEKDAY_KEYS.map((key) => (
               <div
-                key={day}
+                key={key}
                 className="h-8 flex items-center justify-center text-xs text-muted-foreground/60 font-medium"
               >
-                {day}
+                {t(key)}
               </div>
             ))}
           </div>

@@ -1,4 +1,5 @@
 import * as React from "react";
+import { Trans, useTranslation } from "react-i18next";
 import type { IdeaColumn } from "@open-sunsama/types";
 import { Link } from "@tanstack/react-router";
 import { useDroppable, useDndContext } from "@dnd-kit/core";
@@ -19,6 +20,7 @@ import { IdeaCard } from "./idea-card";
 import { AddIdeaModal } from "./add-idea-modal";
 
 export function IdeasPlannerTray() {
+  const { t } = useTranslation();
   const { active } = useDndContext();
   const { data: boards = [] } = useIdeaBoards();
   const [selectedBoard, setBoard] = React.useState(
@@ -39,19 +41,24 @@ export function IdeasPlannerTray() {
     disabled: !column,
   });
   return (
-    <section aria-label="Ideas tray" className="flex h-full min-h-0 flex-col">
+    <section
+      aria-label={t("ideas.planner.trayLabel")}
+      className="flex h-full min-h-0 flex-col"
+    >
       <header className="flex h-12 shrink-0 items-center gap-1 px-3">
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
             <button
-              aria-label="Choose ideas board"
+              aria-label={t("ideas.planner.chooseBoard")}
               className="flex min-w-0 flex-1 items-center gap-2 rounded-md px-1 py-1.5 text-sm font-medium hover:bg-accent"
             >
               <Lightbulb
                 className="h-4 w-4 shrink-0"
                 style={{ color: board?.color }}
               />
-              <span className="truncate">{board?.name ?? "Ideas"}</span>
+              <span className="truncate">
+                {board?.name ?? t("ideas.planner.ideas")}
+              </span>
               <ChevronDown className="h-3 w-3 shrink-0 text-muted-foreground" />
             </button>
           </DropdownMenuTrigger>
@@ -73,8 +80,8 @@ export function IdeasPlannerTray() {
         <Link
           to="/app/ideas"
           search={{ board: board?.id } as never}
-          aria-label="Open ideas board"
-          title="Open ideas board"
+          aria-label={t("ideas.planner.openBoard")}
+          title={t("ideas.planner.openBoard")}
           className="rounded-md p-1.5 text-muted-foreground hover:bg-accent"
         >
           <ArrowUpRight className="h-4 w-4" />
@@ -84,7 +91,7 @@ export function IdeasPlannerTray() {
         <>
           <div
             role="tablist"
-            aria-label="Idea columns"
+            aria-label={t("ideas.planner.columns")}
             className="flex shrink-0 gap-1 overflow-x-auto px-3 pb-2"
           >
             {columns.map((c) => (
@@ -139,7 +146,9 @@ export function IdeasPlannerTray() {
             )}
           >
             {isOver && active?.data.current?.task && (
-              <p className="px-3 pt-2 text-xs text-primary">Save linked idea</p>
+              <p className="px-3 pt-2 text-xs text-primary">
+                {t("ideas.planner.saveLinkedIdea")}
+              </p>
             )}
             <div className="min-h-0 flex-1 overflow-y-auto p-2">
               <SortableContext
@@ -159,7 +168,9 @@ export function IdeasPlannerTray() {
               </SortableContext>
               {!cards.length && (
                 <p className="px-3 py-8 text-center text-xs text-muted-foreground">
-                  Ideas for {column.name.toLowerCase()} go here.
+                  {t("ideas.planner.ideasFor", {
+                    column: column.name.toLowerCase(),
+                  })}
                 </p>
               )}
             </div>
@@ -168,7 +179,7 @@ export function IdeasPlannerTray() {
               className="flex items-center gap-2 rounded-b-xl px-3 py-2.5 text-xs text-muted-foreground hover:text-foreground"
             >
               <Plus className="h-3.5 w-3.5" />
-              Add idea
+              {t("ideas.column.addIdea")}
             </button>
           </div>
           <AddIdeaModal
@@ -181,11 +192,12 @@ export function IdeasPlannerTray() {
         </>
       ) : (
         <div className="p-4 text-sm text-muted-foreground">
-          Create a board in{" "}
-          <Link to="/app/ideas" className="text-primary underline">
-            Ideas
-          </Link>{" "}
-          to collect and plan your next tasks.
+          <Trans
+            i18nKey="ideas.planner.empty"
+            components={{
+              link: <Link to="/app/ideas" className="text-primary underline" />,
+            }}
+          />
         </div>
       )}
     </section>

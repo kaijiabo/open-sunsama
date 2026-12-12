@@ -1,4 +1,5 @@
 import type { TaskPriority } from "@open-sunsama/types";
+import { useTranslation } from "react-i18next";
 import { cn } from "@/lib/utils";
 import {
   Button,
@@ -21,10 +22,11 @@ interface PrioritySelectorProps {
  * Priority selector with label for task forms.
  */
 export function PrioritySelector({ priority, onChange }: PrioritySelectorProps) {
+  const { t } = useTranslation();
   return (
     <div className="space-y-1.5">
       <Label className="text-xs font-medium text-muted-foreground">
-        Priority
+        {t("priority.menu.label")}
       </Label>
       <DropdownMenu>
         <DropdownMenuTrigger asChild>

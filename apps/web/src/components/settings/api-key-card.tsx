@@ -1,4 +1,5 @@
 import { format, formatDistanceToNow } from "date-fns";
+import { useTranslation } from "react-i18next";
 import { Key, MoreVertical, Trash2 } from "lucide-react";
 import {
   Card,
@@ -11,6 +12,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui";
 import { cn } from "@/lib/utils";
+import { getDateLocale } from "@/lib/date-locale";
 import type { ApiKey } from "@open-sunsama/types";
 
 interface ApiKeyCardProps {
@@ -23,16 +25,26 @@ interface ApiKeyCardProps {
  * Shows key name, masked prefix, dates, and status
  */
 export function ApiKeyCard({ apiKey, onRevoke }: ApiKeyCardProps) {
+  const { t } = useTranslation();
   const isExpired = apiKey.expiresAt && new Date(apiKey.expiresAt) < new Date();
   const isActive = !isExpired;
 
   const formatLastUsed = (date: Date | null) => {
-    if (!date) return "Never used";
-    return `Last used ${formatDistanceToNow(new Date(date), { addSuffix: true })}`;
+    if (!date) return t("apiKeys.card.neverUsed");
+    // date-fns says "less than a minute ago"; "just now" reads more naturally.
+    if (Date.now() - new Date(date).getTime() < 60_000) return t("ui.relativeTime.justNow");
+    return t("apiKeys.card.lastUsed", {
+      time: formatDistanceToNow(new Date(date), {
+        addSuffix: true,
+        locale: getDateLocale(),
+      }),
+    });
   };
 
   const formatCreatedDate = (date: Date) => {
-    return format(new Date(date), "MMM d, yyyy");
+    return t("apiKeys.card.created", {
+      date: format(new Date(date), "MMM d, yyyy", { locale: getDateLocale() }),
+    });
   };
 
   return (
@@ -46,9 +58,9 @@ export function ApiKeyCard({ apiKey, onRevoke }: ApiKeyCardProps) {
             <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
               <span className="font-medium">{apiKey.name}</span>
               {isActive ? (
-                <Badge variant="success">Active</Badge>
+                <Badge variant="success">{t("apiKeys.card.active")}</Badge>
               ) : (
-                <Badge variant="warning">Expired</Badge>
+                <Badge variant="warning">{t("apiKeys.card.expired")}</Badge>
               )}
             </div>
             {/* Stack the prefix above the dates so they don't cram onto one
@@ -58,7 +70,7 @@ export function ApiKeyCard({ apiKey, onRevoke }: ApiKeyCardProps) {
                 {apiKey.keyPrefix}...
               </code>
               <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5">
-                <span>Created {formatCreatedDate(apiKey.createdAt)}</span>
+                <span>{formatCreatedDate(apiKey.createdAt)}</span>
                 <span className="text-muted-foreground/40">·</span>
                 <span>{formatLastUsed(apiKey.lastUsedAt)}</span>
               </div>
@@ -81,7 +93,7 @@ export function ApiKeyCard({ apiKey, onRevoke }: ApiKeyCardProps) {
               <DropdownMenuTrigger asChild>
                 <Button variant="ghost" size="icon">
                   <MoreVertical className="h-4 w-4" />
-                  <span className="sr-only">More options</span>
+                  <span className="sr-only">{t("apiKeys.card.moreOptions")}</span>
                 </Button>
               </DropdownMenuTrigger>
               <DropdownMenuContent align="end">
@@ -90,7 +102,7 @@ export function ApiKeyCard({ apiKey, onRevoke }: ApiKeyCardProps) {
                   onClick={() => onRevoke(apiKey)}
                 >
                   <Trash2 className="mr-2 h-4 w-4" />
-                  Revoke Key
+                  {t("apiKeys.card.revoke")}
                 </DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>

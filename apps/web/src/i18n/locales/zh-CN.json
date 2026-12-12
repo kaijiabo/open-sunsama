@@ -1,0 +1,2184 @@
+{
+  "apiKeys": {
+    "activeKeys_one": "活跃密钥（{{count}}）",
+    "activeKeys_other": "活跃密钥（{{count}}）",
+    "card": {
+      "active": "活跃",
+      "created": "创建于 {{date}}",
+      "expired": "已过期",
+      "lastUsed": "最后使用于 {{time}}",
+      "moreOptions": "更多选项",
+      "neverUsed": "从未使用",
+      "revoke": "撤销密钥"
+    },
+    "createFirstKey": "创建第一个密钥",
+    "created": {
+      "copiedDescription": "API 密钥已复制到剪贴板",
+      "copiedTitle": "已复制！",
+      "copy": "复制",
+      "copyFailedDescription": "无法复制到剪贴板",
+      "copyFailedTitle": "复制失败",
+      "copyNow": "立即复制你的 API 密钥",
+      "done": "完成",
+      "notice": "这是你唯一一次看到此密钥。请妥善保存，之后将无法再次获取。",
+      "title": "API 密钥已创建",
+      "yourKey": "你的 API 密钥"
+    },
+    "description": "管理用于外部集成和第三方应用的 API 密钥",
+    "emptyDescription": "你还没有创建任何 API 密钥。创建一个以集成外部应用。",
+    "emptyTitle": "暂无 API 密钥",
+    "form": {
+      "cancel": "取消",
+      "description": "创建新的 API 密钥，以便从外部应用访问 Open Sunsama",
+      "expirationHint": "留空表示永不过期",
+      "expirationLabel": "过期日期（可选）",
+      "nameHint": "用于识别此密钥的描述性名称",
+      "nameLabel": "密钥名称 *",
+      "namePlaceholder": "例如：我的集成",
+      "nameRequired": "名称为必填项",
+      "permissions": "权限",
+      "submit": "创建密钥",
+      "title": "创建 API 密钥"
+    },
+    "generateNewKey": "生成新密钥",
+    "loadFailed": "加载 API 密钥失败：{{error}}",
+    "revoke": {
+      "cancel": "取消",
+      "cannotUndo": "此操作无法撤销",
+      "confirm": "撤销密钥",
+      "description": "确定要撤销此 API 密钥吗？所有使用此密钥的应用或服务将立即失去访问权限。",
+      "title": "撤销 API 密钥",
+      "warningBody": "密钥一旦撤销便无法重新激活。你需要创建新密钥，并更新所有使用此密钥的应用。",
+      "warningTitle": "警告：此操作不可恢复"
+    },
+    "scopes": {
+      "calendarRead": "日历读取",
+      "calendarReadDescription": "查看已连接日历中的事件",
+      "ideasRead": "想法读取",
+      "ideasReadDescription": "查看想法板、列、卡片和清单",
+      "ideasWrite": "想法写入",
+      "ideasWriteDescription": "创建、更新和删除想法",
+      "tasksRead": "任务读取",
+      "tasksReadDescription": "查看任务",
+      "tasksWrite": "任务写入",
+      "tasksWriteDescription": "创建、更新、删除任务",
+      "timeBlocksRead": "时间块读取",
+      "timeBlocksReadDescription": "查看时间块",
+      "timeBlocksWrite": "时间块写入",
+      "timeBlocksWriteDescription": "创建、更新、删除时间块"
+    },
+    "securityBody": "API 密钥可访问你的 Open Sunsama 数据。请妥善保管，切勿公开分享。密钥仅在创建时显示一次，请安全保存。已撤销的密钥无法恢复。",
+    "securityTitle": "API 密钥安全",
+    "title": "API 密钥",
+    "toasts": {
+      "createFailed": "创建 API 密钥失败",
+      "created": "API 密钥已创建",
+      "createdDescription": "“{{name}}”已创建。请务必立即复制！",
+      "revokeFailed": "撤销 API 密钥失败",
+      "revoked": "API 密钥已撤销",
+      "revokedDescription": "该 API 密钥已被永久撤销。"
+    },
+    "unknownError": "未知错误"
+  },
+  "auth": {
+    "backToLogin": "返回登录",
+    "fields": {
+      "confirmPassword": "确认密码",
+      "confirmPasswordTitle": "确认密码",
+      "email": "邮箱",
+      "name": "姓名",
+      "newPassword": "新密码",
+      "password": "密码"
+    },
+    "forgot": {
+      "description": "输入你的邮箱地址，我们会向你发送重置链接",
+      "sentDescription": "如果 <strong>{{email}}</strong> 对应的账号存在，我们已发送密码重置链接。",
+      "sentTitle": "查看你的邮箱",
+      "spam": "没有收到邮件？请检查垃圾邮件文件夹，或重试。",
+      "submit": "发送重置链接",
+      "title": "忘记密码？",
+      "tryAnother": "尝试其他邮箱"
+    },
+    "forgotPassword": "忘记密码？",
+    "login": {
+      "description": "输入邮箱和密码",
+      "descriptionPasskey": "使用密码或通行密钥继续",
+      "failed": "登录失败",
+      "invalidCredentials": "凭据无效",
+      "noAccount": "还没有账号？",
+      "passkeyFailed": "通行密钥登录失败",
+      "passkeySubmit": "使用通行密钥登录",
+      "passwordPlaceholder": "输入密码",
+      "signUp": "注册",
+      "submit": "登录",
+      "title": "登录"
+    },
+    "oauth": {
+      "access": {
+        "edit": "编辑",
+        "view": "查看",
+        "viewEdit": "查看和编辑"
+      },
+      "accessTitle": "{{client}} 请求访问你的 Open Sunsama 账号",
+      "allowAccess": "允许访问",
+      "cantConnect": "无法连接此应用",
+      "createAccount": "创建账号",
+      "howToConnect": "如何连接 AI 助手",
+      "invalidLink": "此授权链接无效。",
+      "isAsking": "它正在请求：",
+      "nothingToAuthorize": "没有需要授权的请求",
+      "nothingToAuthorizeDescription": "请从 Claude、ChatGPT 或你的 AI 助手中发起连接，系统会将你带到此处。",
+      "permissions": {
+        "calendarBlocks": "日历时间块",
+        "ideas": "灵感看板、列、卡片和清单",
+        "meetings": "来自已连接日历的会议",
+        "profile": "个人资料（姓名、邮箱、时区）",
+        "tasks": "任务和子任务"
+      },
+      "redirectNotice": "完成后将返回 <span>{{host}}</span>。你可以随时在设置 → MCP 中断开连接。",
+      "seoDescription": "允许 AI 助手连接你的 Open Sunsama 账号。",
+      "seoTitle": "授权访问",
+      "signInToContinue": "登录以继续",
+      "signedInAs": "已登录为 <span>{{email}}</span>",
+      "switchAccount": "切换账号",
+      "tryAgain": "出现问题，请重新尝试连接。",
+      "verifiedApp": "来自 {{domain}} 的已验证应用",
+      "wentWrong": "出现问题。",
+      "willBeAble": "它将能够："
+    },
+    "passwordRequirements": {
+      "lowercase": "至少一个小写字母",
+      "minLength": "至少 8 个字符",
+      "number": "至少一个数字",
+      "uppercase": "至少一个大写字母"
+    },
+    "privacy": "隐私政策",
+    "register": {
+      "confirmPlaceholder": "确认密码",
+      "couldNotCreate": "无法创建账号",
+      "description": "输入你的信息以开始使用",
+      "failed": "注册失败",
+      "haveAccount": "已有账号？",
+      "namePlaceholder": "你的姓名",
+      "passwordPlaceholder": "创建密码",
+      "signIn": "登录",
+      "submit": "创建账号",
+      "title": "创建账号"
+    },
+    "reset": {
+      "confirmPlaceholder": "确认新密码",
+      "description": "在下方输入你的新密码",
+      "failed": "密码重置失败。链接可能无效或已过期。",
+      "invalidToken": "重置令牌无效或缺失，请重新申请密码重置链接。",
+      "missingToken": "重置令牌无效或缺失。",
+      "newPasswordPlaceholder": "输入新密码",
+      "passwordsDontMatch": "两次输入的密码不一致",
+      "passwordsMustMatch": "新密码与确认密码必须一致。",
+      "submit": "重置密码",
+      "title": "重置密码"
+    },
+    "resetState": {
+      "continueToLogin": "前往登录",
+      "errorTitle": "重置链接无效",
+      "requestNew": "申请新的重置链接",
+      "successDescription": "你的密码已重置，现在可以登录了。",
+      "successTitle": "密码重置成功"
+    },
+    "terms": "服务条款",
+    "validation": {
+      "confirmNewPasswordRequired": "请确认新密码",
+      "confirmPasswordRequired": "请确认密码",
+      "emailRequired": "请输入邮箱",
+      "invalidEmail": "邮箱格式无效",
+      "lowercase": "密码必须包含至少一个小写字母",
+      "nameMin2": "姓名至少需要 2 个字符",
+      "nameRequired": "请输入姓名",
+      "newPasswordRequired": "请输入新密码",
+      "number": "密码必须包含至少一个数字",
+      "passwordMin6": "密码至少需要 6 个字符",
+      "passwordMin8": "密码至少需要 8 个字符",
+      "passwordRequired": "请输入密码",
+      "passwordsMismatch": "两次输入的密码不一致",
+      "uppercase": "密码必须包含至少一个大写字母"
+    }
+  },
+  "backlog": {
+    "cleanup": {
+      "age": {
+        "days_one": "{{count}} 天",
+        "days_other": "{{count}} 天",
+        "months_one": "{{count}} 个月",
+        "months_other": "{{count}} 个月",
+        "today": "今天",
+        "weeks_one": "{{count}} 周",
+        "weeks_other": "{{count}} 周",
+        "years_one": "{{count}} 年",
+        "years_other": "{{count}} 年"
+      },
+      "bucket": {
+        "0to7d": "最近 7 天",
+        "1to3mo": "1–3 个月",
+        "3to6mo": "3–6 个月",
+        "6mo": "6 个月以上",
+        "8to30d": "8–30 天"
+      },
+      "collapse": "折叠",
+      "confirmDescription": "此操作无法撤销。",
+      "confirmTitle_one": "永久删除 {{count}} 个任务？",
+      "confirmTitle_other": "永久删除 {{count}} 个任务？",
+      "deleteCount": "删除 {{count}} 项",
+      "description_one": "{{count}} 个未排期任务 · 最旧优先",
+      "description_other": "{{count}} 个未排期任务 · 最旧优先",
+      "deselectAll": "取消全选",
+      "emptyDescription": "没有需要检查的未排期任务。",
+      "emptyTitle": "待安排已清空",
+      "expand": "展开",
+      "more": "还有 {{count}} 项",
+      "selectAll": "全选",
+      "selectGroup": "选择 {{label}}",
+      "selected": "已选 {{count}} 项",
+      "title": "清理待安排"
+    }
+  },
+  "board": {
+    "rightPanel": {
+      "backlog": "待安排",
+      "calendar": "日历",
+      "collapse": "折叠右侧面板",
+      "connectCalendar": "连接日历",
+      "expand": "展开右侧面板",
+      "ideas": "灵感",
+      "title": "右侧面板"
+    }
+  },
+  "calendar": {
+    "account": {
+      "browserDescription": "授权后，你的日历会显示在这里。",
+      "browserTitle": "请在浏览器中完成连接",
+      "connectFailed": "连接日历失败",
+      "disconnectFailed": "断开账户失败",
+      "disconnected": "账户已断开",
+      "disconnectedDescription": "该日历账户已被移除。",
+      "icloudConnected": "iCloud 已连接",
+      "icloudConnectedDescription": "你的 iCloud 日历已成功连接。",
+      "icloudFailed": "连接 iCloud 失败",
+      "resetSyncDescription": "正在清除本地事件并从提供商重新获取。",
+      "resetSyncStarted": "已开始重置并重新同步",
+      "syncDescription": "日历同步已启动。",
+      "syncFailed": "启动同步失败",
+      "syncStarted": "同步已开始"
+    },
+    "createEvent": {
+      "title": "添加事件"
+    },
+    "dragOverlay": {
+      "moving": "移动中…",
+      "movingEvent": "正在移动事件…",
+      "resizing": "调整中…",
+      "resizingEvent": "正在调整事件…"
+    },
+    "eventDetail": {
+      "addLocation": "添加地点",
+      "addNotes": "添加备注",
+      "allDay": "全天",
+      "createTaskFromEvent": "从事件创建任务",
+      "deleteDialogDescription": "这也会从你的日历提供商中移除该事件。此操作无法撤销。",
+      "deleteDialogTitle": "删除此事件？",
+      "deleteEvent": "删除事件",
+      "description": "描述",
+      "editEvent": "编辑事件",
+      "endAfterStart": "结束时间必须晚于开始时间",
+      "endAfterStartDescription": "事件的结束时间必须晚于开始时间。",
+      "ends": "结束",
+      "eventDeleted": "事件已删除",
+      "eventTitle": "事件标题",
+      "eventUpdated": "事件已更新",
+      "externalCalendar": "外部日历",
+      "goingPrompt": "参加吗？",
+      "going_one": "{{count}}人参加",
+      "going_other": "{{count}}人参加",
+      "guests_one": "{{count}}位来宾",
+      "guests_other": "{{count}}位来宾",
+      "invalidDate": "日期无效",
+      "invalidDateDescription": "请输入有效的开始和结束日期。",
+      "joinMeeting": "加入会议",
+      "location": "地点",
+      "organizer": "组织者",
+      "readOnlyNote": "此日历为只读——无法在此编辑或删除事件。",
+      "recurringIcloudDescription": "iCloud 不支持单独编辑某一次事件——此处的任何更改都会应用于所有重复事件。如需只编辑一次，请使用 iCloud 日历应用。",
+      "recurringIcloudTitle": "重复事件 · 整个系列",
+      "recurringInstanceDescription": "此处的更改仅应用于这一次事件。如需编辑整个系列，请使用日历提供商。",
+      "recurringInstanceTitle": "重复事件 · 此次",
+      "rsvp": {
+        "accepted": "是",
+        "declined": "否",
+        "tentative": "也许"
+      },
+      "saveChanges": "保存更改",
+      "showAllGuests_one": "显示全部{{count}}位来宾",
+      "showAllGuests_other": "显示全部{{count}}位来宾",
+      "showFewer": "收起",
+      "starts": "开始",
+      "status": {
+        "awaitingReply": "等待回复",
+        "declined": "已拒绝",
+        "going": "参加",
+        "maybe": "也许"
+      },
+      "titleRequired": "需要标题",
+      "titleRequiredDescription": "事件必须有标题。",
+      "untitledEvent": "未命名事件",
+      "you": "（你）",
+      "yourAnswer": "你的答复"
+    },
+    "eventForm": {
+      "addLocation": "添加地点",
+      "allDay": "全天",
+      "calendar": "日历",
+      "chooseStartEnd": "选择开始和结束时间",
+      "created": "事件已创建",
+      "end": "结束",
+      "endAfterStart": "结束时间必须晚于开始时间",
+      "eventTitle": "事件标题",
+      "fewerOptions": "收起选项",
+      "location": "地点",
+      "moreOptions": "更多选项",
+      "multiDayNeedsCalendar": "跨多天的事件请选择一个已连接的日历",
+      "pickCalendar": "选择日历",
+      "pickCalendarDescription": "选择要将此事件添加到的日历。",
+      "selectCalendar": "选择日历",
+      "start": "开始"
+    },
+    "externalEvent": {
+      "allDayEvent": "全天事件",
+      "aria": "日历事件：{{title}}，从{{start}}到{{end}}",
+      "calendarFallback": "外部日历",
+      "clickToOpen": "点击在日历中打开",
+      "continuesAcrossDays": "持续多天",
+      "continuesFromEarlier": "从更早时间延续",
+      "continuesTomorrow": "延续到明天",
+      "dragEnd": "拖动以更改结束时间",
+      "dragStart": "拖动以更改开始时间"
+    },
+    "month": {
+      "completedTooltip": "{{title}}（已完成）",
+      "eventCount_one": "{{count}}个事件",
+      "eventCount_other": "{{count}}个事件",
+      "loading": "加载中…",
+      "more_one": "还有{{count}}项",
+      "more_other": "还有{{count}}项"
+    },
+    "multiDay": {
+      "completedItemAria": "已完成：{{title}}，{{time}}",
+      "itemAria": "{{title}}，{{time}}"
+    },
+    "range": {
+      "thisWeek": "本周",
+      "threeDays": "3天"
+    },
+    "readOnly": "只读日历",
+    "rsvp": {
+      "failed": "无法发送你的答复",
+      "tryAgain": "请重试。"
+    },
+    "timeline": {
+      "allDay": "全天",
+      "loading": "加载中…",
+      "newBlock": "新建时间块",
+      "newTimeBlock": "新建时间块"
+    },
+    "toolbar": {
+      "blockCount_one": "{{count}}个时间块",
+      "blockCount_other": "{{count}}个时间块",
+      "calendarView": "日历视图",
+      "nextRange": "下一个时间范围",
+      "previousRange": "上一个时间范围",
+      "today": "今天"
+    },
+    "unknownError": "未知错误",
+    "unscheduled": {
+      "empty": "没有未安排的任务",
+      "emptyHint": "从待安排中把任务拖到这里，或新建任务",
+      "mobileEmpty": "今天没有未安排的任务",
+      "mobileHint": "点击任务查看详情，或拖到时间线",
+      "mobileTitle": "未安排任务",
+      "mobileTrigger": "任务",
+      "taskAria": "任务：{{title}}",
+      "title": "未安排"
+    },
+    "updateFailed": "更新日历失败",
+    "viewMode": {
+      "day": "日",
+      "month": "月",
+      "threeDays": "3天",
+      "week": "周"
+    },
+    "weekday": {
+      "fri": "周五",
+      "mon": "周一",
+      "sat": "周六",
+      "sun": "周日",
+      "thu": "周四",
+      "tue": "周二",
+      "wed": "周三"
+    },
+    "writeBack": {
+      "couldnt": {
+        "create": "无法创建。",
+        "delete": "无法删除。",
+        "update": "无法更新。"
+      },
+      "failed": {
+        "create": "创建事件失败",
+        "delete": "删除事件失败",
+        "update": "更新事件失败"
+      },
+      "outOfSync": "事件未同步",
+      "reconnect": "重新连接日历"
+    }
+  },
+  "commandPalette": {
+    "aiSetup": "AI 配置",
+    "close": "关闭",
+    "commands": "命令",
+    "countOfTotal": "{{shown}} / {{total}}",
+    "createTask": "创建“{{query}}”",
+    "date": {
+      "backlog": "待办",
+      "today": "今天",
+      "tomorrow": "明天"
+    },
+    "items": {
+      "addTask": "添加新任务",
+      "addToCalendar": "添加到日历",
+      "allTasks": "所有任务",
+      "calendar": "日历",
+      "completeTask": "完成任务",
+      "darkMode": "深色模式",
+      "deferNextWeek": "推迟到下周",
+      "deleteTask": "删除任务",
+      "duplicateTask": "复制任务",
+      "importTask": "从链接导入任务",
+      "lightMode": "浅色模式",
+      "mcpSettings": "连接 AI 助手（MCP）",
+      "moveToBacklog": "移至待办",
+      "settings": "设置",
+      "shortcuts": "键盘快捷键",
+      "systemTheme": "跟随系统",
+      "tasks": "任务"
+    },
+    "navigate": "导航",
+    "noResults": "没有与“{{query}}”匹配的任务、灵感或事件",
+    "searchPlaceholder": "搜索任务、灵感、事件，或运行命令…",
+    "sections": {
+      "events": "事件",
+      "ideas": "灵感",
+      "tasks": "任务"
+    },
+    "select": "选择",
+    "suggested": "推荐",
+    "toasts": {
+      "addedToCalendar": "已添加到日历",
+      "movedToBacklog": "已移至待办",
+      "taskCompleted": "任务已完成",
+      "taskDeferred": "任务已推迟",
+      "taskDeleted": "任务已删除",
+      "taskDuplicated": "任务已复制"
+    }
+  },
+  "common": {
+    "add": "添加",
+    "all": "全部",
+    "am": "上午",
+    "back": "返回",
+    "cancel": "取消",
+    "clear": "清除",
+    "close": "关闭",
+    "comingSoon": "即将推出",
+    "confirm": "确认",
+    "copied": "已复制",
+    "copy": "复制",
+    "create": "创建",
+    "delete": "删除",
+    "deleting": "正在删除...",
+    "disabled": "已禁用",
+    "done": "完成",
+    "edit": "编辑",
+    "enabled": "已启用",
+    "learnMore": "了解更多",
+    "less": "收起",
+    "loading": "加载中...",
+    "more": "更多",
+    "next": "下一步",
+    "no": "否",
+    "none": "无",
+    "off": "关",
+    "on": "开",
+    "optional": "可选",
+    "pm": "下午",
+    "previous": "上一步",
+    "remove": "移除",
+    "required": "必填",
+    "retry": "重试",
+    "save": "保存",
+    "saved": "已保存",
+    "saving": "正在保存...",
+    "search": "搜索",
+    "showLess": "收起",
+    "showMore": "显示更多",
+    "somethingWentWrong": "出错了",
+    "today": "今天",
+    "tomorrow": "明天",
+    "update": "更新",
+    "yes": "是",
+    "yesterday": "昨天"
+  },
+  "errors": {
+    "checkingUpdates": "正在检查更新…",
+    "copied": "已复制",
+    "copyDetails": "复制详情",
+    "description": "你的任务已安全保存在服务器上。重新加载即可重试。如果问题反复出现，可重置本地数据：这会清除此设备上的缓存副本，并保持你的登录状态。",
+    "errorDetails": "错误详情",
+    "installLatest": "安装最新版本",
+    "installingUpdate": "正在安装更新…",
+    "recovering": "出了点问题，正在重新加载…",
+    "reload": "重新加载",
+    "report": "报告问题",
+    "reset": "重置本地数据",
+    "signOut": "退出登录",
+    "title": "Open Sunsama 遇到错误",
+    "upToDate": "你已是最新版本",
+    "updateFailed": "更新失败，请重试"
+  },
+  "focus": {
+    "calendarSidebar": {
+      "todaySchedule": "今日日程"
+    },
+    "complete": {
+      "focused": "专注",
+      "hoursUnit": "小时",
+      "minutesUnit": "分钟",
+      "or": "或",
+      "press": "按",
+      "subtitle": "干得漂亮，休息一下吧。",
+      "tasks": "任务",
+      "title": "今天全部完成！",
+      "toReturn": "返回"
+    },
+    "header": {
+      "closeEsc": "关闭（Esc）",
+      "label": "专注",
+      "titlePlaceholder": "任务标题…"
+    },
+    "page": {
+      "backToTasks": "返回任务",
+      "closeFocusMode": "关闭专注模式",
+      "completeTask": "完成任务",
+      "deleteConfirm": "确定要删除此任务吗？",
+      "duplicate": "创建副本",
+      "duplicated": "任务已复制",
+      "markIncomplete": "标记为未完成",
+      "moreActions": "更多操作",
+      "movedToBacklog": "已移到待安排",
+      "movedToNextWeek": "已移到下周",
+      "notFound": "找不到任务",
+      "notesPlaceholder": "备注…",
+      "scheduledFor": "已安排在{{date}}。",
+      "snoozedOneDay": "已推迟一天",
+      "taskTitle": "任务标题"
+    }
+  },
+  "ideas": {
+    "addIdea": {
+      "context": "正在添加到{{column}}",
+      "placeholder": "灵感…",
+      "title": "添加灵感到{{column}}"
+    },
+    "board": {
+      "actions": "看板操作",
+      "clearSearch": "清除看板搜索",
+      "deleteConfirm": "删除“{{name}}”及其所有灵感？",
+      "new": "新建看板",
+      "noMatch": "没有匹配“{{query}}”的看板。",
+      "search": "搜索看板",
+      "searchPlaceholder": "搜索看板…",
+      "title": "看板"
+    },
+    "boardDialog": {
+      "chooseIcon": "选择图标",
+      "createBoard": "创建看板",
+      "description": "将同类灵感归到一起——电影、创业点子、书籍…",
+      "editTitle": "编辑看板",
+      "name": "名称",
+      "namePlaceholder": "例如：想看的电影",
+      "newTitle": "新建看板",
+      "saveChanges": "保存更改"
+    },
+    "boardView": {
+      "addColumn": "添加分组",
+      "columnNamePlaceholder": "分组名称…",
+      "noMatch": "没有匹配“{{query}}”的灵感。"
+    },
+    "card": {
+      "actions": "灵感操作",
+      "addToToday": "添加到今天",
+      "estimatedTime": "预计时长",
+      "moveToColumn": "移动到分组",
+      "nextWeek": "下周",
+      "openTask": "打开任务",
+      "priority": "优先级",
+      "schedule": "安排时间",
+      "sendToBacklog": "移入待安排"
+    },
+    "column": {
+      "actions": "分组操作",
+      "addIdea": "添加灵感",
+      "delete": "删除分组",
+      "dragToReorder": "拖动以重新排序分组",
+      "dropHere": "拖放到这里",
+      "rename": "重命名"
+    },
+    "editDialog": {
+      "estimate": "预估",
+      "notes": "备注",
+      "notesPlaceholder": "添加详情...",
+      "subtasks": "子任务",
+      "title": "编辑灵感",
+      "titlePlaceholder": "灵感标题"
+    },
+    "errors": {
+      "addColumn": "添加分组失败",
+      "addIdea": "添加灵感失败",
+      "createBoard": "创建看板失败",
+      "deleteBoard": "删除看板失败",
+      "deleteColumn": "删除分组失败",
+      "deleteIdea": "删除灵感失败",
+      "promoteIdea": "将灵感转为任务失败",
+      "renameColumn": "重命名分组失败",
+      "reorderBoards": "重新排序看板失败",
+      "reorderColumns": "重新排序分组失败",
+      "reorderIdeas": "重新排序灵感失败",
+      "unknown": "未知错误",
+      "updateBoard": "更新看板失败",
+      "updateIdea": "更新灵感失败"
+    },
+    "iconPicker": {
+      "noMatch": "没有匹配“{{query}}”的图标",
+      "search_one": "搜索 {{count}} 个图标…",
+      "search_other": "搜索 {{count}} 个图标…"
+    },
+    "page": {
+      "createFirstBoard": "创建第一个看板",
+      "emptyDescription": "为每一类想法创建一个看板——创业点子、电影、某天想做的事。",
+      "emptyTitle": "你的灵感看板会出现在这里",
+      "searchIdeas": "搜索灵感…",
+      "switchBoard": "切换看板"
+    },
+    "planner": {
+      "chooseBoard": "选择灵感看板",
+      "columns": "灵感分组",
+      "empty": "在<link>灵感</link>中创建看板，用来收集和规划接下来的任务。",
+      "ideas": "灵感",
+      "ideasFor": "{{column}}的灵感会出现在这里。",
+      "openBoard": "打开灵感看板",
+      "saveLinkedIdea": "保存关联灵感",
+      "trayLabel": "灵感托盘"
+    },
+    "promote": {
+      "addedToBacklog": "已添加到待安排",
+      "addedToToday": "已添加到今天",
+      "nowInPlanner": "“{{title}}”已加入你的计划。",
+      "scheduled": "已安排"
+    },
+    "rail": {
+      "collapse": "收起看板",
+      "expand": "展开看板"
+    },
+    "saveTask": {
+      "errorTitle": "无法保存灵感",
+      "savedDescription": "该灵感已关联到你现有的任务。",
+      "savedTitle": "已保存到灵感"
+    },
+    "undo": {
+      "completeIdea": "完成灵感",
+      "completeSubtask": "完成子任务",
+      "uncompleteIdea": "取消完成灵感",
+      "uncompleteSubtask": "取消完成子任务"
+    }
+  },
+  "integrations": {
+    "alreadyImported": "已导入",
+    "alreadyImportedDescription": "“{{title}}”已在你的待安排中。",
+    "connectFailed": "连接失败",
+    "connectedDescription": "现在可以通过粘贴链接导入任务。",
+    "connectedTitle": "{{label}} 已连接",
+    "disconnectFailed": "断开连接失败",
+    "disconnected": "已断开连接",
+    "disconnectedDescription": "已导入的任务会保留——只是无法再刷新。",
+    "error": {
+      "checkToken": "请检查令牌",
+      "linkNotRecognized": "无法识别链接",
+      "rateLimited": "请求受限",
+      "rateLimitedDescription": "服务提供方正在限流，请稍后再试。",
+      "somethingWentWrong": "出了点问题。",
+      "taskNotFound": "任务未找到",
+      "tokenRejected": "令牌被拒绝"
+    },
+    "goneUpstream": "来源中已不存在",
+    "goneUpstreamDescription": "该任务在来源中已不存在。你的本地副本未受影响。",
+    "importFailed": "导入失败",
+    "importedDescription": "“{{title}}”已在你的待安排中。",
+    "refreshFailed": "刷新失败",
+    "refreshed": "已从来源刷新",
+    "taskImported": "任务已导入"
+  },
+  "kanban": {
+    "addTask": "添加任务",
+    "calendar": {
+      "dragEndTitle": "拖动以更改结束时间",
+      "dragStartTitle": "拖动以更改开始时间",
+      "newBlock": "新建时间块",
+      "newTimeBlock": "新建时间块",
+      "projectedTitle": "{{title}} · 预计 {{time}}",
+      "workdayEnds": "工作日结束",
+      "workdayStarts": "工作日开始"
+    },
+    "sort": {
+      "dateNewest": "日期（最新优先）",
+      "dateOldest": "日期（最早优先）",
+      "manual": "手动",
+      "priorityAsc": "优先级（P3 → P0）",
+      "priorityDesc": "优先级（P0 → P3）"
+    },
+    "subtaskAdd": "子任务",
+    "subtaskAddAria": "添加子任务",
+    "toolbar": {
+      "boardView": "看板",
+      "goToDate": "选择日期",
+      "goToNextDay": "转到下一天",
+      "goToPreviousDay": "转到上一天",
+      "goToToday": "回到今天",
+      "nextDay": "下一天",
+      "previousDay": "上一天",
+      "searchPlaceholder": "搜索任务…",
+      "sortAria": "排序：{{label}}",
+      "view": "视图"
+    }
+  },
+  "languages": {
+    "en": "English",
+    "zh-CN": "简体中文"
+  },
+  "mcp": {
+    "apiKey": {
+      "configLocation": "配置文件位置：",
+      "copyKey": "复制密钥",
+      "description": "适用于本地命令行服务器（<code>npx @open-sunsama/mcp</code>），或不支持 OAuth 登录的客户端。",
+      "generateKey": "生成密钥",
+      "hideKey": "隐藏密钥",
+      "keyLabel": "MCP API 密钥",
+      "newKey": "新密钥",
+      "noKey": "暂无密钥。生成一个以填充下方配置。",
+      "showKey": "显示密钥",
+      "title": "改用 API 密钥"
+    },
+    "clients": {
+      "other": "其他"
+    },
+    "connected": {
+      "connectedAt": "连接于 {{time}}",
+      "description": "你已授权访问账户的 AI 助手。",
+      "disconnect": "断开连接",
+      "empty": "尚未连接任何应用。在上方将连接器 URL 添加到 Claude 或 ChatGPT 即可开始。",
+      "lastUsed": "最后使用于 {{time}}",
+      "title": "已连接的应用"
+    },
+    "connector": {
+      "chatgpt": {
+        "hint": "开发者模式仅在付费 ChatGPT 套餐中提供。工作区管理员可能需要先允许启用。",
+        "openButton": "打开 ChatGPT 插件",
+        "step1": "在 ChatGPT 中打开 <ui>设置 → 安全与登录</ui>，然后启用 <ui>开发者模式</ui>。",
+        "step2": "前往 <ui>插件</ui>，点击 <ui>+</ui>，将其命名为 <ui>Open Sunsama</ui>，并在 <ui>连接</ui> 下粘贴连接器 URL。",
+        "step3": "将认证方式保留为 <ui>OAuth</ui>，勾选 <ui>我了解并希望继续</ui>，点击 <ui>创建</ui>，登录 Open Sunsama，并选择 <ui>允许访问</ui>。"
+      },
+      "claude": {
+        "hint": "适用于 claude.ai、Claude Desktop 和 Claude 移动应用。在 Team 和 Enterprise 套餐中，需先由所有者前往组织设置 → 连接器添加。",
+        "openButton": "打开 Claude 连接器",
+        "step1": "在 Claude 中打开 <ui>设置 → 自定义 → 连接器</ui>，然后点击 <ui>添加</ui>。",
+        "step2": "将其命名为 <ui>Open Sunsama</ui>，将连接器 URL 粘贴为 <ui>MCP 服务器 URL</ui>，然后点击 <ui>继续</ui>。",
+        "step3": "保持检测到的登录设置，点击 <ui>添加</ui>。然后点击 <ui>连接</ui>，登录 Open Sunsama，并选择 <ui>允许访问</ui>。"
+      },
+      "claudeCode": {
+        "runInTerminal": "在终端中运行：",
+        "thenRun": "然后在 Claude Code 中运行 <code>/mcp</code>，选择 <name>open-sunsama</name>，然后选择“认证”。"
+      },
+      "cursor": {
+        "addButton": "添加到 Cursor",
+        "orAdd": "或将其添加到 <code>~/.cursor/mcp.json</code>，然后在 Cursor 设置 → MCP 中点击 open-sunsama 旁边的 <ui>连接</ui>："
+      },
+      "description": "将 Open Sunsama 添加到 Claude、ChatGPT、Cursor 及其他 MCP 客户端。你只需登录一次并批准访问，无需粘贴 API 密钥。",
+      "other": {
+        "apiKeyHint": "客户端不支持 OAuth？请改用下方的 API 密钥。",
+        "intro": "任何支持 OAuth 远程服务器的 MCP 客户端都可以连接：将连接器 URL 添加为 Streamable HTTP 服务器，它就会把你引导到这里登录。",
+        "windsurf": "Windsurf：在 <path>~/.codeium/windsurf/mcp_config.json</path> 的 <server>mcpServers</server> 下添加 <config>{{config}}</config>。"
+      },
+      "title": "连接 AI 助手",
+      "urlLabel": "连接器 URL",
+      "vscode": {
+        "addButton": "添加到 VS Code",
+        "orAdd": "或将其添加到 <code>.vscode/mcp.json</code>。服务器首次启动时，VS Code 会打开登录页面："
+      }
+    },
+    "copied": "已复制",
+    "copy": "复制",
+    "disconnectFailed": "断开连接失败",
+    "disconnectFailedDescription": "请重试。",
+    "disconnected": "已断开连接",
+    "disconnectedDescription": "该应用将无法再访问你的账户。",
+    "keyClients": {
+      "cursorPath": "~/.cursor/mcp.json 或 Cursor 设置 → MCP",
+      "remote": "远程 + 请求头",
+      "remotePath": "任何允许设置请求头的客户端"
+    },
+    "relative": {
+      "daysAgo": "{{days}} 天前",
+      "hoursAgo": "{{hours}} 小时前",
+      "justNow": "刚刚",
+      "minutesAgo": "{{minutes}} 分钟前",
+      "never": "从未"
+    }
+  },
+  "mobile": {
+    "backlog": {
+      "addTask": "添加任务",
+      "adding": "正在添加…",
+      "allCaughtUp": "全部完成！",
+      "dragHint": "长按并拖动任务即可安排时间",
+      "empty": "待办中没有任务",
+      "placeholder": "需要完成什么？",
+      "submit": "添加任务",
+      "taskCount_one": "{{count}} 个任务",
+      "taskCount_other": "{{count}} 个任务",
+      "title": "待办"
+    },
+    "calendar": {
+      "addEvent": "添加事件",
+      "day": "日",
+      "newBlock": "新时间块",
+      "nextDay": "后一天",
+      "nextPeriod": "下一时段",
+      "openUnscheduled": "打开未安排的任务",
+      "previousDay": "前一天",
+      "threeDays": "3 天",
+      "week": "周"
+    },
+    "datePicker": {
+      "fr": "五",
+      "mo": "一",
+      "nextMonday": "下周一",
+      "sa": "六",
+      "su": "日",
+      "th": "四",
+      "tu": "二",
+      "we": "三"
+    },
+    "more": {
+      "account": "账户",
+      "addToHome": "添加到主屏幕",
+      "search": "搜索任务、灵感、事件",
+      "taskDefaults": "任务默认值",
+      "work": "工作"
+    },
+    "tasks": {
+      "addTask": "添加任务",
+      "addTaskOn": "在 {{date}} 添加任务",
+      "backlogEmptyHint": "没有日期的任务会显示在这里",
+      "dayAriaWithTasks": "{{date}}，{{total}} 个任务中 {{open}} 个未完成",
+      "emptyHint": "点击 + 按钮添加第一个任务",
+      "noTasksFor": "{{date}} 没有任务",
+      "noTasksToday": "今天没有任务",
+      "openBacklog": "打开待办",
+      "pickDate": "选择日期。当前显示 {{date}}",
+      "searchPlaceholder": "搜索任务…"
+    },
+    "unscheduled": {
+      "allScheduled": "已全部安排！",
+      "empty": "今天没有未安排的任务",
+      "tapHint": "点击任务查看详情",
+      "taskCount_one": "{{count}} 个任务",
+      "taskCount_other": "{{count}} 个任务",
+      "title": "未安排的任务"
+    },
+    "viewControls": {
+      "board": "看板",
+      "list": "列表",
+      "options": "视图选项",
+      "sort": "排序",
+      "sortDateNewest": "日期（最新优先）",
+      "sortDateOldest": "日期（最早优先）",
+      "sortManual": "手动",
+      "sortPriorityAsc": "优先级（P3 → P0）",
+      "sortPriorityDesc": "优先级（P0 → P3）",
+      "view": "视图"
+    }
+  },
+  "navigation": {
+    "board": "看板",
+    "calendar": "日历",
+    "ideas": "灵感",
+    "keyboardShortcuts": "键盘快捷键",
+    "more": "更多",
+    "profile": "个人资料",
+    "routines": "例行任务",
+    "search": "搜索",
+    "settings": "设置",
+    "tasks": "任务"
+  },
+  "priority": {
+    "menu": {
+      "label": "优先级"
+    }
+  },
+  "pwa": {
+    "confirm": {
+      "add": "添加",
+      "install": "安装"
+    },
+    "demo": {
+      "cancel": "取消",
+      "month": "九月",
+      "weekdays": {
+        "fri": "五",
+        "mon": "一",
+        "sat": "六",
+        "sun": "日",
+        "thu": "四",
+        "tue": "二",
+        "wed": "三"
+      }
+    },
+    "guides": {
+      "androidChrome": {
+        "detail1": "地址栏旁边的三点菜单。",
+        "detail2": "部分手机将其称为“安装应用”。",
+        "detail3": "Open Sunsama 会出现在你的主屏幕上。",
+        "text1": "点按右上角的 ⋮",
+        "text2": "点按“添加到主屏幕”",
+        "text3": "点按“安装”"
+      },
+      "androidFirefox": {
+        "detail3": "Open Sunsama 会出现在你的主屏幕上。",
+        "text1": "点按地址栏旁边的 ⋮",
+        "text2": "点按“将应用添加到主屏幕”",
+        "text3": "点按“添加”"
+      },
+      "androidOther": {
+        "detail1": "通常是地址栏旁边的 ⋮ 或 ≡。",
+        "detail2": "或“安装应用”。",
+        "detail3": "Open Sunsama 会出现在你的主屏幕上。",
+        "text1": "打开浏览器菜单",
+        "text2": "点按“添加到主屏幕”",
+        "text3": "确认"
+      },
+      "androidSamsung": {
+        "detail3": "Open Sunsama 会出现在你的主屏幕上。",
+        "text1": "点按底部栏中的 ≡",
+        "text2": "点按“将页面添加到”→“主屏幕”",
+        "text3": "点按“添加”"
+      },
+      "iosChrome": {
+        "detail1": "右上角带箭头的方形图标。",
+        "detail2": "如果没看到，请向下滚动列表。",
+        "detail3": "Open Sunsama 会出现在你的主屏幕上。",
+        "text1": "点按地址栏中的“分享”",
+        "text2": "点按“添加到主屏幕”",
+        "text3": "点按“添加”"
+      },
+      "iosOther": {
+        "detail1": "或在 Safari 中打开此页面。",
+        "detail3": "Open Sunsama 会出现在你的主屏幕上。",
+        "text1": "在浏览器中点按“分享”",
+        "text2": "点按“添加到主屏幕”",
+        "text3": "点按“添加”"
+      },
+      "iosSafari": {
+        "detail1": "然后点按“分享”。在较旧的 iPhone 上，直接点按“分享”按钮。",
+        "detail2": "如果没看到，请向下滚动列表。",
+        "detail3": "Open Sunsama 会出现在你的主屏幕上。",
+        "text1": "点按 Safari 工具栏中的 ···",
+        "text2": "点按“添加到主屏幕”",
+        "text3": "点按“添加”"
+      }
+    },
+    "installSheet": {
+      "gotIt": "知道了",
+      "install": "安装应用",
+      "notNow": "暂不",
+      "subtitle": "像应用一样全屏打开，从日常安排一键进入。",
+      "title": "将 Open Sunsama 添加到主屏幕"
+    },
+    "menu": {
+      "addAppToHomeScreen": "将应用添加到主屏幕",
+      "addPageTo": "将页面添加到",
+      "addToFavorites": "添加到个人收藏",
+      "addToHomeScreen": "添加到主屏幕",
+      "addToHomeScreenLower": "添加到主屏幕",
+      "bookmarks": "书签",
+      "copy": "复制",
+      "findOnPage": "在页面上查找",
+      "history": "历史记录",
+      "installApp": "安装应用",
+      "newTab": "新建标签页",
+      "settings": "设置"
+    }
+  },
+  "routines": {
+    "anyTime": "任意时间",
+    "at": "于 {{time}}",
+    "atApprox": "约 {{time}}",
+    "description": "管理你的重复任务",
+    "dialog": {
+      "cancel": "取消",
+      "deleteDescription": "“{{title}}”将停止重复，所有未完成的实例都将被删除。",
+      "deleteTitle": "停止并删除？",
+      "stopDescription": "“{{title}}”将停止重复。现有实例将保留。",
+      "stopTitle": "停止重复？"
+    },
+    "emptyDescription": "右键点击任意任务并选择“重复…”即可创建重复任务。",
+    "emptyTitle": "暂无例行任务",
+    "instances": "实例",
+    "searchPlaceholder": "搜索例行任务…",
+    "settingsDescription": "管理你的重复任务。右键点击任意任务并选择“重复…”即可创建例行任务。",
+    "started": "开始",
+    "stopAndDelete": "停止并删除",
+    "stopRepeating": "停止重复",
+    "title": "例行任务"
+  },
+  "settings": {
+    "appearance": {
+      "accentColor": "强调色",
+      "description": "自定义工作区的外观和风格",
+      "font": "字体",
+      "language": "语言",
+      "languageDescription": "选择应用使用的语言",
+      "theme": "主题",
+      "themeDark": "深色",
+      "themeLight": "浅色",
+      "themeSystem": "跟随系统",
+      "title": "外观"
+    },
+    "fonts": {
+      "geist": {
+        "description": "现代 Vercel 字体",
+        "name": "Geist"
+      },
+      "inter": {
+        "description": "简洁易读",
+        "name": "Inter"
+      },
+      "jetbrains": {
+        "description": "开发者等宽字体",
+        "name": "JetBrains Mono"
+      },
+      "system": {
+        "description": "系统原生字体",
+        "name": "系统"
+      }
+    },
+    "tabs": {
+      "api": "API 密钥",
+      "appearance": "外观",
+      "calendars": "日历",
+      "desktop": "桌面应用",
+      "integrations": "集成",
+      "mcp": "MCP",
+      "notifications": "通知",
+      "profile": "个人资料",
+      "routines": "例行任务",
+      "security": "安全",
+      "tasks": "任务"
+    },
+    "themes": {
+      "amber": {
+        "description": "金色的温暖",
+        "name": "琥珀"
+      },
+      "default": {
+        "description": "经典中性主题",
+        "name": "默认"
+      },
+      "forest": {
+        "description": "自然的绿色调",
+        "name": "森林"
+      },
+      "lavender": {
+        "description": "柔和的紫色调",
+        "name": "薰衣草"
+      },
+      "ocean": {
+        "description": "深邃的蓝色海水",
+        "name": "海洋"
+      },
+      "rose": {
+        "description": "优雅的粉色调",
+        "name": "玫瑰"
+      },
+      "slate": {
+        "description": "专业的冷灰色",
+        "name": "石板"
+      },
+      "sunset": {
+        "description": "温暖的橙色余晖",
+        "name": "日落"
+      }
+    },
+    "calendars": {
+      "addGoogle": "添加 Google 日历",
+      "addICloud": "添加 iCloud / CalDAV",
+      "addOutlook": "添加 Outlook",
+      "changeColor": "更改日历颜色",
+      "clearColor": "清除颜色",
+      "clickSync": "点击同步以获取日历",
+      "colors": {
+        "banana": "香蕉黄",
+        "basil": "罗勒绿",
+        "birch": "桦木色",
+        "blueberry": "蓝莓蓝",
+        "cobalt": "钴蓝",
+        "eucalyptus": "桉树绿",
+        "flamingo": "火烈鸟粉",
+        "grape": "葡萄紫",
+        "graphite": "石墨灰",
+        "lavender": "薰衣草紫",
+        "peacock": "孔雀蓝",
+        "sage": "鼠尾草绿",
+        "tangerine": "橘子橙",
+        "tomato": "番茄红"
+      },
+      "connectedAccounts": "已连接的账户",
+      "disconnectAccount": "断开账户连接",
+      "display": {
+        "actualHidden": "已隐藏实际时间",
+        "actualShown": "已显示实际时间",
+        "declinedHidden": "已隐藏拒绝的事件",
+        "declinedShown": "已显示拒绝的事件",
+        "projectedHidden": "已隐藏预计任务",
+        "projectedShown": "已显示预计任务",
+        "showActualDescription": "根据计时器，在计划时间块旁显示你实际处理任务的时间",
+        "showActualLabel": "在日历上显示实际时间",
+        "showDeclinedDescription": "将你拒绝的会议保留在日历上，以淡化和删除线样式显示",
+        "showDeclinedLabel": "显示已拒绝的事件",
+        "showProjectedDescription": "在看板日历中为尚无时间块的任务绘制虚线块",
+        "showProjectedLabel": "显示预计任务",
+        "title": "日历显示"
+      },
+      "emptyDescription": "连接一个日历账户，即可在任务旁查看事件",
+      "emptyTitle": "未连接任何日历",
+      "events": "事件",
+      "icloud": {
+        "appleHint": "对于 iCloud，请从 Apple 创建 App 专用密码。",
+        "cancel": "取消",
+        "connect": "连接",
+        "description": "使用 App 专用密码连接 iCloud，或连接任意 CalDAV 服务器（Nextcloud、Fastmail 等）",
+        "emailLabel": "Apple ID / CalDAV 邮箱",
+        "emailRequired": "Apple ID 邮箱为必填项",
+        "learnMore": "了解如何创建",
+        "optional": "（可选）",
+        "passwordLabel": "App 专用密码 / CalDAV 密码",
+        "passwordRequired": "App 专用密码为必填项",
+        "title": "连接 iCloud / CalDAV 日历",
+        "urlHint": "iCloud 可留空，或输入你的 CalDAV 服务器 URL（例如 Nextcloud：https://cloud.example.com/remote.php/dav）",
+        "urlLabel": "CalDAV URL"
+      },
+      "integration": {
+        "description": "连接日历，在任务旁查看事件，避免重复预订",
+        "descriptionLoading": "连接日历，在任务旁查看事件",
+        "title": "日历集成"
+      },
+      "loading": "加载中…",
+      "moreOptions": "更多选项",
+      "noCalendars": "未找到日历",
+      "readOnly": "只读",
+      "readOnlyCalendar": "只读日历",
+      "readOnlyDefaultHint": "只读日历不能设为新事件的默认日历",
+      "remove": {
+        "cancel": "取消",
+        "cannotUndo": "此操作无法撤销",
+        "confirm": "移除账户",
+        "description": "确定要断开此日历账户吗？所有已同步的事件都将从 Open Sunsama 中移除。",
+        "title": "移除日历账户"
+      },
+      "resetResync": "重置并重新同步",
+      "setDefaultEvents": "设为新事件的默认日历",
+      "setDefaultTasks": "设为任务的默认日历",
+      "sync": {
+        "daysAgo": "{{days}} 天前",
+        "error": "错误",
+        "hoursAgo": "{{hours}} 小时前",
+        "justNow": "刚刚",
+        "minutesAgo": "{{minutes}} 分钟前",
+        "never": "从未",
+        "syncing": "同步中"
+      },
+      "syncNow": "立即同步",
+      "syncingCalendars": "正在同步日历…",
+      "tasks": "任务",
+      "workingHours": {
+        "description": "设置用于自动排期的工作时间。任务会尽可能安排在这些时段内。",
+        "endAfterStart": "结束时间必须晚于开始时间",
+        "endTime": "结束时间",
+        "startBeforeEnd": "开始时间必须早于结束时间",
+        "startTime": "开始时间",
+        "title": "工作时间",
+        "to": "至",
+        "updated": "工作时间已更新"
+      }
+    },
+    "desktop": {
+      "allPlatforms": "所有平台",
+      "comingSoon": "即将推出",
+      "description": "下载原生桌面应用，获得更快的体验",
+      "download": "下载",
+      "features": {
+        "globalHotkeysDescription": "随时随地快速记录",
+        "globalHotkeysTitle": "全局快捷键",
+        "nativeNotificationsDescription": "不错过任何提醒",
+        "nativeNotificationsTitle": "原生通知",
+        "offlineSupportDescription": "无需联网也能工作",
+        "offlineSupportTitle": "离线支持",
+        "systemTrayDescription": "始终可访问",
+        "systemTrayTitle": "系统托盘"
+      },
+      "platforms": {
+        "appleSilicon": "M1/M2/M3/M4",
+        "intel": "Intel 芯片 Mac",
+        "linux": "AppImage",
+        "windows": "Windows 10+"
+      },
+      "recommended": "推荐用于你的系统",
+      "title": "桌面应用",
+      "viewAllReleases": "查看所有版本与更新日志"
+    },
+    "integrations": {
+      "connect": {
+        "cancel": "取消",
+        "connect": "连接",
+        "fieldRequired": "{{field}} 为必填项",
+        "findCredentials": "在哪里找到这些信息？",
+        "title": "连接 {{name}}"
+      },
+      "connected": "已连接",
+      "description": "连接工具后，粘贴任务链接即可逐个导入：按 <kbd>⌘K</kbd> 并选择 <command>从链接导入任务</command>，或使用下方按钮。不会自动同步，也不会写回数据。",
+      "disconnect": "断开连接",
+      "disconnectConfirm": "断开 {{label}}？已导入的任务会保留，只是无法再刷新。",
+      "emptyAvailable": "暂无可用的任务来源。",
+      "emptyConnected": "尚未连接任何任务来源。",
+      "importTask": "导入任务",
+      "providers": {
+        "todoistBlurb": "一次将一个任务导入到待安排。不会向 Todoist 写回任何数据。"
+      },
+      "title": "任务来源"
+    },
+    "notifications": {
+      "browser": {
+        "blockedHint": "通知已在浏览器设置中被阻止",
+        "description": "在浏览器中接收通知",
+        "title": "浏览器通知",
+        "unsupportedHint": "你的浏览器不支持通知"
+      },
+      "configure": "配置",
+      "description": "配置你接收通知的方式",
+      "dialog": {
+        "cancel": "取消",
+        "saveChanges": "保存更改"
+      },
+      "email": {
+        "description": "接收每日摘要邮件",
+        "title": "邮件通知"
+      },
+      "emailDialog": {
+        "dailySummary": "每日摘要",
+        "dailySummaryDescription": "接收任务与日程的每日摘要",
+        "description": "配置你希望接收哪些邮件通知。",
+        "enableDescription": "通过邮件接收重要更新",
+        "enableLabel": "启用邮件通知",
+        "enablePrompt": "启用邮件通知以配置更多选项。",
+        "title": "邮件通知"
+      },
+      "launchAtLogin": "登录时启动",
+      "launchAtLoginDescription": "启动 Open Sunsama 时最小化到系统托盘",
+      "loadFailed": "加载通知偏好失败",
+      "push": {
+        "disableFailed": "禁用推送通知失败",
+        "disabledDescription": "推送通知已关闭。",
+        "disabledTitle": "推送通知已禁用",
+        "enableFailed": "启用推送通知失败",
+        "enabledDescription": "你将收到任务提醒的推送通知。",
+        "enabledTitle": "推送通知已启用",
+        "notConfigured": "服务器未配置推送通知",
+        "notSupported": "此浏览器不支持推送通知",
+        "permissionDenied": "通知权限被拒绝",
+        "saveFailed": "无法在服务器上保存订阅",
+        "serviceWorkerFailed": "注册 Service Worker 失败",
+        "updateFailed": "更新推送通知失败"
+      },
+      "reminderTiming": {
+        "fifteenMinutes": "提前 15 分钟",
+        "fiveMinutes": "提前 5 分钟",
+        "oneHour": "提前 1 小时",
+        "thirtyMinutes": "提前 30 分钟",
+        "twoHours": "提前 2 小时"
+      },
+      "status": {
+        "dailySummary": "每日摘要",
+        "disabled": "已禁用",
+        "enabled": "已启用",
+        "minutesBefore_one": "提前 {{count}} 分钟",
+        "minutesBefore_other": "提前 {{count}} 分钟",
+        "oneHourBefore": "提前 1 小时",
+        "twoHoursBefore": "提前 2 小时"
+      },
+      "statusLabel": "状态：{{status}}",
+      "taskReminderDialog": {
+        "description": "配置你希望何时收到即将开始的任务提醒。",
+        "enableDescription": "在计划任务开始前接收通知",
+        "enableLabel": "启用任务提醒",
+        "reminderTiming": "提醒时间",
+        "selectTiming": "选择时间",
+        "timingHint": "在计划任务开始前多久发送提醒",
+        "title": "任务提醒"
+      },
+      "taskReminders": {
+        "description": "在计划任务开始前收到通知",
+        "title": "任务提醒"
+      },
+      "title": "通知",
+      "toasts": {
+        "browserDisabledDescription": "你将不再收到浏览器通知。",
+        "browserDisabledTitle": "浏览器通知已禁用",
+        "browserEnabledDescription": "你现在将收到浏览器通知。",
+        "browserEnabledTitle": "浏览器通知已启用",
+        "emailUpdatedDescription": "你的邮件通知设置已保存。",
+        "emailUpdatedTitle": "邮件通知已更新",
+        "launchDisabledDescription": "登录后 Open Sunsama 将不再自动启动。",
+        "launchDisabledTitle": "已禁用登录时启动",
+        "launchEnabledDescription": "登录后 Open Sunsama 将以最小化方式启动。",
+        "launchEnabledTitle": "已启用登录时启动",
+        "launchFailedDescription": "请重试。",
+        "launchFailedTitle": "无法更新启动设置",
+        "notSupportedDescription": "此浏览器不支持浏览器通知。",
+        "notSupportedTitle": "不支持",
+        "permissionDeniedDescription": "请在浏览器设置中启用通知。",
+        "permissionDeniedTitle": "权限被拒绝",
+        "taskRemindersUpdatedDescription": "你的任务提醒设置已保存。",
+        "taskRemindersUpdatedTitle": "任务提醒已更新"
+      },
+      "unknownError": "未知错误",
+      "updatePreferencesFailed": "更新偏好失败"
+    },
+    "profile": {
+      "avatarHint": "JPG、PNG 或 GIF，最大 2MB。",
+      "changeAvatar": "更换头像",
+      "changeAvatarButton": "更换头像",
+      "description": "更新你的个人信息和偏好",
+      "displayName": "显示名称",
+      "email": "邮箱",
+      "emailHint": "邮箱无法更改",
+      "invalidFileTitle": "文件无效",
+      "nameRequired": "名称为必填项",
+      "noTimezoneFound": "未找到时区。",
+      "saveChanges": "保存更改",
+      "searchTimezonesAriaLabel": "搜索时区",
+      "searchTimezonesPlaceholder": "搜索时区…",
+      "selectTimezone": "选择时区",
+      "timezone": "时区",
+      "timezonesAriaLabel": "时区",
+      "title": "个人资料",
+      "updateFailedFallback": "无法更新个人资料",
+      "updateFailedTitle": "更新失败",
+      "updatedDescription": "你的个人资料已更新。",
+      "updatedTitle": "个人资料已更新",
+      "uploadAvatar": "上传头像",
+      "uploading": "上传中…"
+    },
+    "security": {
+      "addPasskey": "添加通行密钥",
+      "added": "添加于 {{date}}",
+      "changeFailedFallback": "无法更改密码，请检查当前密码。",
+      "changeFailedTitle": "更改密码失败",
+      "changePasswordButton": "更改密码",
+      "changedDescription": "你的密码已更新。",
+      "changedTitle": "密码已更改",
+      "confirmPassword": "确认新密码",
+      "confirmPasswordPlaceholder": "确认新密码",
+      "confirmRequired": "请确认新密码",
+      "currentPassword": "当前密码",
+      "currentPasswordPlaceholder": "输入当前密码",
+      "currentPasswordRequired": "当前密码为必填项",
+      "lastUsed": "最后使用于 {{date}}",
+      "lowercase": "密码必须包含至少一个小写字母",
+      "minLength": "密码至少需要 8 个字符",
+      "mismatchDescription": "新密码与确认密码必须一致。",
+      "mismatchTitle": "密码不一致",
+      "newPassword": "新密码",
+      "newPasswordPlaceholder": "输入新密码",
+      "newPasswordRequired": "新密码为必填项",
+      "noPasskeys": "尚未添加通行密钥。你仍可使用密码登录。",
+      "number": "密码必须包含至少一个数字",
+      "passkeyAdded": "通行密钥已添加",
+      "passkeyAddedDescription": "现在可以使用此通行密钥登录。",
+      "passkeyName": "通行密钥名称",
+      "passkeyNamePlaceholder": "例如：1Password 或个人笔记本",
+      "passkeyRemoved": "通行密钥已移除",
+      "passkeyRequestFailed": "通行密钥请求失败",
+      "passkeyUnsupported": "要添加通行密钥，请在支持的浏览器中通过 HTTPS 或 localhost 打开此账户。",
+      "passkeysDescription": "使用指纹、面容、安全密钥或 1Password 等密码管理器登录。",
+      "passkeysLoadFailed": "无法加载通行密钥。",
+      "passkeysLoading": "正在加载通行密钥…",
+      "passkeysTitle": "通行密钥",
+      "passwordDescription": "更新密码以保护你的账户安全",
+      "passwordTitle": "更改密码",
+      "passwordsDoNotMatch": "两次输入的密码不一致",
+      "remove": "移除",
+      "removePasskey": "移除 {{name}}",
+      "requirements": {
+        "lowercase": "一个小写字母",
+        "minLength": "至少 8 个字符",
+        "number": "一个数字",
+        "uppercase": "一个大写字母"
+      },
+      "retry": "重试",
+      "uppercase": "密码必须包含至少一个大写字母"
+    },
+    "tasks": {
+      "description": "配置任务行为",
+      "homeTab": {
+        "defaultView": "默认首页视图",
+        "description": "选择访问 /app 时默认打开的标签页",
+        "syncHint": "此偏好会同步到你的所有设备。",
+        "title": "首页标签页"
+      },
+      "loadFailed": "加载任务设置失败",
+      "options": {
+        "backlog": "待安排",
+        "board": "看板",
+        "bottom": "底部",
+        "calendar": "日历",
+        "nextDay": "下一天",
+        "tasks": "任务",
+        "top": "顶部"
+      },
+      "rollover": {
+        "description": "配置每日结束时未完成任务的去向",
+        "destination": "顺延目标",
+        "destinationHint": "未完成的任务应去往何处？",
+        "position": "顺延位置",
+        "positionHint": "顺延的任务应出现在列表中的哪个位置？",
+        "title": "任务顺延"
+      },
+      "title": "任务",
+      "toasts": {
+        "destinationUpdatedDescription": "任务现在将顺延至：{{label}}",
+        "destinationUpdatedTitle": "顺延目标已更新",
+        "homeTabUpdatedDescription": "打开 /app 现在会进入{{label}}。",
+        "homeTabUpdatedTitle": "首页标签页已更新",
+        "positionUpdatedDescription": "顺延的任务将出现在列表的{{position}}。",
+        "positionUpdatedTitle": "顺延位置已更新"
+      },
+      "unknownError": "未知错误"
+    }
+  },
+  "shell": {
+    "backlog": {
+      "addTask": "添加任务到待办",
+      "cleanUp": "清理待办",
+      "completed_one": "已完成（{{count}}）",
+      "completed_other": "已完成（{{count}}）",
+      "empty": "没有未安排的任务",
+      "emptyHint": "将卡片拖到此处即可从当天移除",
+      "title": "待办",
+      "truncated": "仅显示前 {{limit}} 个任务，部分任务可能被隐藏。"
+    },
+    "header": {
+      "documentation": "文档",
+      "getDesktopApp": "获取桌面应用",
+      "keyboardShortcutsHint": "键盘快捷键 · ?",
+      "logout": "退出登录",
+      "sendFeedback": "发送反馈"
+    },
+    "theme": "主题",
+    "user": "用户"
+  },
+  "shortcuts": {
+    "categories": {
+      "calendar": "日历",
+      "desktop": "桌面应用",
+      "focus": "专注模式",
+      "general": "通用",
+      "navigation": "导航",
+      "task": "任务操作"
+    },
+    "items": {
+      "addTask": "新建任务",
+      "addToCalendar": "添加到日历（悬停时）",
+      "boardView": "切换到看板视图",
+      "calendarDayView": "切换到日视图",
+      "calendarMonthView": "切换到月视图",
+      "calendarNext": "下一个时段",
+      "calendarPrevious": "上一个时段",
+      "calendarThreeDayView": "切换到 3 天视图",
+      "calendarToday": "跳到今天",
+      "calendarWeekView": "切换到周视图",
+      "completeTask": "完成任务（悬停时）",
+      "deferToNextWeek": "推迟到下周（悬停时）",
+      "deferToTomorrow": "推迟到明天（悬停时）",
+      "deleteTask": "删除任务（悬停时）",
+      "desktopCalendar": "转到日历",
+      "desktopNewTask": "新建任务",
+      "desktopQuickAdd": "从任意应用为今天添加任务",
+      "desktopStartFocus": "从任意应用专注当前任务",
+      "desktopToday": "转到今天",
+      "desktopToggleWindow": "显示或隐藏 Open Sunsama",
+      "duplicate": "复制任务（悬停时）",
+      "editActualTime": "编辑实际时间",
+      "editEstimate": "编辑计划时间（悬停时）",
+      "editPlannedTime": "编辑计划时间",
+      "editPriority": "创建或编辑任务时设置优先级",
+      "focus": "专注任务（悬停时）",
+      "focusToday": "转到今天的日期",
+      "hideSubtasks": "切换隐藏子任务（悬停时）",
+      "moveToBacklog": "移至待办（悬停时）",
+      "moveToBottom": "将任务移到底部",
+      "moveToTop": "将任务移到顶部",
+      "nextDay": "转到后一天",
+      "previousDay": "转到前一天",
+      "redo": "重做上一步操作",
+      "search": "搜索任务",
+      "showShortcuts": "显示键盘快捷键",
+      "todayView": "切换到“今天”视图",
+      "toggleFocusTimer": "开始/暂停计时器",
+      "undo": "撤销上一步操作"
+    },
+    "title": "键盘快捷键",
+    "toasts": {
+      "addedToCalendar": "已添加到日历",
+      "connectionCheck": "请检查网络连接后重试。",
+      "deferredToNextWeek": "已推迟到下周",
+      "deferredToNextWeekDescription": "“{{title}}” → {{date}}",
+      "deferredToTomorrow": "已推迟到明天",
+      "deferredToTomorrowDescription": "“{{title}}”已移至 {{date}}",
+      "focusFailed": "无法启动专注模式",
+      "movedToBacklog": "已移至待办",
+      "movedToBottom": "已移到底部",
+      "movedToTop": "已移到顶部",
+      "nothingPlanned": "今天没有安排",
+      "nothingPlannedDescription": "按 {{quickAdd}} 添加任务，再按 {{focus}} 开始专注。",
+      "subtaskCompleted": "子任务已完成",
+      "subtaskUncompleted": "子任务未完成",
+      "subtasksHidden": "子任务已隐藏",
+      "subtasksShown": "子任务已显示",
+      "taskCompleted": "任务已完成",
+      "taskDuplicated": "任务已复制",
+      "taskUncompleted": "任务未完成"
+    },
+    "toggleHint": "按 <kbd>?</kbd> 切换此菜单"
+  },
+  "subtask": {
+    "deleteAria": "删除子任务：{{title}}",
+    "editAria": "编辑子任务：{{title}}",
+    "error": {
+      "create": "创建子任务失败",
+      "delete": "删除子任务失败",
+      "reorder": "重新排序子任务失败",
+      "update": "更新子任务失败"
+    },
+    "header": "子任务",
+    "listLabel": "子任务",
+    "progressAria": "子任务完成进度",
+    "reorderAria": "重新排序子任务：{{title}}",
+    "undo": {
+      "complete": "完成子任务",
+      "uncomplete": "取消完成子任务"
+    }
+  },
+  "task": {
+    "attachments": {
+      "attachFile": "添加附件",
+      "deleteConfirm": "删除？",
+      "loadFailed": "附件加载失败",
+      "uploading": "上传中…"
+    },
+    "card": {
+      "blockedOnCalendar": "已被日历占用",
+      "completeTask": "完成任务",
+      "editPlannedTime": "编辑计划时长",
+      "markIncomplete": "标记为未完成",
+      "moreSubtasks": "还有 {{count}} 项",
+      "plannedTime": "计划时长",
+      "projectedStart": "预计开始时间，依据当日列表顺序",
+      "setPlannedTime": "设置计划时长"
+    },
+    "composer": {
+      "addSubtasks": "添加子任务",
+      "addingToBottom": "正在添加到底部",
+      "addingToTop": "正在添加到顶部",
+      "addsToBottom": "添加到底部",
+      "addsToTop": "添加到顶部",
+      "hintForSubtasks": "添加子任务",
+      "hintNextSubtask": "下一个子任务",
+      "hintToAdd": "即可添加",
+      "hintToAddDot": "即可添加",
+      "hintTwiceOr": "连按两次或",
+      "placeholder": "任务描述…",
+      "plannedTime": "计划时长",
+      "subtaskAria": "子任务 {{number}}"
+    },
+    "datePicker": {
+      "dateUpdated": "日期已更新",
+      "moveLabel": "移动：",
+      "moveToBacklog": "移至待安排",
+      "moveToNextWeek": "移至下周",
+      "movedToBacklog": "已移至待安排",
+      "movedToNextWeek": "已移至下周",
+      "noDate": "无日期",
+      "placeholder": "2024年1月27日",
+      "removedFromSchedule": "“{{title}}”已从日程中移除。",
+      "scheduledFor": "“{{title}}”已安排在 {{date}}。",
+      "setStartDate": "设置开始日期 @",
+      "snoozeOneDay": "推迟一天",
+      "snoozedOneDay": "已推迟一天",
+      "startDate": "开始日期：",
+      "weekday": {
+        "fri": "五",
+        "mon": "一",
+        "sat": "六",
+        "sun": "日",
+        "thu": "四",
+        "tue": "二",
+        "wed": "三"
+      }
+    },
+    "dayColumn": {
+      "actualVsPlannedTitle": "实际用时与计划时长对比。点击查看计划时长。",
+      "completedCount": "已完成（{{number}}）",
+      "loadFailed": "加载失败",
+      "openTasks": "{{number}} 个未完成任务",
+      "plannedTimeTitle": "计划时长。点击查看实际用时与计划时长对比。"
+    },
+    "detail": {
+      "completed": "已完成",
+      "deleteConfirm": "删除？",
+      "markComplete": "标记为已完成",
+      "markIncomplete": "标记为未完成",
+      "pending": "待处理",
+      "title": "任务详情"
+    },
+    "duration": {
+      "planned": "计划时长"
+    },
+    "error": {
+      "batchDelete": "删除任务失败",
+      "create": "创建任务失败",
+      "createSeries": "创建重复任务失败",
+      "delete": "删除任务失败",
+      "deleteSeriesInstances": "删除实例失败",
+      "move": "移动任务失败",
+      "reorder": "重新排序任务失败",
+      "stopSeries": "停止重复任务失败",
+      "syncSeriesInstances": "同步实例失败",
+      "unknown": "未知错误",
+      "update": "更新任务失败",
+      "updateSeries": "更新重复任务失败"
+    },
+    "fields": {
+      "addNotes": "添加备注…",
+      "estimatedTime": "预计时长",
+      "notes": "备注",
+      "notesPlaceholder": "备注…",
+      "scheduledDate": "计划日期",
+      "title": "标题"
+    },
+    "import": {
+      "connected": "已连接：",
+      "description": "粘贴已连接来源中的链接或 ID。任务会进入待安排，不会写回原来源。",
+      "noSources": "未连接任何来源",
+      "noSourcesDescription": "请在设置 → 集成中连接来源，然后返回此处粘贴链接。",
+      "pasteRequired": "请粘贴任务链接或 ID",
+      "referenceLabel": "任务链接或 ID",
+      "submit": "导入",
+      "title": "导入任务"
+    },
+    "list": {
+      "backlog": "待安排",
+      "empty": "未找到任务",
+      "filter": {
+        "active": "进行中",
+        "all": "全部",
+        "completed": "已完成"
+      },
+      "loadFailed": "任务加载失败",
+      "loadMore": "加载更多任务",
+      "loadingMore": "加载中…",
+      "new": "新建",
+      "overdueLabel": "{{date}} · 已逾期",
+      "search": "搜索所有任务",
+      "searchPlaceholder": "搜索所有任务…",
+      "tasksCount": "{{count}} 个任务",
+      "tryAgain": "请重试"
+    },
+    "menu": {
+      "addToCalendar": "添加到日历",
+      "deferToBacklog": "推迟到待安排",
+      "deferToNextWeek": "推迟到下周",
+      "duplicate": "复制",
+      "focus": "专注",
+      "hideSubtasks": "隐藏子任务",
+      "moveToBottom": "移至底部",
+      "moveToTop": "移至顶部",
+      "priority": "优先级",
+      "remove": "从任务中移除",
+      "repeat": "重复…",
+      "showSubtasks": "显示子任务",
+      "undo": "撤销"
+    },
+    "modal": {
+      "actual": "实际用时",
+      "addTask": "添加任务",
+      "addToBottomAria": "添加到当日底部",
+      "addToTopAria": "添加到当日顶部",
+      "adding": "正在添加…",
+      "backlog": "待安排",
+      "bottom": "底部",
+      "composeTitlePlaceholder": "需要做什么？",
+      "deleteDescription": "确定要删除此任务吗？此操作无法撤销。",
+      "deleteTitle": "删除任务",
+      "duplicated": "任务已复制",
+      "focusMode": "专注模式",
+      "markComplete": "标记为已完成",
+      "moreActions": "更多操作",
+      "movedToBacklogDescription": "“{{title}}”已从日程中移除。",
+      "movedToNextWeekDescription": "“{{title}}”已安排在 {{date}}。",
+      "newTask": "新建任务",
+      "notesPlaceholder": "备注…",
+      "openInFocusMode": "在专注模式中打开",
+      "priorityAria": "优先级：{{priority}} {{description}}",
+      "repeatEllipsis": "重复…",
+      "snoozedOneDayDescription": "“{{title}}”已安排在 {{date}}。",
+      "start": "开始",
+      "startDate": "开始日期",
+      "startTimer": "开始计时",
+      "stop": "停止",
+      "stopTimer": "停止计时",
+      "taskFallback": "任务",
+      "titlePlaceholder": "任务标题",
+      "top": "顶部"
+    },
+    "repeat": {
+      "atRoughly": "大致时间（可选）",
+      "daySeparator": "、",
+      "days": {
+        "everyDay": "每天",
+        "fri": "五",
+        "mon": "一",
+        "sat": "六",
+        "sun": "日",
+        "thu": "四",
+        "tue": "二",
+        "wed": "三",
+        "weekdays": "工作日"
+      },
+      "frequency": {
+        "month1": "每月",
+        "month2": "每隔一个月",
+        "month3": "每 3 个月",
+        "month6": "每 6 个月",
+        "week1": "每周",
+        "week2": "每隔一周",
+        "week3": "每三周",
+        "week4": "每四周",
+        "week6": "每六周"
+      },
+      "onDayLabel": "日期",
+      "onLabel": "于",
+      "onTheLabel": "在",
+      "ordinal": {
+        "first": "第一个",
+        "fourth": "第四个",
+        "last": "最后一个",
+        "second": "第二个",
+        "third": "第三个"
+      },
+      "repeatsLabel": "重复频率",
+      "setupTitle": "设置重复",
+      "summary": {
+        "daily1": "每天",
+        "daily2": "每隔一天",
+        "dailyN": "每 {{frequency}} 天",
+        "monthlyDate1": "每月{{ordinal}}",
+        "monthlyDate2": "每隔一个月于{{ordinal}}",
+        "monthlyDateN": "每 {{frequency}} 个月于{{ordinal}}",
+        "monthlyWeekday1": "每月{{week}}{{day}}",
+        "monthlyWeekday2": "每隔一个月的{{week}}{{day}}",
+        "monthlyWeekdayN": "每 {{frequency}} 个月的{{week}}{{day}}",
+        "ordinalDay": "{{day}}日",
+        "weekdays": "每个工作日",
+        "weekly1": "每周",
+        "weekly1Days": "每周{{days}}",
+        "weekly2": "每隔一周",
+        "weekly2Days": "每隔一周的{{days}}",
+        "weeklyN": "每 {{frequency}} 周",
+        "weeklyNDays": "每 {{frequency}} 周的{{days}}",
+        "yearly1": "每年",
+        "yearly2": "每隔一年",
+        "yearlyN": "每 {{frequency}} 年"
+      },
+      "timePlaceholder12": "例如 9am、2:30pm",
+      "timePlaceholder24": "例如 09:00、14:30",
+      "trigger": "重复",
+      "type": {
+        "daily": "每天",
+        "monthlyDate": "每月指定日期…",
+        "monthlyWeekday": "每月第一个…",
+        "weekdays": "工作日",
+        "weekly": "每周",
+        "yearly": "每年"
+      },
+      "weekday": {
+        "friday": "星期五",
+        "monday": "星期一",
+        "saturday": "星期六",
+        "sunday": "星期日",
+        "thursday": "星期四",
+        "tuesday": "星期二",
+        "wednesday": "星期三"
+      }
+    },
+    "row": {
+      "collapseSubtasks": "折叠子任务",
+      "complete": "完成任务",
+      "editPlannedTime": "编辑计划时长",
+      "expandSubtasks": "展开子任务",
+      "reopen": "重新打开任务",
+      "subtaskComplete": "完成 {{title}}",
+      "subtaskReopen": "重新打开 {{title}}"
+    },
+    "series": {
+      "deleteDescription": "这将停止任务重复，并删除所有未完成实例。已完成实例将保留。",
+      "deleteTitle": "停止并删除？",
+      "instance": "· 第 {{number}} 个实例",
+      "manageRoutines": "管理例行任务",
+      "nextInstance": "下一个实例",
+      "previousInstance": "上一个实例",
+      "repeats": "重复 {{schedule}}",
+      "stopAndDelete": "停止并删除",
+      "stopAndDeleteIncomplete": "停止并删除未完成实例",
+      "stopDescription": "此任务将停止重复。现有实例将保留。",
+      "stopRepeating": "停止重复",
+      "stopTitle": "停止重复？",
+      "updateAll": "更新所有未完成实例"
+    },
+    "source": {
+      "openIn": "在 {{provider}} 中打开",
+      "pullRequest": "拉取请求",
+      "refresh": "从 {{provider}} 拉取最新值",
+      "removed": "已在 {{provider}} 中移除 — 仍要打开"
+    },
+    "time": {
+      "addEstimate": "添加预计时长",
+      "custom": "自定义…",
+      "formats": "格式：30、30m、1h、1.5h、1h30m",
+      "placeholder": "例如 30m、1.5h"
+    },
+    "timeBlocks": {
+      "empty": "此任务没有安排时间块。",
+      "label": "时间块"
+    },
+    "timer": {
+      "startError": "无法启动计时器",
+      "stopError": "无法停止计时器"
+    },
+    "timing": {
+      "deleteAria": "删除子任务：{{title}}",
+      "deleteSubtask": "删除子任务",
+      "fieldTime": "{{label}}",
+      "moreOptionsAria": "{{title}} 的更多选项",
+      "none": "无",
+      "plannedTimeAria": "计划时长：{{duration}}",
+      "set": "设置",
+      "startTimerAria": "启动子任务计时：{{title}}",
+      "stopTimerAria": "停止子任务计时：{{title}}",
+      "subtaskOptions": "子任务选项",
+      "timeForAria": "{{title}} 的{{label}}：{{value}}"
+    },
+    "toast": {
+      "attachmentDeleteFailed": "删除失败",
+      "attachmentDeleteFailedDescription": "无法删除文件",
+      "attachmentDeleted": "文件已删除",
+      "attachmentDeletedDescription": "附件已被删除。",
+      "batchDeletedDescription": "它们已被永久移除。",
+      "batchDeleted_one": "已删除 {{count}} 个任务",
+      "batchDeleted_other": "已删除 {{count}} 个任务",
+      "cannotUndo": "无法撤销",
+      "cannotUndoDescription": "任务删除后无法撤销。",
+      "created": "任务已创建",
+      "createdDescription": "“{{title}}”已创建。",
+      "deferred": "任务已推迟",
+      "deferredDescription": "“{{title}}”已移至 {{date}}。",
+      "deferredToBacklogDescription": "“{{title}}”已移至待安排。",
+      "deleted": "任务已删除",
+      "deletedDescription": "任务已被删除。",
+      "duplicated": "任务已复制",
+      "duplicatedDescription": "已创建“{{title}}”的副本。",
+      "movedToBottom": "任务已移至底部",
+      "movedToBottomDescription": "“{{title}}”已移至列表底部。",
+      "movedToTop": "任务已移至顶部",
+      "movedToTopDescription": "“{{title}}”已移至列表顶部。",
+      "priorityUpdated": "优先级已更新",
+      "priorityUpdatedDescription": "“{{title}}”的优先级已设为 {{priority}}。",
+      "recurringCreated": "重复任务已创建",
+      "recurringCreatedDescription": "“{{title}}”将按 {{recurrence}} 重复",
+      "recurringStopped": "已停止重复",
+      "recurringStoppedDescription": "此任务将不再重复。",
+      "recurringUpdated": "重复任务已更新",
+      "recurringUpdatedDescription": "重复设置已更新。",
+      "removed": "任务已移除",
+      "removedDescription": "“{{title}}”已被移除。",
+      "seriesDeleted": "已停止并删除",
+      "seriesDeletedDescription": "已删除 {{count}} 个未完成实例。",
+      "seriesUpdated": "实例已更新",
+      "seriesUpdatedDescription": "已更新 {{count}} 个未完成实例。",
+      "subtasksHidden": "子任务已隐藏",
+      "subtasksShown": "子任务已显示",
+      "uploadFailed": "上传失败",
+      "uploadFailedDescription": "无法上传文件",
+      "uploaded": "文件已上传",
+      "uploadedDescription": "“{{filename}}”已上传。"
+    },
+    "undo": {
+      "changePriority": "更改优先级",
+      "complete": "完成任务",
+      "create": "创建任务",
+      "delete": "删除任务",
+      "edit": "编辑任务",
+      "move": "移动任务",
+      "reorder": "重新排序任务",
+      "uncomplete": "取消完成任务"
+    },
+    "upload": {
+      "failed": "上传失败",
+      "multipleFailed": "{{count}} 个文件上传失败",
+      "sizeExceeded": "文件大小超过 {{size}}MB 上限",
+      "unsupportedType": "不支持文件类型“{{type}}”"
+    }
+  },
+  "timeBlock": {
+    "aria": {
+      "completed": "已完成的时间块：{{title}}，从{{start}}到{{end}}",
+      "default": "时间块：{{title}}，从{{start}}到{{end}}"
+    },
+    "colors": {
+      "amber": "琥珀色",
+      "blue": "蓝色",
+      "green": "绿色",
+      "indigo": "靛蓝色",
+      "pink": "粉色",
+      "purple": "紫色",
+      "red": "红色",
+      "sky": "天蓝色"
+    },
+    "contextMenu": {
+      "deleted": "时间块已删除",
+      "deletedDescription": "“{{title}}”已从你的日历中移除。",
+      "edit": "编辑",
+      "editBlock": "编辑时间块",
+      "openTask": "打开任务",
+      "taskUnlinked": "任务已取消关联",
+      "unlinkTask": "取消关联任务",
+      "unlinkedDescription": "“{{title}}”已不再关联任何任务。"
+    },
+    "createFailed": "创建时间块失败",
+    "created": "时间块已创建",
+    "createdDescription": "“{{title}}”已安排。",
+    "deleteFailed": "删除时间块失败",
+    "deleted": "时间块已删除",
+    "deletedDescription": "时间块已删除。",
+    "details": {
+      "addNotes": "添加备注",
+      "deleteConfirm": "删除？",
+      "notes": "备注",
+      "subtasks": "子任务",
+      "title": "时间块详情"
+    },
+    "dragEnd": "拖动以更改结束时间",
+    "dragStart": "拖动以更改开始时间",
+    "form": {
+      "durationHoursMinutes": "{{hours}}小时{{minutes}}分钟",
+      "durationHours_one": "{{count}}小时",
+      "durationHours_other": "{{count}}小时",
+      "durationMinutes_one": "{{count}}分钟",
+      "durationMinutes_other": "{{count}}分钟",
+      "titlePlaceholder": "时间块标题"
+    },
+    "resizeFailed": "调整时间块大小失败",
+    "scheduleFailed": "安排任务失败",
+    "scheduled": "任务已安排",
+    "scheduledDescription": "“{{title}}”已添加到你的日历。",
+    "startFailed": "启动时间块失败",
+    "started": "时间块已开始",
+    "startedDescription": "计时器正在运行。",
+    "stopFailed": "停止时间块失败",
+    "stopped": "时间块已停止",
+    "stoppedDescription": "计时器已停止。",
+    "tooltip": {
+      "completed": "{{title}}（已完成）"
+    },
+    "unknownError": "未知错误",
+    "updateFailed": "更新时间块失败"
+  },
+  "timer": {
+    "actual": "实际",
+    "hoursMinutes": "{{hours}}小时{{minutes}}分钟",
+    "hours_one": "{{count}}小时",
+    "hours_other": "{{count}}小时",
+    "minutes_one": "{{count}}分钟",
+    "minutes_other": "{{count}}分钟",
+    "noEstimate": "无预估",
+    "planned": "计划",
+    "start": "开始",
+    "startTimer": "开始计时",
+    "stop": "停止",
+    "stopTimer": "停止计时"
+  },
+  "ui": {
+    "duration": {
+      "compactHours": "{{count}} 小时",
+      "compactHoursMinutes": "{{hours}} 小时 {{minutes}} 分",
+      "compactMinutes": "{{count}} 分",
+      "hoursMinutes": "{{hours}} 小时 {{minutes}} 分",
+      "hours_one": "{{count}} 小时",
+      "hours_other": "{{count}} 小时",
+      "minutes": "{{count}} 分钟"
+    },
+    "durationPresets": {
+      "hour1": "1 小时",
+      "hour1_5": "1.5 小时",
+      "hour2": "2 小时",
+      "hour4": "4 小时",
+      "hour6": "6 小时",
+      "hour8": "8 小时",
+      "min10": "10 分钟",
+      "min15": "15 分钟",
+      "min30": "30 分钟",
+      "min45": "45 分钟",
+      "min5": "5 分钟"
+    },
+    "relativeTime": {
+      "justNow": "刚刚",
+      "lastUsed": "上次使用：{{time}}"
+    },
+    "durationPicker": {
+      "actual": "实际",
+      "clear": "清除",
+      "clearTime": "清除{{label}}",
+      "hint": "输入 45、1:30 或 1.5h",
+      "hours_one": "{{count}} 小时",
+      "hours_other": "{{count}} 小时",
+      "minutes_one": "{{count}} 分钟",
+      "minutes_other": "{{count}} 分钟",
+      "planned": "计划",
+      "saveHint": "{{duration}} · 按 ↵ 保存",
+      "tryFormat": "试试 45、1:30 或 1.5h"
+    },
+    "fileUpload": {
+      "downloadFile": "下载文件",
+      "dropFiles": "将文件拖到此处",
+      "failedImage": "图片加载失败",
+      "failedVideo": "视频加载失败",
+      "file": "文件",
+      "loadingVideo": "正在加载视频…",
+      "pleaseWait": "请稍候…",
+      "preview": "预览 {{filename}}",
+      "previewImage": "预览图片",
+      "removeFile": "移除文件",
+      "removeImage": "移除图片",
+      "removeVideo": "移除视频"
+    },
+    "image": "图片",
+    "lightbox": {
+      "download": "下载",
+      "openInNewTab": "在新标签页打开",
+      "previewUnavailable": "此文件类型不支持预览。",
+      "videoUnsupported": "你的浏览器不支持 video 标签。"
+    },
+    "monthGrid": {
+      "fri": "五",
+      "mon": "一",
+      "nextMonth": "下个月",
+      "previousMonth": "上个月",
+      "sat": "六",
+      "sun": "日",
+      "thu": "四",
+      "tue": "二",
+      "wed": "三"
+    },
+    "notes": {
+      "addNotes": "添加笔记…"
+    },
+    "priority": {
+      "p0": "P0 · 紧急",
+      "p1": "P1 · 高",
+      "p2": "P2 · 普通",
+      "p3": "P3 · 低"
+    },
+    "priorityDescriptions": {
+      "p0": "紧急",
+      "p1": "高",
+      "p2": "普通",
+      "p3": "低"
+    },
+    "richText": {
+      "addDescription": "添加描述…",
+      "attach": "附加",
+      "attachFile": "附加文件",
+      "image": "图片",
+      "insertImage": "插入图片",
+      "invalidFile": "文件无效",
+      "uploading": "正在上传…"
+    },
+    "search": {
+      "clear": "清除搜索",
+      "label": "搜索",
+      "placeholder": "搜索…"
+    },
+    "timePicker": {
+      "time": "时间"
+    }
+  },
+  "update": {
+    "banner": {
+      "available": "版本 {{version}} 可用",
+      "downloading": "正在下载更新...",
+      "downloadingPercent": "正在下载更新... {{percent}}%",
+      "installing": "正在安装更新...",
+      "updateNow": "立即更新"
+    },
+    "menu": {
+      "checkFailed": "无法检查更新",
+      "checkForUpdates": "检查更新",
+      "downloadingRestart": "正在下载更新。准备就绪后应用将重新启动。",
+      "failed": "更新失败",
+      "installing": "正在安装 {{version}}…",
+      "latestVersion": "Open Sunsama {{version}} 已是最新版本。",
+      "onLatestVersion": "你已是最新版本。",
+      "readyToInstall": "Open Sunsama 新版本已准备好安装。",
+      "tryAgainLater": "请稍后重试。",
+      "upToDate": "已是最新版本",
+      "updateNow": "立即更新",
+      "versionAvailable": "版本 {{version}} 可用"
+    }
+  },
+  "workSession": {
+    "worked": "已工作 {{start}} – {{end}}",
+    "workingSince": "从{{time}}开始工作"
+  }
+}

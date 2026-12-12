@@ -1,6 +1,8 @@
 import * as React from "react";
+import { useTranslation } from "react-i18next";
 import { ChevronRight, Check, Minus, Trash2, CheckCircle2 } from "lucide-react";
 import type { Task, TaskPriority } from "@open-sunsama/types";
+import i18n from "@/i18n";
 import { useTasks, useBatchDeleteTasks } from "@/hooks/useTasks";
 import { cn } from "@/lib/utils";
 import {
@@ -22,12 +24,12 @@ const PRIORITY_DOT: Record<TaskPriority, string> = {
 };
 
 /** Age buckets, ordered oldest-first so the stalest pile surfaces at the top. */
-const BUCKETS: Array<{ key: string; label: string; minDays: number }> = [
-  { key: "6mo", label: "6 months +", minDays: 180 },
-  { key: "3-6mo", label: "3–6 months", minDays: 90 },
-  { key: "1-3mo", label: "1–3 months", minDays: 30 },
-  { key: "8-30d", label: "8–30 days", minDays: 8 },
-  { key: "0-7d", label: "Last 7 days", minDays: 0 },
+const BUCKETS: Array<{ key: string; minDays: number }> = [
+  { key: "6mo", minDays: 180 },
+  { key: "3-6mo", minDays: 90 },
+  { key: "1-3mo", minDays: 30 },
+  { key: "8-30d", minDays: 8 },
+  { key: "0-7d", minDays: 0 },
 ];
 
 function ageDays(task: Task): number {
@@ -39,18 +41,18 @@ function ageDays(task: Task): number {
 // Label thresholds mirror the bucket boundaries (days < 30 → days/weeks,
 // 30+ → months) so a row's age reads coherently within its section.
 function ageLabel(days: number): string {
-  if (days <= 0) return "today";
-  if (days < 7) return `${days} day${days === 1 ? "" : "s"}`;
+  if (days <= 0) return i18n.t("backlog.cleanup.age.today");
+  if (days < 7) return i18n.t("backlog.cleanup.age.days", { count: days });
   if (days < 30) {
     const weeks = Math.round(days / 7);
-    return `${weeks} week${weeks === 1 ? "" : "s"}`;
+    return i18n.t("backlog.cleanup.age.weeks", { count: weeks });
   }
   if (days < 365) {
     const months = Math.round(days / 30);
-    return `${months} month${months === 1 ? "" : "s"}`;
+    return i18n.t("backlog.cleanup.age.months", { count: months });
   }
   const years = Math.floor(days / 365);
-  return `${years} year${years === 1 ? "" : "s"}`;
+  return i18n.t("backlog.cleanup.age.years", { count: years });
 }
 
 type CheckState = "off" | "on" | "mixed";
@@ -99,6 +101,7 @@ export function CleanUpBacklogModal({
 }
 
 function CleanUpBacklogBody({ onClose }: { onClose: () => void }) {
+  const { t } = useTranslation();
   // Filter to pending server-side so the `limit` paginates the tasks this
   // modal actually manages — otherwise completed undated tasks could fill the
   // first page and hide/undercount the pending backlog.
@@ -113,6 +116,14 @@ function CleanUpBacklogBody({ onClose }: { onClose: () => void }) {
   // All buckets start expanded; users can collapse any of them manually.
   const [collapsed, setCollapsed] = React.useState<Set<string>>(new Set());
   const [confirmOpen, setConfirmOpen] = React.useState(false);
+
+  const bucketLabels: Record<string, string> = {
+    "6mo": t("backlog.cleanup.bucket.6mo"),
+    "3-6mo": t("backlog.cleanup.bucket.3to6mo"),
+    "1-3mo": t("backlog.cleanup.bucket.1to3mo"),
+    "8-30d": t("backlog.cleanup.bucket.8to30d"),
+    "0-7d": t("backlog.cleanup.bucket.0to7d"),
+  };
 
   // Pending (not completed) backlog tasks grouped into age buckets.
   const groups = React.useMemo(() => {
@@ -223,9 +234,9 @@ function CleanUpBacklogBody({ onClose }: { onClose: () => void }) {
   return (
     <>
       <DialogHeader className="space-y-0.5 px-5 py-4 text-left">
-        <DialogTitle className="text-base">Clean up Backlog</DialogTitle>
+        <DialogTitle className="text-base">{t("backlog.cleanup.title")}</DialogTitle>
         <DialogDescription className="text-xs">
-          {total} undated task{total === 1 ? "" : "s"} · oldest first
+          {t("backlog.cleanup.description", { count: total })}
         </DialogDescription>
       </DialogHeader>
 
@@ -239,7 +250,7 @@ function CleanUpBacklogBody({ onClose }: { onClose: () => void }) {
         >
           <CheckBox state={masterState} />
           <span>
-            {selected.size === 0 ? "Select all" : `${selected.size} selected`}
+            {selected.size === 0 ? t("backlog.cleanup.selectAll") : t("backlog.cleanup.selected", { count: selected.size })}
           </span>
         </button>
         <div className="flex-1" />
@@ -249,7 +260,7 @@ function CleanUpBacklogBody({ onClose }: { onClose: () => void }) {
             onClick={clearAll}
             className="rounded-md px-2 py-1 text-xs font-medium text-muted-foreground hover:bg-accent hover:text-foreground"
           >
-            Deselect all
+            {t("backlog.cleanup.deselectAll")}
           </button>
         )}
       </div>
@@ -270,9 +281,9 @@ function CleanUpBacklogBody({ onClose }: { onClose: () => void }) {
               <div className="mb-3 flex h-10 w-10 items-center justify-center rounded-xl bg-muted">
                 <CheckCircle2 className="h-5 w-5 text-muted-foreground" />
               </div>
-              <p className="text-sm font-medium">Backlog's clean</p>
+              <p className="text-sm font-medium">{t("backlog.cleanup.emptyTitle")}</p>
               <p className="mt-1 text-xs text-muted-foreground">
-                No unscheduled tasks to review.
+                {t("backlog.cleanup.emptyDescription")}
               </p>
             </div>
           ) : (
@@ -291,7 +302,7 @@ function CleanUpBacklogBody({ onClose }: { onClose: () => void }) {
                       type="button"
                       onClick={() => toggleCollapse(group.key)}
                       className="shrink-0 text-muted-foreground"
-                      aria-label={isCollapsed ? "Expand" : "Collapse"}
+                      aria-label={isCollapsed ? t("backlog.cleanup.expand") : t("backlog.cleanup.collapse")}
                     >
                       <ChevronRight
                         className={cn(
@@ -309,7 +320,7 @@ function CleanUpBacklogBody({ onClose }: { onClose: () => void }) {
                           ? "opacity-100"
                           : "opacity-0 group-hover/sec:opacity-100"
                       )}
-                      aria-label={`Select ${group.label}`}
+                      aria-label={t("backlog.cleanup.selectGroup", { label: bucketLabels[group.key] })}
                     >
                       <CheckBox state={bucketState(group)} />
                     </button>
@@ -318,7 +329,7 @@ function CleanUpBacklogBody({ onClose }: { onClose: () => void }) {
                       onClick={() => toggleCollapse(group.key)}
                       className="text-sm font-semibold"
                     >
-                      {group.label}
+                      {bucketLabels[group.key]}
                     </button>
                     <span className="text-xs text-muted-foreground">
                       {group.tasks.length}
@@ -382,7 +393,7 @@ function CleanUpBacklogBody({ onClose }: { onClose: () => void }) {
       <DialogFooter className="flex-row items-center gap-2 border-t px-5 py-3 sm:justify-end">
         <div className="flex-1" />
         <Button variant="outline" onClick={onClose}>
-          Cancel
+          {t("common.cancel")}
         </Button>
         <Button
           variant="destructive"
@@ -390,7 +401,7 @@ function CleanUpBacklogBody({ onClose }: { onClose: () => void }) {
           onClick={() => setConfirmOpen(true)}
         >
           <Trash2 className="mr-1.5 h-4 w-4" />
-          {selected.size === 0 ? "Delete" : `Delete ${selected.size}`}
+          {selected.size === 0 ? t("common.delete") : t("backlog.cleanup.deleteCount", { count: selected.size })}
         </Button>
       </DialogFooter>
 
@@ -399,10 +410,9 @@ function CleanUpBacklogBody({ onClose }: { onClose: () => void }) {
         <DialogContent className="max-w-sm">
           <DialogHeader className="text-left">
             <DialogTitle className="text-base">
-              Delete {selectedTasks.length} task
-              {selectedTasks.length === 1 ? "" : "s"} permanently?
+              {t("backlog.cleanup.confirmTitle", { count: selectedTasks.length })}
             </DialogTitle>
-            <DialogDescription>This can't be undone.</DialogDescription>
+            <DialogDescription>{t("backlog.cleanup.confirmDescription")}</DialogDescription>
           </DialogHeader>
           <div className="max-h-40 divide-y overflow-auto rounded-md border">
             {selectedTasks.slice(0, 4).map((task) => (
@@ -424,16 +434,16 @@ function CleanUpBacklogBody({ onClose }: { onClose: () => void }) {
             ))}
             {selectedTasks.length > 4 && (
               <div className="bg-muted/40 px-3 py-2 text-xs text-muted-foreground">
-                + {selectedTasks.length - 4} more
+                {t("backlog.cleanup.more", { count: selectedTasks.length - 4 })}
               </div>
             )}
           </div>
           <DialogFooter>
             <Button variant="outline" onClick={() => setConfirmOpen(false)}>
-              Cancel
+              {t("common.cancel")}
             </Button>
             <Button variant="destructive" onClick={handleConfirmDelete}>
-              Delete {selectedTasks.length}
+              {t("backlog.cleanup.deleteCount", { count: selectedTasks.length })}
             </Button>
           </DialogFooter>
         </DialogContent>

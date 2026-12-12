@@ -1,4 +1,5 @@
 import * as React from "react";
+import { useTranslation } from "react-i18next";
 import { Copy, Check, AlertTriangle, Key } from "lucide-react";
 import {
   Dialog,
@@ -26,6 +27,7 @@ export function ApiKeyCreatedView({
   createdKey,
   onClose,
 }: ApiKeyCreatedViewProps) {
+  const { t } = useTranslation();
   const [copied, setCopied] = React.useState(false);
 
   const handleCopyKey = async () => {
@@ -33,15 +35,15 @@ export function ApiKeyCreatedView({
       await navigator.clipboard.writeText(createdKey.key);
       setCopied(true);
       toast({
-        title: "Copied!",
-        description: "API key copied to clipboard",
+        title: t("apiKeys.created.copiedTitle"),
+        description: t("apiKeys.created.copiedDescription"),
       });
       setTimeout(() => setCopied(false), 2000);
     } catch {
       toast({
         variant: "destructive",
-        title: "Copy failed",
-        description: "Could not copy to clipboard",
+        title: t("apiKeys.created.copyFailedTitle"),
+        description: t("apiKeys.created.copyFailedDescription"),
       });
     }
   };
@@ -55,7 +57,7 @@ export function ApiKeyCreatedView({
               <Key className="h-5 w-5 text-green-500" />
             </div>
             <div>
-              <DialogTitle>API Key Created</DialogTitle>
+              <DialogTitle>{t("apiKeys.created.title")}</DialogTitle>
               <DialogDescription>
                 {createdKey.apiKey.name}
               </DialogDescription>
@@ -69,18 +71,17 @@ export function ApiKeyCreatedView({
               <AlertTriangle className="mt-0.5 h-4 w-4 text-yellow-500" />
               <div>
                 <p className="text-sm font-medium text-yellow-500">
-                  Copy your API key now
+                  {t("apiKeys.created.copyNow")}
                 </p>
                 <p className="text-xs text-yellow-500/80">
-                  This is the only time you'll see this key. Store it securely - 
-                  you won't be able to retrieve it later.
+                  {t("apiKeys.created.notice")}
                 </p>
               </div>
             </div>
           </div>
 
           <div className="space-y-2">
-            <Label>Your API Key</Label>
+            <Label>{t("apiKeys.created.yourKey")}</Label>
             <div className="flex gap-2">
               <div className="relative flex-1">
                 <Input
@@ -104,14 +105,14 @@ export function ApiKeyCreatedView({
                 ) : (
                   <Copy className="h-4 w-4" />
                 )}
-                <span className="sr-only">Copy</span>
+                <span className="sr-only">{t("apiKeys.created.copy")}</span>
               </Button>
             </div>
           </div>
         </div>
 
         <DialogFooter>
-          <Button onClick={onClose}>Done</Button>
+          <Button onClick={onClose}>{t("apiKeys.created.done")}</Button>
         </DialogFooter>
       </DialogContent>
     </Dialog>

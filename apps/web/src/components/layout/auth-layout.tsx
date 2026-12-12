@@ -1,4 +1,5 @@
 import * as React from "react";
+import { useTranslation } from "react-i18next";
 
 import { cn } from "@/lib/utils";
 import { Link } from "@tanstack/react-router";
@@ -13,6 +14,7 @@ interface AuthLayoutProps {
  * Compact, minimal style matching the app
  */
 export function AuthLayout({ children, className }: AuthLayoutProps) {
+  const { t } = useTranslation();
   return (
     <div className="min-h-screen flex flex-col items-center justify-center bg-background px-4 relative">
       {/* Subtle background */}
@@ -47,11 +49,11 @@ export function AuthLayout({ children, className }: AuthLayoutProps) {
             to="/privacy"
             className="hover:text-foreground transition-colors"
           >
-            Privacy
+            {t("auth.privacy")}
           </Link>
           <span className="text-border">•</span>
           <Link to="/terms" className="hover:text-foreground transition-colors">
-            Terms
+            {t("auth.terms")}
           </Link>
         </div>
       </div>

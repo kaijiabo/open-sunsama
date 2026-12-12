@@ -1,4 +1,5 @@
 import * as React from "react";
+import { useTranslation } from "react-i18next";
 import type { IdeaBoard } from "@open-sunsama/types";
 import {
   Dialog,
@@ -35,6 +36,7 @@ export function BoardDialog({
   board,
   onCreated,
 }: BoardDialogProps) {
+  const { t } = useTranslation();
   const isEdit = !!board;
   const [name, setName] = React.useState("");
   const [icon, setIcon] = React.useState(DEFAULT_ICON);
@@ -82,20 +84,26 @@ export function BoardDialog({
       <DialogContent className="max-w-sm">
         <form onSubmit={submit}>
           <DialogHeader>
-            <DialogTitle>{isEdit ? "Edit board" : "New board"}</DialogTitle>
+            <DialogTitle>
+              {isEdit
+                ? t("ideas.boardDialog.editTitle")
+                : t("ideas.boardDialog.newTitle")}
+            </DialogTitle>
             <DialogDescription>
-              Group a kind of idea — movies, startup ideas, books…
+              {t("ideas.boardDialog.description")}
             </DialogDescription>
           </DialogHeader>
 
           <div className="mt-4 space-y-2">
-            <label className="text-sm font-medium">Name</label>
+            <label className="text-sm font-medium">
+              {t("ideas.boardDialog.name")}
+            </label>
             <div className="flex items-center gap-2.5">
               <Popover open={pickerOpen} onOpenChange={setPickerOpen}>
                 <PopoverTrigger asChild>
                   <button
                     type="button"
-                    title="Choose icon"
+                    title={t("ideas.boardDialog.chooseIcon")}
                     className="shrink-0 rounded-lg outline-hidden ring-offset-background focus-visible:ring-2 focus-visible:ring-ring"
                   >
                     <BoardIcon icon={icon} color={color} size={40} />
@@ -114,7 +122,7 @@ export function BoardDialog({
                 autoFocus
                 value={name}
                 onChange={(e) => setName(e.target.value)}
-                placeholder="e.g. Movies to watch"
+                placeholder={t("ideas.boardDialog.namePlaceholder")}
                 maxLength={120}
                 className="flex-1"
               />
@@ -127,10 +135,12 @@ export function BoardDialog({
               variant="ghost"
               onClick={() => onOpenChange(false)}
             >
-              Cancel
+              {t("common.cancel")}
             </Button>
             <Button type="submit" disabled={!name.trim() || pending}>
-              {isEdit ? "Save changes" : "Create board"}
+              {isEdit
+                ? t("ideas.boardDialog.saveChanges")
+                : t("ideas.boardDialog.createBoard")}
             </Button>
           </DialogFooter>
         </form>

@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import { useTranslation } from "react-i18next";
 import { NodeViewWrapper, type NodeViewProps } from "@tiptap/react";
 import { Download, X, FileText, Play, Loader2, Maximize2 } from "lucide-react";
 import { cn, resolveUploadUrl } from "@/lib/utils";
@@ -12,6 +13,7 @@ import { useLightbox } from "./lightbox";
  * Renders images with proper sizing, loading states, and error handling
  */
 export function ImageNodeView({ node, deleteNode, selected }: NodeViewProps) {
+  const { t } = useTranslation();
   const { src, alt, title } = node.attrs;
   const [isLoading, setIsLoading] = React.useState(true);
   const [hasError, setHasError] = React.useState(false);
@@ -20,7 +22,11 @@ export function ImageNodeView({ node, deleteNode, selected }: NodeViewProps) {
   const openPreview = () => {
     if (hasError) return;
     lightbox.open([
-      { url: src, filename: alt || title || "Image", contentType: "image/*" },
+      {
+        url: src,
+        filename: alt || title || t("ui.image"),
+        contentType: "image/*",
+      },
     ]);
   };
 
@@ -42,7 +48,9 @@ export function ImageNodeView({ node, deleteNode, selected }: NodeViewProps) {
         )}
         {hasError ? (
           <div className="flex items-center justify-center h-32 bg-muted rounded-lg border border-dashed border-muted-foreground/30">
-            <p className="text-sm text-muted-foreground">Failed to load image</p>
+            <p className="text-sm text-muted-foreground">
+              {t("ui.fileUpload.failedImage")}
+            </p>
           </div>
         ) : (
           <img
@@ -71,7 +79,7 @@ export function ImageNodeView({ node, deleteNode, selected }: NodeViewProps) {
               "opacity-0 group-hover:opacity-100 transition-opacity",
               "hover:bg-black/80 focus:opacity-100 focus:outline-hidden focus:ring-2 focus:ring-white"
             )}
-            aria-label="Preview image"
+            aria-label={t("ui.fileUpload.previewImage")}
           >
             <Maximize2 className="h-4 w-4" />
           </button>
@@ -84,7 +92,7 @@ export function ImageNodeView({ node, deleteNode, selected }: NodeViewProps) {
             "opacity-0 group-hover:opacity-100 transition-opacity",
             "hover:bg-black/80 focus:opacity-100 focus:outline-hidden focus:ring-2 focus:ring-white"
           )}
-          aria-label="Remove image"
+          aria-label={t("ui.fileUpload.removeImage")}
         >
           <X className="h-4 w-4" />
         </button>
@@ -98,6 +106,7 @@ export function ImageNodeView({ node, deleteNode, selected }: NodeViewProps) {
  * Renders videos with controls and proper sizing
  */
 export function VideoNodeView({ node, deleteNode, selected }: NodeViewProps) {
+  const { t } = useTranslation();
   const { src, title } = node.attrs;
   const [isLoading, setIsLoading] = React.useState(true);
   const [hasError, setHasError] = React.useState(false);
@@ -115,13 +124,17 @@ export function VideoNodeView({ node, deleteNode, selected }: NodeViewProps) {
           <div className="absolute inset-0 flex items-center justify-center bg-muted/50 animate-pulse z-10">
             <div className="flex flex-col items-center gap-2">
               <Play className="h-8 w-8 text-muted-foreground" />
-              <span className="text-sm text-muted-foreground">Loading video...</span>
+              <span className="text-sm text-muted-foreground">
+                {t("ui.fileUpload.loadingVideo")}
+              </span>
             </div>
           </div>
         )}
         {hasError ? (
           <div className="flex items-center justify-center h-48 bg-muted rounded-lg border border-dashed border-muted-foreground/30">
-            <p className="text-sm text-muted-foreground">Failed to load video</p>
+            <p className="text-sm text-muted-foreground">
+              {t("ui.fileUpload.failedVideo")}
+            </p>
           </div>
         ) : (
           <video
@@ -146,7 +159,7 @@ export function VideoNodeView({ node, deleteNode, selected }: NodeViewProps) {
             "opacity-0 group-hover:opacity-100 transition-opacity",
             "hover:bg-black/80 focus:opacity-100 focus:outline-hidden focus:ring-2 focus:ring-white"
           )}
-          aria-label="Remove video"
+          aria-label={t("ui.fileUpload.removeVideo")}
         >
           <X className="h-4 w-4" />
         </button>
@@ -160,6 +173,7 @@ export function VideoNodeView({ node, deleteNode, selected }: NodeViewProps) {
  * Renders non-media files as downloadable cards
  */
 export function FileAttachmentNodeView({ node, deleteNode, selected }: NodeViewProps) {
+  const { t } = useTranslation();
   const { src, filename, contentType, size } = node.attrs;
   const icon = getFileIcon(contentType);
   const lightbox = useLightbox();
@@ -171,7 +185,11 @@ export function FileAttachmentNodeView({ node, deleteNode, selected }: NodeViewP
 
   const openPreview = () => {
     lightbox.open([
-      { url: src, filename: filename || "File", contentType: contentType || "" },
+      {
+        url: src,
+        filename: filename || t("ui.fileUpload.file"),
+        contentType: contentType || "",
+      },
     ]);
   };
 
@@ -190,7 +208,7 @@ export function FileAttachmentNodeView({ node, deleteNode, selected }: NodeViewP
           type="button"
           onClick={openPreview}
           className="flex flex-1 items-center gap-3 min-w-0 text-left cursor-pointer focus:outline-hidden"
-          aria-label={`Preview ${filename}`}
+          aria-label={t("ui.fileUpload.preview", { filename })}
         >
           <div className="shrink-0 text-2xl">{icon}</div>
           <div className="flex-1 min-w-0">
@@ -212,7 +230,7 @@ export function FileAttachmentNodeView({ node, deleteNode, selected }: NodeViewP
               "hover:bg-background hover:text-foreground transition-colors",
               "focus:outline-hidden focus:ring-2 focus:ring-primary"
             )}
-            aria-label="Download file"
+            aria-label={t("ui.fileUpload.downloadFile")}
           >
             <Download className="h-4 w-4" />
           </button>
@@ -223,7 +241,7 @@ export function FileAttachmentNodeView({ node, deleteNode, selected }: NodeViewP
               "hover:bg-destructive/10 hover:text-destructive transition-colors",
               "focus:outline-hidden focus:ring-2 focus:ring-destructive"
             )}
-            aria-label="Remove file"
+            aria-label={t("ui.fileUpload.removeFile")}
           >
             <X className="h-4 w-4" />
           </button>
@@ -238,6 +256,7 @@ export function FileAttachmentNodeView({ node, deleteNode, selected }: NodeViewP
  * Shows a loading state while file is being uploaded
  */
 export function UploadPlaceholderNodeView({ node }: NodeViewProps) {
+  const { t } = useTranslation();
   const { filename } = node.attrs;
 
   return (
@@ -251,8 +270,12 @@ export function UploadPlaceholderNodeView({ node }: NodeViewProps) {
       >
         <Loader2 className="h-5 w-5 animate-spin text-primary" />
         <div className="flex-1 min-w-0">
-          <p className="text-sm truncate text-muted-foreground">{filename || "Uploading..."}</p>
-          <p className="text-xs text-muted-foreground">Please wait...</p>
+          <p className="text-sm truncate text-muted-foreground">
+            {filename || t("ui.richText.uploading")}
+          </p>
+          <p className="text-xs text-muted-foreground">
+            {t("ui.fileUpload.pleaseWait")}
+          </p>
         </div>
       </div>
     </NodeViewWrapper>
@@ -270,6 +293,7 @@ interface DragDropZoneProps {
 }
 
 export function DragDropZone({ children, onFileDrop, className }: DragDropZoneProps) {
+  const { t } = useTranslation();
   const [isDragging, setIsDragging] = React.useState(false);
   const dragCounter = React.useRef(0);
 
@@ -327,7 +351,7 @@ export function DragDropZone({ children, onFileDrop, className }: DragDropZonePr
         >
           <div className="flex flex-col items-center gap-2 text-primary">
             <FileText className="h-8 w-8" />
-            <p className="text-sm font-medium">Drop files here</p>
+            <p className="text-sm font-medium">{t("ui.fileUpload.dropFiles")}</p>
           </div>
         </div>
       )}

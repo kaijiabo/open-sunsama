@@ -1,4 +1,5 @@
 import * as React from "react";
+import { useTranslation } from "react-i18next";
 import { Key, Plus, Loader2, AlertCircle } from "lucide-react";
 import {
   Card,
@@ -19,6 +20,7 @@ import { RevokeKeyDialog } from "./revoke-key-dialog";
  * Displays list of keys and provides create/revoke functionality
  */
 export function ApiKeysSettings() {
+  const { t } = useTranslation();
   const [createDialogOpen, setCreateDialogOpen] = React.useState(false);
   const [revokeDialogOpen, setRevokeDialogOpen] = React.useState(false);
   const [keyToRevoke, setKeyToRevoke] = React.useState<ApiKey | null>(null);
@@ -62,9 +64,9 @@ export function ApiKeysSettings() {
     <Card>
       <CardHeader className="flex flex-col gap-3 space-y-0 pb-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <CardTitle>API Keys</CardTitle>
+          <CardTitle>{t("apiKeys.title")}</CardTitle>
           <CardDescription>
-            Manage API keys for external integrations and third-party applications
+            {t("apiKeys.description")}
           </CardDescription>
         </div>
         <Button
@@ -72,7 +74,7 @@ export function ApiKeysSettings() {
           onClick={() => setCreateDialogOpen(true)}
         >
           <Plus className="mr-2 h-4 w-4" />
-          Generate New Key
+          {t("apiKeys.generateNewKey")}
         </Button>
       </CardHeader>
 
@@ -82,11 +84,9 @@ export function ApiKeysSettings() {
           <div className="flex items-start gap-3">
             <Key className="mt-0.5 h-5 w-5 text-muted-foreground" />
             <div className="space-y-1">
-              <p className="text-sm font-medium">API Key Security</p>
+              <p className="text-sm font-medium">{t("apiKeys.securityTitle")}</p>
               <p className="text-xs text-muted-foreground">
-                API keys grant access to your Open Sunsama data. Keep them secure and
-                never share them publicly. Keys are only shown once at creation -
-                store them safely. Revoked keys cannot be restored.
+                {t("apiKeys.securityBody")}
               </p>
             </div>
           </div>
@@ -105,7 +105,9 @@ export function ApiKeysSettings() {
             <div className="flex items-center gap-2">
               <AlertCircle className="h-5 w-5 text-destructive" />
               <p className="text-sm text-destructive">
-                Failed to load API keys: {error instanceof Error ? error.message : "Unknown error"}
+                {t("apiKeys.loadFailed", {
+                  error: error instanceof Error ? error.message : t("apiKeys.unknownError"),
+                })}
               </p>
             </div>
           </div>
@@ -115,17 +117,16 @@ export function ApiKeysSettings() {
         {!isLoading && !isError && apiKeys?.length === 0 && (
           <div className="rounded-lg border border-dashed p-8 text-center">
             <Key className="mx-auto h-10 w-10 text-muted-foreground" />
-            <h3 className="mt-4 text-lg font-medium">No API Keys</h3>
+            <h3 className="mt-4 text-lg font-medium">{t("apiKeys.emptyTitle")}</h3>
             <p className="mt-1 text-sm text-muted-foreground">
-              You haven't created any API keys yet. Create one to integrate with
-              external applications.
+              {t("apiKeys.emptyDescription")}
             </p>
             <Button
               className="mt-4"
               onClick={() => setCreateDialogOpen(true)}
             >
               <Plus className="mr-2 h-4 w-4" />
-              Create Your First Key
+              {t("apiKeys.createFirstKey")}
             </Button>
           </div>
         )}
@@ -134,7 +135,7 @@ export function ApiKeysSettings() {
         {!isLoading && !isError && activeKeys.length > 0 && (
           <div className="space-y-3">
             <h3 className="text-sm font-medium text-muted-foreground">
-              Active Keys ({activeKeys.length})
+              {t("apiKeys.activeKeys", { count: activeKeys.length })}
             </h3>
             <div className="space-y-2">
               {activeKeys.map((apiKey: ApiKey) => (

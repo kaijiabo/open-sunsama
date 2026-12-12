@@ -1,4 +1,5 @@
 import * as React from "react";
+import { useTranslation } from "react-i18next";
 import { format } from "date-fns";
 import type { TimeBlock } from "@open-sunsama/types";
 import { cn } from "@/lib/utils";
@@ -6,6 +7,7 @@ import { ScrollArea } from "@/components/ui";
 import { useTimeBlocksForDate } from "@/hooks/useTimeBlocks";
 import { TIMELINE_START_HOUR, TIMELINE_END_HOUR } from "@/hooks/useCalendarDnd";
 import { formatHourLabel } from "@/lib/time-format";
+import { getDateLocale } from "@/lib/date-locale";
 
 interface CalendarSidebarProps {
   isOpen: boolean;
@@ -21,6 +23,7 @@ export function CalendarSidebar({
   onOpenChange,
   currentTaskId,
 }: CalendarSidebarProps) {
+  const { t } = useTranslation();
   const today = format(new Date(), "yyyy-MM-dd");
   const { data: timeBlocks = [] } = useTimeBlocksForDate(today);
 
@@ -53,9 +56,13 @@ export function CalendarSidebar({
           {/* Header */}
           <div className="p-4 border-b">
             <h2 className="font-semibold">
-              {format(new Date(), "EEEE, MMMM d")}
+              {format(new Date(), "EEEE, MMMM d", {
+                locale: getDateLocale(),
+              })}
             </h2>
-            <p className="text-sm text-muted-foreground">Today&apos;s schedule</p>
+            <p className="text-sm text-muted-foreground">
+              {t("focus.calendarSidebar.todaySchedule")}
+            </p>
           </div>
 
           {/* Timeline */}

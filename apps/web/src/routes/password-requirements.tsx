@@ -1,10 +1,11 @@
 import { Check } from "lucide-react";
+import { useTranslation } from "react-i18next";
 
 export const PASSWORD_REQUIREMENTS = [
-  { label: "At least 8 characters", test: (pwd: string) => pwd.length >= 8 },
-  { label: "One uppercase letter", test: (pwd: string) => /[A-Z]/.test(pwd) },
-  { label: "One lowercase letter", test: (pwd: string) => /[a-z]/.test(pwd) },
-  { label: "One number", test: (pwd: string) => /[0-9]/.test(pwd) },
+  { label: "auth.passwordRequirements.minLength", test: (pwd: string) => pwd.length >= 8 },
+  { label: "auth.passwordRequirements.uppercase", test: (pwd: string) => /[A-Z]/.test(pwd) },
+  { label: "auth.passwordRequirements.lowercase", test: (pwd: string) => /[a-z]/.test(pwd) },
+  { label: "auth.passwordRequirements.number", test: (pwd: string) => /[0-9]/.test(pwd) },
 ];
 
 interface PasswordRequirementsListProps {
@@ -12,6 +13,7 @@ interface PasswordRequirementsListProps {
 }
 
 export function PasswordRequirementsList({ password }: PasswordRequirementsListProps) {
+  const { t } = useTranslation();
   if (!password) return null;
   
   return (
@@ -28,7 +30,7 @@ export function PasswordRequirementsList({ password }: PasswordRequirementsListP
             <Check
               className={`h-3 w-3 ${passed ? "opacity-100" : "opacity-30"}`}
             />
-            {req.label}
+            {t(req.label)}
           </div>
         );
       })}

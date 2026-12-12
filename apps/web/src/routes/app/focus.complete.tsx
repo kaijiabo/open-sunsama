@@ -1,4 +1,5 @@
 import * as React from "react";
+import { useTranslation } from "react-i18next";
 import { useNavigate } from "@tanstack/react-router";
 import { ArrowLeft } from "lucide-react";
 import { format } from "date-fns";
@@ -10,6 +11,7 @@ import { useTasks } from "@/hooks/useTasks";
  * Celebratory, minimal design with confetti
  */
 export default function FocusCompletePage() {
+  const { t } = useTranslation();
   const navigate = useNavigate();
 
   // Fetch today's tasks to show stats
@@ -84,7 +86,7 @@ export default function FocusCompletePage() {
             className="flex items-center gap-1.5 text-xs text-muted-foreground hover:text-foreground transition-colors"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
-            <span>Back</span>
+            <span>{t("common.back")}</span>
           </button>
         </div>
       </div>
@@ -103,10 +105,10 @@ export default function FocusCompletePage() {
           {/* Message */}
           <div className="space-y-2">
             <h1 className="text-3xl font-semibold tracking-tight">
-              All done for today!
+              {t("focus.complete.title")}
             </h1>
             <p className="text-muted-foreground text-lg">
-              Great work. Time to relax.
+              {t("focus.complete.subtitle")}
             </p>
           </div>
 
@@ -118,7 +120,7 @@ export default function FocusCompletePage() {
                   {completedCount}
                 </span>
                 <span className="text-muted-foreground/60 text-xs uppercase tracking-wider">
-                  tasks
+                  {t("focus.complete.tasks")}
                 </span>
               </div>
               {totalMins > 0 && (
@@ -130,13 +132,13 @@ export default function FocusCompletePage() {
                         <>
                           {hours}
                           <span className="text-2xl text-muted-foreground/60">
-                            h
+                            {t("focus.complete.hoursUnit")}
                           </span>{" "}
                           {mins > 0 && (
                             <>
                               {mins}
                               <span className="text-2xl text-muted-foreground/60">
-                                m
+                                {t("focus.complete.minutesUnit")}
                               </span>
                             </>
                           )}
@@ -145,13 +147,13 @@ export default function FocusCompletePage() {
                         <>
                           {mins}
                           <span className="text-2xl text-muted-foreground/60">
-                            m
+                            {t("focus.complete.minutesUnit")}
                           </span>
                         </>
                       )}
                     </span>
                     <span className="text-muted-foreground/60 text-xs uppercase tracking-wider">
-                      focused
+                      {t("focus.complete.focused")}
                     </span>
                   </div>
                 </>
@@ -164,7 +166,7 @@ export default function FocusCompletePage() {
             onClick={handleClose}
             className="mt-4 px-8 py-3 rounded-full bg-primary text-primary-foreground text-sm font-medium hover:bg-primary/90 hover:scale-105 transition-all"
           >
-            Done
+            {t("common.done")}
           </button>
         </div>
       </div>
@@ -172,15 +174,15 @@ export default function FocusCompletePage() {
       {/* Keyboard hints at bottom */}
       <div className="pb-8 flex items-center justify-center">
         <p className="text-xs text-muted-foreground/40">
-          Press{" "}
+          {t("focus.complete.press")}{" "}
           <kbd className="px-1.5 py-0.5 rounded bg-muted/50 text-muted-foreground">
             Esc
           </kbd>{" "}
-          or{" "}
+          {t("focus.complete.or")}{" "}
           <kbd className="px-1.5 py-0.5 rounded bg-muted/50 text-muted-foreground">
             Enter
           </kbd>{" "}
-          to return
+          {t("focus.complete.toReturn")}
         </p>
       </div>
     </div>

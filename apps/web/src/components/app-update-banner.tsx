@@ -5,12 +5,14 @@
  * download progress, and install/dismiss actions.
  */
 
+import { useTranslation } from 'react-i18next';
 import { Download, X, RefreshCw, Loader2 } from 'lucide-react';
 import { Button } from '@/components/ui';
 import { useAppUpdate } from '@/hooks/useAppUpdate';
 import { cn } from '@/lib/utils';
 
 export function AppUpdateBanner() {
+  const { t } = useTranslation();
   const { status, update, progress, installUpdate, dismiss } = useAppUpdate();
 
   if (status === 'idle' || status === 'checking' || status === 'error') {
@@ -28,7 +30,7 @@ export function AppUpdateBanner() {
         <>
           <RefreshCw className="h-3 w-3 shrink-0" />
           <span className="truncate">
-            Version {update?.version} is available
+            {t('update.banner.available', { version: update?.version })}
           </span>
           <Button
             size="sm"
@@ -37,7 +39,7 @@ export function AppUpdateBanner() {
             onClick={installUpdate}
           >
             <Download className="mr-1 h-3 w-3" />
-            Update now
+            {t('update.banner.updateNow')}
           </Button>
           <button
             onClick={dismiss}
@@ -53,10 +55,10 @@ export function AppUpdateBanner() {
           <Loader2 className="h-3 w-3 shrink-0 animate-spin" />
           <span className="truncate">
             {status === 'installing'
-              ? 'Installing update...'
+              ? t('update.banner.installing')
               : progressPercent !== null
-                ? `Downloading update... ${progressPercent}%`
-                : 'Downloading update...'}
+                ? t('update.banner.downloadingPercent', { percent: progressPercent })
+                : t('update.banner.downloading')}
           </span>
           {progressPercent !== null && (
             <div className="h-1 w-24 rounded-full bg-primary-foreground/20 overflow-hidden">

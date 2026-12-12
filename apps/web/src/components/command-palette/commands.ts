@@ -1,10 +1,11 @@
 import type { Task } from "@open-sunsama/types";
 import type { CurrentView } from "@/lib/route-utils";
 import type { ThemeMode } from "@/lib/themes";
+import i18n from "@/i18n";
 
 export interface Command {
   id: string;
-  title: string;
+  titleKey: string;
   shortcut?: string; // Display string like "⌘K"
   category: "navigation" | "actions" | "settings";
   keywords: string[]; // For fuzzy search matching
@@ -44,7 +45,7 @@ export const COMMANDS: Command[] = [
   // Actions (most useful first)
   {
     id: "add-task",
-    title: "Add New Task",
+    titleKey: "commandPalette.items.addTask",
     shortcut: "A",
     category: "actions",
     keywords: ["add", "create", "new", "task"],
@@ -57,7 +58,7 @@ export const COMMANDS: Command[] = [
   },
   {
     id: "shortcuts",
-    title: "Keyboard Shortcuts",
+    titleKey: "commandPalette.items.shortcuts",
     shortcut: "?",
     category: "actions",
     keywords: ["shortcuts", "keyboard", "help", "keys", "hotkeys"],
@@ -71,7 +72,7 @@ export const COMMANDS: Command[] = [
 
   {
     id: "import-task",
-    title: "Import Task from Link",
+    titleKey: "commandPalette.items.importTask",
     category: "actions",
     keywords: ["import", "link", "paste", "todoist", "integration", "source"],
     icon: "Download",
@@ -85,7 +86,7 @@ export const COMMANDS: Command[] = [
   // Navigation
   {
     id: "tasks",
-    title: "Tasks",
+    titleKey: "commandPalette.items.tasks",
     category: "navigation",
     keywords: ["tasks", "board", "kanban", "home", "today"],
     icon: "CheckSquare",
@@ -97,7 +98,7 @@ export const COMMANDS: Command[] = [
   },
   {
     id: "calendar",
-    title: "Calendar",
+    titleKey: "commandPalette.items.calendar",
     category: "navigation",
     keywords: ["calendar", "timeline", "schedule", "time", "blocks"],
     icon: "Calendar",
@@ -109,7 +110,7 @@ export const COMMANDS: Command[] = [
   },
   {
     id: "tasks-list",
-    title: "All Tasks",
+    titleKey: "commandPalette.items.allTasks",
     category: "navigation",
     keywords: ["all", "tasks", "list", "view", "manage"],
     icon: "List",
@@ -121,7 +122,7 @@ export const COMMANDS: Command[] = [
   },
   {
     id: "settings",
-    title: "Settings",
+    titleKey: "commandPalette.items.settings",
     category: "navigation",
     keywords: ["settings", "preferences", "config", "account"],
     icon: "Settings",
@@ -135,7 +136,7 @@ export const COMMANDS: Command[] = [
   // Theme (lower priority, revealed by search)
   {
     id: "theme-light",
-    title: "Light Mode",
+    titleKey: "commandPalette.items.lightMode",
     category: "settings",
     keywords: ["theme", "light", "mode", "appearance", "bright"],
     icon: "Sun",
@@ -147,7 +148,7 @@ export const COMMANDS: Command[] = [
   },
   {
     id: "theme-dark",
-    title: "Dark Mode",
+    titleKey: "commandPalette.items.darkMode",
     category: "settings",
     keywords: ["theme", "dark", "mode", "appearance", "night"],
     icon: "Moon",
@@ -159,7 +160,7 @@ export const COMMANDS: Command[] = [
   },
   {
     id: "theme-system",
-    title: "System Theme",
+    titleKey: "commandPalette.items.systemTheme",
     category: "settings",
     keywords: ["theme", "system", "auto", "mode"],
     icon: "Monitor",
@@ -177,7 +178,7 @@ export function filterCommands(commands: Command[], query: string): Command[] {
   const lowerQuery = query.toLowerCase();
   return commands.filter(
     (cmd) =>
-      cmd.title.toLowerCase().includes(lowerQuery) ||
+      i18n.t(cmd.titleKey).toLowerCase().includes(lowerQuery) ||
       cmd.keywords.some((k) => k.includes(lowerQuery))
   );
 }

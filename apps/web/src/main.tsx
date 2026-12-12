@@ -23,9 +23,13 @@ import {
 } from "@/components/app-error-screen";
 import { isDesktop } from "@/lib/desktop";
 import { setUses24HourClock } from "@/lib/time-format";
+import { initialLanguage, syncDesktopLanguage } from "@/i18n";
 import { routeTree } from "./routeTree.gen.tsx";
 
 import "./index.css";
+// Initialize i18next before the first render so the app never flashes English
+// before switching to the detected language.
+import "@/i18n";
 
 // Recover from stale-deploy chunk loads (vite:preloadError) before any
 // component tree mounts so a failed `React.lazy(...)` triggers exactly one
@@ -222,4 +226,7 @@ void applyDesktopClockPreference().finally(() => {
       <App />
     </React.StrictMode>
   );
+  // Native menus and the tray are built in Rust; tell them the resolved
+  // language after React mounts. Older desktop builds ignore the command.
+  void syncDesktopLanguage(initialLanguage);
 });

@@ -8,6 +8,8 @@
 
 import * as React from "react";
 import { useNavigate } from "@tanstack/react-router";
+import { Trans, useTranslation } from "react-i18next";
+import i18n from "@/i18n";
 import { ArrowLeftRight, BadgeCheck, CalendarClock, CalendarDays, CheckSquare, Lightbulb, Loader2, ShieldAlert, UserRound } from "lucide-react";
 import { AuthLayout } from "@/components/layout/auth-layout";
 import { AppLogo } from "@/components/settings/app-logo";
@@ -33,31 +35,31 @@ interface ConsentDetails {
 const PERMISSION_GROUPS = [
   {
     icon: CheckSquare,
-    label: "Tasks and subtasks",
+    labelKey: "auth.oauth.permissions.tasks",
     read: "tasks:read",
     write: "tasks:write",
   },
   {
     icon: CalendarClock,
-    label: "Calendar time blocks",
+    labelKey: "auth.oauth.permissions.calendarBlocks",
     read: "time-blocks:read",
     write: "time-blocks:write",
   },
   {
     icon: Lightbulb,
-    label: "Ideas boards, columns, cards, and checklists",
+    labelKey: "auth.oauth.permissions.ideas",
     read: "ideas:read",
     write: "ideas:write",
   },
   {
     icon: CalendarDays,
-    label: "Meetings from your connected calendars",
+    labelKey: "auth.oauth.permissions.meetings",
     read: "calendar:read",
     write: null,
   },
   {
     icon: UserRound,
-    label: "Profile (name, email, timezone)",
+    labelKey: "auth.oauth.permissions.profile",
     read: "user:read",
     write: "user:write",
   },
@@ -66,13 +68,14 @@ const PERMISSION_GROUPS = [
 function describeAccess(scopes: string[], read: string, write: string | null): string | null {
   const canRead = scopes.includes(read);
   const canWrite = write !== null && scopes.includes(write);
-  if (canRead && canWrite) return "View and edit";
-  if (canWrite) return "Edit";
-  if (canRead) return "View";
+  if (canRead && canWrite) return "auth.oauth.access.viewEdit";
+  if (canWrite) return "auth.oauth.access.edit";
+  if (canRead) return "auth.oauth.access.view";
   return null;
 }
 
 function ConsentError({ title, message }: { title: string; message: string }) {
+  const { t } = useTranslation();
   return (
     <AuthLayout>
       <div className="flex flex-col items-center gap-3 text-center">
@@ -83,7 +86,7 @@ function ConsentError({ title, message }: { title: string; message: string }) {
           href="/docs/mcp/overview"
           className="text-sm text-foreground underline underline-offset-4"
         >
-          How to connect an AI assistant
+          {t("auth.oauth.howToConnect")}
         </a>
       </div>
     </AuthLayout>
@@ -91,9 +94,10 @@ function ConsentError({ title, message }: { title: string; message: string }) {
 }
 
 export default function OAuthConsentPage() {
+  const { t } = useTranslation();
   useSEO({
-    title: "Authorize access",
-    description: "Allow an AI assistant to connect to your Open Sunsama account.",
+    title: t("auth.oauth.seoTitle"),
+    description: t("auth.oauth.seoDescription"),
     noindex: true,
   });
   const navigate = useNavigate();
@@ -113,11 +117,11 @@ export default function OAuthConsentPage() {
     fetch(`${API_URL}/oauth/consent?request=${encodeURIComponent(request)}`)
       .then(async (res) => {
         const body = await res.json();
-        if (!res.ok) throw new Error(body.error_description ?? "This authorization link is invalid.");
+        if (!res.ok) throw new Error(body.error_description ?? i18n.t("auth.oauth.invalidLink"));
         setDetails(body as ConsentDetails);
       })
       .catch((error: unknown) => {
-        setLoadError(error instanceof Error ? error.message : "This authorization link is invalid.");
+        setLoadError(error instanceof Error ? error.message : i18n.t("auth.oauth.invalidLink"));
       });
   }, [request]);
 
@@ -137,7 +141,7 @@ export default function OAuthConsentPage() {
       }
       const body = await res.json();
       if (!res.ok || !body.redirectTo) {
-        throw new Error(body.error_description ?? "Something went wrong. Please try connecting again.");
+        throw new Error(body.error_description ?? t("auth.oauth.tryAgain"));
       }
       if (decision === "allow") {
         trackGoal("connect_ai", { client: details?.client.name ?? "unknown" });
@@ -147,23 +151,23 @@ export default function OAuthConsentPage() {
       window.location.assign(body.redirectTo as string);
     } catch (error) {
       setSubmitting(null);
-      setLoadError(error instanceof Error ? error.message : "Something went wrong.");
+      setLoadError(error instanceof Error ? error.message : t("auth.oauth.wentWrong"));
     }
   };
 
   if (upstreamError) {
-    return <ConsentError title="Can't connect this app" message={upstreamError} />;
+    return <ConsentError title={t("auth.oauth.cantConnect")} message={upstreamError} />;
   }
   if (!request) {
     return (
       <ConsentError
-        title="Nothing to authorize"
-        message="Start connecting from Claude, ChatGPT, or your AI assistant, and it will bring you here."
+        title={t("auth.oauth.nothingToAuthorize")}
+        message={t("auth.oauth.nothingToAuthorizeDescription")}
       />
     );
   }
   if (loadError) {
-    return <ConsentError title="Can't connect this app" message={loadError} />;
+    return <ConsentError title={t("auth.oauth.cantConnect")} message={loadError} />;
   }
   if (!details || isAuthLoading) {
     return (
@@ -196,29 +200,29 @@ export default function OAuthConsentPage() {
         </div>
 
         <h1 className="text-center text-lg font-semibold tracking-tight">
-          {client.name} wants to access your Open Sunsama account
+          {t("auth.oauth.accessTitle", { client: client.name })}
         </h1>
         {client.verifiedDomain && (
           <p className="mt-1.5 flex items-center justify-center gap-1 text-xs text-muted-foreground">
             <BadgeCheck className="h-3.5 w-3.5 text-primary" />
-            Verified app from {client.verifiedDomain}
+            {t("auth.oauth.verifiedApp", { domain: client.verifiedDomain })}
           </p>
         )}
       </div>
 
       <div className="border-t px-6 py-4">
         <p className="mb-3 text-xs font-medium text-muted-foreground">
-          {isAuthenticated ? "It will be able to:" : "It is asking to:"}
+          {isAuthenticated ? t("auth.oauth.willBeAble") : t("auth.oauth.isAsking")}
         </p>
         <ul className="space-y-2.5">
-          {PERMISSION_GROUPS.map(({ icon: Icon, label, read, write }) => {
+          {PERMISSION_GROUPS.map(({ icon: Icon, labelKey, read, write }) => {
             const access = describeAccess(details.scopes, read, write);
             if (!access) return null;
             return (
-              <li key={label} className="flex items-center gap-2.5 text-sm">
+              <li key={labelKey} className="flex items-center gap-2.5 text-sm">
                 <Icon className="h-4 w-4 shrink-0 text-muted-foreground" />
-                <span className="flex-1">{label}</span>
-                <span className="text-xs text-muted-foreground">{access}</span>
+                <span className="flex-1">{t(labelKey)}</span>
+                <span className="text-xs text-muted-foreground">{t(access)}</span>
               </li>
             );
           })}
@@ -230,7 +234,11 @@ export default function OAuthConsentPage() {
           <>
             <div className="mb-4 flex items-center justify-between gap-2 text-xs text-muted-foreground">
               <span className="truncate">
-                Signed in as <span className="font-medium text-foreground">{user?.email}</span>
+                <Trans
+                  i18nKey="auth.oauth.signedInAs"
+                  values={{ email: user?.email }}
+                  components={{ span: <span className="font-medium text-foreground" /> }}
+                />
               </span>
               <button
                 type="button"
@@ -240,7 +248,7 @@ export default function OAuthConsentPage() {
                   void navigate({ href: withRedirect("/login", currentPath) });
                 }}
               >
-                Switch account
+                {t("auth.oauth.switchAccount")}
               </button>
             </div>
             <div className="grid grid-cols-2 gap-2">
@@ -251,7 +259,7 @@ export default function OAuthConsentPage() {
                 onClick={() => decide("deny")}
               >
                 {submitting === "deny" && <Loader2 className="mr-1.5 h-3.5 w-3.5 animate-spin" />}
-                Cancel
+                {t("common.cancel")}
               </Button>
               <Button
                 className="h-9 text-[13px]"
@@ -259,7 +267,7 @@ export default function OAuthConsentPage() {
                 onClick={() => decide("allow")}
               >
                 {submitting === "allow" && <Loader2 className="mr-1.5 h-3.5 w-3.5 animate-spin" />}
-                Allow access
+                {t("auth.oauth.allowAccess")}
               </Button>
             </div>
           </>
@@ -269,20 +277,23 @@ export default function OAuthConsentPage() {
               className="h-9 text-[13px]"
               onClick={() => void navigate({ href: withRedirect("/login", currentPath) })}
             >
-              Sign in to continue
+              {t("auth.oauth.signInToContinue")}
             </Button>
             <Button
               variant="outline"
               className="h-9 text-[13px]"
               onClick={() => void navigate({ href: withRedirect("/register", currentPath) })}
             >
-              Create an account
+              {t("auth.oauth.createAccount")}
             </Button>
           </div>
         )}
         <p className="mt-4 text-center text-[11px] leading-relaxed text-muted-foreground">
-          You'll be sent back to <span className="font-medium">{details.redirectHost}</span>. You can
-          disconnect it anytime in Settings → MCP.
+          <Trans
+            i18nKey="auth.oauth.redirectNotice"
+            values={{ host: details.redirectHost }}
+            components={{ span: <span className="font-medium" /> }}
+          />
         </p>
       </div>
     </AuthLayout>

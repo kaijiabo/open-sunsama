@@ -1,4 +1,5 @@
 import * as React from "react";
+import { useTranslation } from "react-i18next";
 import { format, isSameDay } from "date-fns";
 import {
   CalendarDays,
@@ -44,6 +45,7 @@ import {
 import { toast } from "@/hooks/use-toast";
 import { HtmlContent } from "@/components/ui/html-content";
 import { timePattern } from "@/lib/time-format";
+import { getDateLocale } from "@/lib/date-locale";
 
 interface CalendarEventDetailSheetProps {
   event: CalendarEvent | null;
@@ -101,19 +103,19 @@ function formatEventTime(event: CalendarEvent): string {
     const startDateStr = start.toISOString().slice(0, 10);
     const endDateStr = end.toISOString().slice(0, 10);
     if (startDateStr === endDateStr) {
-      return format(start, "EEEE, MMMM d, yyyy");
+      return format(start, "EEEE, MMMM d, yyyy", { locale: getDateLocale() });
     }
     const inclusiveEnd = new Date(end.getTime() - 24 * 60 * 60 * 1000);
     if (startDateStr === inclusiveEnd.toISOString().slice(0, 10)) {
-      return format(start, "EEEE, MMMM d, yyyy");
+      return format(start, "EEEE, MMMM d, yyyy", { locale: getDateLocale() });
     }
-    return `${format(start, "MMM d, yyyy")} → ${format(inclusiveEnd, "MMM d, yyyy")}`;
+    return `${format(start, "MMM d, yyyy", { locale: getDateLocale() })} → ${format(inclusiveEnd, "MMM d, yyyy", { locale: getDateLocale() })}`;
   }
 
   if (isSameDay(start, end)) {
-    return `${format(start, "EEEE, MMMM d, yyyy")} · ${format(start, timePattern())} – ${format(end, timePattern())}`;
+    return `${format(start, "EEEE, MMMM d, yyyy", { locale: getDateLocale() })} · ${format(start, timePattern(), { locale: getDateLocale() })} – ${format(end, timePattern(), { locale: getDateLocale() })}`;
   }
-  return `${format(start, `MMM d, ${timePattern()}`)} → ${format(end, `MMM d, ${timePattern()}`)}`;
+  return `${format(start, `MMM d, ${timePattern()}`, { locale: getDateLocale() })} → ${format(end, `MMM d, ${timePattern()}`, { locale: getDateLocale() })}`;
 }
 
 /**
@@ -290,6 +292,7 @@ export function CalendarEventDetailSheet({
   calendarReadOnly = false,
   calendarProvider,
 }: CalendarEventDetailSheetProps) {
+  const { t } = useTranslation();
   // Render nothing until first open so the sheet doesn't allocate DOM
   // before a user actually clicks an event.
   const seenOpenRef = React.useRef(false);
@@ -331,7 +334,8 @@ export function CalendarEventDetailSheet({
   if (!seenOpenRef.current) return null;
 
   const color = event?.calendar?.color ?? "#6B7280";
-  const calendarName = event?.calendar?.name ?? "External calendar";
+  const calendarName =
+    event?.calendar?.name ?? t("calendar.eventDetail.externalCalendar");
   const canEdit = !!event && !calendarReadOnly;
 
   const handleCreateTask = () => {
@@ -359,8 +363,8 @@ export function CalendarEventDetailSheet({
     if (!trimmedTitle) {
       toast({
         variant: "destructive",
-        title: "Title required",
-        description: "An event must have a title.",
+        title: t("calendar.eventDetail.titleRequired"),
+        description: t("calendar.eventDetail.titleRequiredDescription"),
       });
       return;
     }
@@ -381,16 +385,16 @@ export function CalendarEventDetailSheet({
     ) {
       toast({
         variant: "destructive",
-        title: "Invalid date",
-        description: "Please enter valid start and end dates.",
+        title: t("calendar.eventDetail.invalidDate"),
+        description: t("calendar.eventDetail.invalidDateDescription"),
       });
       return;
     }
     if (endDate <= startDate) {
       toast({
         variant: "destructive",
-        title: "End must be after start",
-        description: "The event's end time has to come after its start.",
+        title: t("calendar.eventDetail.endAfterStart"),
+        description: t("calendar.eventDetail.endAfterStartDescription"),
       });
       return;
     }
@@ -432,7 +436,7 @@ export function CalendarEventDetailSheet({
               }),
         },
       });
-      toast({ title: "Event updated" });
+      toast({ title: t("calendar.eventDetail.eventUpdated") });
       setIsEditing(false);
     } catch {
       // Mutation hook already toasted the error and rolled back state.
@@ -447,7 +451,7 @@ export function CalendarEventDetailSheet({
         rangeFrom,
         rangeTo,
       });
-      toast({ title: "Event deleted" });
+      toast({ title: t("calendar.eventDetail.eventDeleted") });
       setConfirmDeleteOpen(false);
       onOpenChange(false);
     } catch {
@@ -474,14 +478,14 @@ export function CalendarEventDetailSheet({
                   onChange={(e) =>
                     setEditState({ ...editState, title: e.target.value })
                   }
-                  placeholder="Event title"
+                  placeholder={t("calendar.eventDetail.eventTitle")}
                   className="h-9 text-base font-semibold"
                   disabled={isMutating}
                   autoFocus
                 />
               ) : (
                 <SheetTitle className="text-base font-semibold leading-snug">
-                  {event?.title || "Untitled event"}
+                  {event?.title || t("calendar.eventDetail.untitledEvent")}
                 </SheetTitle>
               )}
             </div>
@@ -497,10 +501,10 @@ export function CalendarEventDetailSheet({
               <span style={{ color: hexToRgba(color, 1) }}>{calendarName}</span>
               {rsvpStatus && (
                 <span className="ml-auto text-muted-foreground">
-                  {rsvpStatus === "accepted" && "Going"}
-                  {rsvpStatus === "declined" && "Declined"}
-                  {rsvpStatus === "tentative" && "Maybe"}
-                  {rsvpStatus === "needsAction" && "Awaiting reply"}
+                  {rsvpStatus === "accepted" && t("calendar.eventDetail.status.going")}
+                  {rsvpStatus === "declined" && t("calendar.eventDetail.status.declined")}
+                  {rsvpStatus === "tentative" && t("calendar.eventDetail.status.maybe")}
+                  {rsvpStatus === "needsAction" && t("calendar.eventDetail.status.awaitingReply")}
                 </span>
               )}
             </div>
@@ -526,12 +530,10 @@ export function CalendarEventDetailSheet({
                     />
                     <div className="text-xs">
                       <p className="font-medium text-amber-700 dark:text-amber-300">
-                        Recurring event · entire series
+                        {t("calendar.eventDetail.recurringIcloudTitle")}
                       </p>
                       <p className="mt-0.5 text-amber-700/80 dark:text-amber-300/80">
-                        iCloud doesn't support per-instance edits —
-                        any change here applies to every occurrence.
-                        To edit just one, use the iCloud Calendar app.
+                        {t("calendar.eventDetail.recurringIcloudDescription")}
                       </p>
                     </div>
                   </div>
@@ -543,11 +545,10 @@ export function CalendarEventDetailSheet({
                     />
                     <div className="text-xs">
                       <p className="font-medium text-foreground/80">
-                        Recurring event · this instance
+                        {t("calendar.eventDetail.recurringInstanceTitle")}
                       </p>
                       <p className="mt-0.5 text-muted-foreground">
-                        Changes here apply to this occurrence only. To
-                        edit the whole series, use the calendar provider.
+                        {t("calendar.eventDetail.recurringInstanceDescription")}
                       </p>
                     </div>
                   </div>
@@ -584,7 +585,7 @@ export function CalendarEventDetailSheet({
                       {updateMutation.isPending && (
                         <Loader2 className="mr-2 h-4 w-4 animate-spin" />
                       )}
-                      Save changes
+                      {t("calendar.eventDetail.saveChanges")}
                     </Button>
                     <Button
                       onClick={handleCancelEdit}
@@ -592,7 +593,7 @@ export function CalendarEventDetailSheet({
                       className="w-full justify-center"
                       variant="outline"
                     >
-                      Cancel
+                      {t("common.cancel")}
                     </Button>
                   </>
                 ) : (
@@ -604,7 +605,7 @@ export function CalendarEventDetailSheet({
                         variant={meetingUrlFor(event) ? "outline" : "default"}
                       >
                         <Pencil className="mr-2 h-4 w-4" />
-                        Edit event
+                        {t("calendar.eventDetail.editEvent")}
                       </Button>
                     )}
                     <Button
@@ -614,7 +615,7 @@ export function CalendarEventDetailSheet({
                       variant={canEdit ? "outline" : "default"}
                     >
                       <Plus className="mr-2 h-4 w-4" />
-                      Create task from event
+                      {t("calendar.eventDetail.createTaskFromEvent")}
                     </Button>
                     {/* Intentionally no "Open in provider" link — the
                         in-app sheet supports full edit/delete and is
@@ -627,7 +628,7 @@ export function CalendarEventDetailSheet({
                         variant="ghost"
                       >
                         <Trash2 className="mr-2 h-4 w-4" />
-                        Delete event
+                        {t("calendar.eventDetail.deleteEvent")}
                       </Button>
                     )}
                   </>
@@ -636,8 +637,7 @@ export function CalendarEventDetailSheet({
 
               {!canEdit && !isEditing && (
                 <p className="pt-2 text-[11px] text-muted-foreground/70">
-                  This calendar is read-only — events can't be edited or
-                  deleted from here.
+                  {t("calendar.eventDetail.readOnlyNote")}
                 </p>
               )}
             </div>
@@ -648,10 +648,11 @@ export function CalendarEventDetailSheet({
       <Dialog open={confirmDeleteOpen} onOpenChange={setConfirmDeleteOpen}>
         <DialogContent className="sm:max-w-md">
           <DialogHeader>
-            <DialogTitle>Delete this event?</DialogTitle>
+            <DialogTitle>
+              {t("calendar.eventDetail.deleteDialogTitle")}
+            </DialogTitle>
             <DialogDescription>
-              This will remove the event from your calendar provider too.
-              This action can't be undone.
+              {t("calendar.eventDetail.deleteDialogDescription")}
             </DialogDescription>
           </DialogHeader>
           <DialogFooter className="gap-2 sm:gap-2">
@@ -660,7 +661,7 @@ export function CalendarEventDetailSheet({
               onClick={() => setConfirmDeleteOpen(false)}
               disabled={deleteMutation.isPending}
             >
-              Cancel
+              {t("common.cancel")}
             </Button>
             <Button
               variant="destructive"
@@ -670,7 +671,7 @@ export function CalendarEventDetailSheet({
               {deleteMutation.isPending && (
                 <Loader2 className="mr-2 h-4 w-4 animate-spin" />
               )}
-              Delete
+              {t("common.delete")}
             </Button>
           </DialogFooter>
         </DialogContent>
@@ -696,12 +697,6 @@ function canAnswerInvitation(event: CalendarEvent): boolean {
   return !self?.organizer;
 }
 
-const RSVP_OPTIONS: Array<{ value: CalendarRsvpResponse; label: string }> = [
-  { value: "accepted", label: "Yes" },
-  { value: "tentative", label: "Maybe" },
-  { value: "declined", label: "No" },
-];
-
 const ATTENDEE_STATUS_DOT: Record<string, string> = {
   accepted: "bg-emerald-500",
   declined: "bg-red-500",
@@ -723,26 +718,34 @@ function ViewBody({
   onRsvp: (response: CalendarRsvpResponse) => void;
   rsvpPending: boolean;
 }) {
+  const { t } = useTranslation();
   const meetingUrl = meetingUrlFor(event);
+  const rsvpOptions: Array<{ value: CalendarRsvpResponse; label: string }> = [
+    { value: "accepted", label: t("calendar.eventDetail.rsvp.accepted") },
+    { value: "tentative", label: t("calendar.eventDetail.rsvp.tentative") },
+    { value: "declined", label: t("calendar.eventDetail.rsvp.declined") },
+  ];
   return (
     <>
       {meetingUrl && (
         <Button asChild className="w-full justify-center">
           <a href={meetingUrl} target="_blank" rel="noopener noreferrer">
             <Video className="mr-2 h-4 w-4" />
-            Join meeting
+            {t("calendar.eventDetail.joinMeeting")}
           </a>
         </Button>
       )}
       {canRsvp && (
         <div className="flex items-center gap-3 text-sm">
-          <span className="text-muted-foreground">Going?</span>
+          <span className="text-muted-foreground">
+            {t("calendar.eventDetail.goingPrompt")}
+          </span>
           <div
             role="radiogroup"
-            aria-label="Your answer"
+            aria-label={t("calendar.eventDetail.yourAnswer")}
             className="flex flex-1 gap-1 rounded-md bg-muted/60 p-0.5"
           >
-            {RSVP_OPTIONS.map((option) => {
+            {rsvpOptions.map((option) => {
               const selected = rsvpStatus === option.value;
               return (
                 <button
@@ -799,6 +802,7 @@ function ViewBody({
 }
 
 function AttendeeList({ attendees }: { attendees: CalendarEventAttendee[] }) {
+  const { t } = useTranslation();
   const [expanded, setExpanded] = React.useState(false);
   const going = attendees.filter((a) => a.responseStatus === "accepted").length;
   const shown = expanded ? attendees : attendees.slice(0, ATTENDEES_SHOWN);
@@ -807,8 +811,11 @@ function AttendeeList({ attendees }: { attendees: CalendarEventAttendee[] }) {
       <Users className="mt-0.5 h-4 w-4 flex-shrink-0 text-muted-foreground" />
       <div className="min-w-0 flex-1 space-y-2">
         <p className="text-foreground/90">
-          {attendees.length} guests
-          <span className="text-muted-foreground"> · {going} going</span>
+          {t("calendar.eventDetail.guests", { count: attendees.length })}
+          <span className="text-muted-foreground">
+            {" · "}
+            {t("calendar.eventDetail.going", { count: going })}
+          </span>
         </p>
         <ul className="space-y-1.5">
           {shown.map((a) => (
@@ -827,12 +834,14 @@ function AttendeeList({ attendees }: { attendees: CalendarEventAttendee[] }) {
               <span className="min-w-0 truncate text-foreground/90">
                 {a.name || a.email}
                 {a.self && (
-                  <span className="text-muted-foreground"> (you)</span>
+                  <span className="text-muted-foreground">
+                    {t("calendar.eventDetail.you")}
+                  </span>
                 )}
               </span>
               {a.organizer && (
                 <span className="flex-shrink-0 text-[11px] text-muted-foreground">
-                  Organizer
+                  {t("calendar.eventDetail.organizer")}
                 </span>
               )}
             </li>
@@ -845,8 +854,10 @@ function AttendeeList({ attendees }: { attendees: CalendarEventAttendee[] }) {
             className="text-xs text-muted-foreground hover:text-foreground"
           >
             {expanded
-              ? "Show fewer"
-              : `Show all ${attendees.length} guests`}
+              ? t("calendar.eventDetail.showFewer")
+              : t("calendar.eventDetail.showAllGuests", {
+                  count: attendees.length,
+                })}
           </button>
         )}
       </div>
@@ -863,11 +874,12 @@ function EditForm({
   setState: (next: EditableState) => void;
   disabled: boolean;
 }) {
+  const { t } = useTranslation();
   return (
     <div className="space-y-4">
       <div className="flex items-center justify-between gap-3">
         <Label htmlFor="event-allday" className="text-sm font-medium">
-          All-day
+          {t("calendar.eventDetail.allDay")}
         </Label>
         <Switch
           id="event-allday"
@@ -910,7 +922,7 @@ function EditForm({
       <div className="grid grid-cols-2 gap-3">
         <div className="space-y-1.5">
           <Label htmlFor="event-start" className="text-xs text-muted-foreground">
-            Starts
+            {t("calendar.eventDetail.starts")}
           </Label>
           <Input
             id="event-start"
@@ -922,7 +934,7 @@ function EditForm({
         </div>
         <div className="space-y-1.5">
           <Label htmlFor="event-end" className="text-xs text-muted-foreground">
-            Ends
+            {t("calendar.eventDetail.ends")}
           </Label>
           <Input
             id="event-end"
@@ -936,26 +948,26 @@ function EditForm({
 
       <div className="space-y-1.5">
         <Label htmlFor="event-location" className="text-xs text-muted-foreground">
-          Location
+          {t("calendar.eventDetail.location")}
         </Label>
         <Input
           id="event-location"
           value={state.location}
           disabled={disabled}
-          placeholder="Add location"
+          placeholder={t("calendar.eventDetail.addLocation")}
           onChange={(e) => setState({ ...state, location: e.target.value })}
         />
       </div>
 
       <div className="space-y-1.5">
         <Label htmlFor="event-description" className="text-xs text-muted-foreground">
-          Description
+          {t("calendar.eventDetail.description")}
         </Label>
         <Textarea
           id="event-description"
           value={state.description}
           disabled={disabled}
-          placeholder="Add notes"
+          placeholder={t("calendar.eventDetail.addNotes")}
           rows={4}
           onChange={(e) => setState({ ...state, description: e.target.value })}
         />

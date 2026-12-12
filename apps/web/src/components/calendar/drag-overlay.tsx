@@ -1,4 +1,5 @@
 import * as React from "react";
+import { useTranslation } from "react-i18next";
 import { format } from "date-fns";
 import { Clock, Calendar, CalendarDays } from "lucide-react";
 import type { Task, TimeBlock, CalendarEvent } from "@open-sunsama/types";
@@ -6,6 +7,7 @@ import { cn } from "@/lib/utils";
 import { formatDuration } from "@/lib/utils";
 import type { DragState, DropPreview } from "@/hooks/useCalendarDnd";
 import { timePattern, timePatternNoPeriod } from "@/lib/time-format";
+import { getDateLocale } from "@/lib/date-locale";
 
 interface DragOverlayProps {
   dragState: DragState | null;
@@ -123,8 +125,13 @@ function TaskDragPreview({ task, dropPreview }: TaskDragPreviewProps) {
           <div className="flex items-center gap-2 text-xs text-primary">
             <Calendar className="h-3 w-3" />
             <span className="font-medium">
-              {format(dropPreview.startTime, timePatternNoPeriod())} -{" "}
-              {format(dropPreview.endTime, timePattern())}
+              {format(dropPreview.startTime, timePatternNoPeriod(), {
+                locale: getDateLocale(),
+              })}{" "}
+              -{" "}
+              {format(dropPreview.endTime, timePattern(), {
+                locale: getDateLocale(),
+              })}
             </span>
           </div>
         </div>
@@ -143,6 +150,7 @@ interface BlockDragPreviewProps {
 }
 
 function BlockDragPreview({ block, dropPreview, dragType }: BlockDragPreviewProps) {
+  const { t } = useTranslation();
   const isResizing = dragType === "resize-top" || dragType === "resize-bottom";
 
   return (
@@ -170,7 +178,9 @@ function BlockDragPreview({ block, dropPreview, dragType }: BlockDragPreviewProp
           className="text-xs mt-1 opacity-80"
           style={{ color: block.color ? "white" : "var(--muted-foreground)" }}
         >
-          {isResizing ? "Resizing..." : "Moving..."}
+          {isResizing
+            ? t("calendar.dragOverlay.resizing")
+            : t("calendar.dragOverlay.moving")}
         </p>
       </div>
 
@@ -192,8 +202,13 @@ function BlockDragPreview({ block, dropPreview, dragType }: BlockDragPreviewProp
           >
             <Calendar className="h-3 w-3" />
             <span>
-              {format(dropPreview.startTime, timePatternNoPeriod())} -{" "}
-              {format(dropPreview.endTime, timePattern())}
+              {format(dropPreview.startTime, timePatternNoPeriod(), {
+                locale: getDateLocale(),
+              })}{" "}
+              -{" "}
+              {format(dropPreview.endTime, timePattern(), {
+                locale: getDateLocale(),
+              })}
             </span>
           </div>
         </div>
@@ -219,6 +234,7 @@ function EventDragPreview({
   dropPreview,
   dragType,
 }: EventDragPreviewProps) {
+  const { t } = useTranslation();
   const isResizing =
     dragType === "resize-event-top" || dragType === "resize-event-bottom";
   const color = event.calendar?.color ?? "#6B7280";
@@ -237,7 +253,9 @@ function EventDragPreview({
           <p className="text-sm font-medium truncate">{event.title}</p>
         </div>
         <p className="mt-1 text-xs text-muted-foreground">
-          {isResizing ? "Resizing event…" : "Moving event…"}
+          {isResizing
+            ? t("calendar.dragOverlay.resizingEvent")
+            : t("calendar.dragOverlay.movingEvent")}
         </p>
       </div>
 
@@ -255,8 +273,13 @@ function EventDragPreview({
           >
             <Calendar className="h-3 w-3" />
             <span>
-              {format(dropPreview.startTime, timePatternNoPeriod())} -{" "}
-              {format(dropPreview.endTime, timePattern())}
+              {format(dropPreview.startTime, timePatternNoPeriod(), {
+                locale: getDateLocale(),
+              })}{" "}
+              -{" "}
+              {format(dropPreview.endTime, timePattern(), {
+                locale: getDateLocale(),
+              })}
             </span>
           </div>
         </div>

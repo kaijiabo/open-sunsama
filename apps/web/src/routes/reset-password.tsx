@@ -1,5 +1,6 @@
 import * as React from "react";
 import { useNavigate, useSearch } from "@tanstack/react-router";
+import { useTranslation } from "react-i18next";
 import { useForm } from "react-hook-form";
 import { Loader2, Eye, EyeOff, ArrowLeft } from "lucide-react";
 import { AuthLayout, AuthHeader, AuthFooter } from "@/components/layout/auth-layout";
@@ -15,6 +16,7 @@ interface ResetPasswordForm {
 }
 
 export default function ResetPasswordPage() {
+  const { t } = useTranslation();
   const navigate = useNavigate();
   const search = useSearch({ from: "/reset-password" });
   const token = (search as { token?: string })?.token || "";
@@ -43,22 +45,22 @@ export default function ResetPasswordPage() {
   React.useEffect(() => {
     if (!token) {
       setResetStatus("error");
-      setErrorMessage("Invalid or missing reset token. Please request a new password reset link.");
+      setErrorMessage(t("auth.reset.invalidToken"));
     }
-  }, [token]);
+  }, [token, t]);
 
   const onSubmit = async (data: ResetPasswordForm) => {
     if (!token) {
       setResetStatus("error");
-      setErrorMessage("Invalid or missing reset token.");
+      setErrorMessage(t("auth.reset.missingToken"));
       return;
     }
 
     if (data.newPassword !== data.confirmPassword) {
       toast({
         variant: "destructive",
-        title: "Passwords don't match",
-        description: "New password and confirmation must match.",
+        title: t("auth.reset.passwordsDontMatch"),
+        description: t("auth.reset.passwordsMustMatch"),
       });
       return;
     }
@@ -73,7 +75,7 @@ export default function ResetPasswordPage() {
       setErrorMessage(
         error instanceof Error
           ? error.message
-          : "Failed to reset password. The link may be invalid or expired."
+          : t("auth.reset.failed")
       );
     } finally {
       setIsLoading(false);
@@ -104,37 +106,37 @@ export default function ResetPasswordPage() {
   return (
     <AuthLayout>
       <AuthHeader
-        title="Reset your password"
-        description="Enter your new password below"
+        title={t("auth.reset.title")}
+        description={t("auth.reset.description")}
       />
 
       <form onSubmit={handleSubmit(onSubmit)} className="grid gap-4">
         {/* New Password */}
         <div className="grid gap-2">
-          <Label htmlFor="newPassword">New Password</Label>
+          <Label htmlFor="newPassword">{t("auth.fields.newPassword")}</Label>
           <div className="relative">
             <Input
               id="newPassword"
               type={showNewPassword ? "text" : "password"}
-              placeholder="Enter your new password"
+              placeholder={t("auth.reset.newPasswordPlaceholder")}
               autoComplete="new-password"
               disabled={isLoading}
               {...register("newPassword", {
-                required: "New password is required",
+                required: t("auth.validation.newPasswordRequired"),
                 minLength: {
                   value: 8,
-                  message: "Password must be at least 8 characters",
+                  message: t("auth.validation.passwordMin8"),
                 },
                 validate: {
                   hasUppercase: (value) =>
                     /[A-Z]/.test(value) ||
-                    "Password must contain at least one uppercase letter",
+                    t("auth.validation.uppercase"),
                   hasLowercase: (value) =>
                     /[a-z]/.test(value) ||
-                    "Password must contain at least one lowercase letter",
+                    t("auth.validation.lowercase"),
                   hasNumber: (value) =>
                     /[0-9]/.test(value) ||
-                    "Password must contain at least one number",
+                    t("auth.validation.number"),
                 },
               })}
             />
@@ -164,18 +166,18 @@ export default function ResetPasswordPage() {
 
         {/* Confirm Password */}
         <div className="grid gap-2">
-          <Label htmlFor="confirmPassword">Confirm Password</Label>
+          <Label htmlFor="confirmPassword">{t("auth.fields.confirmPasswordTitle")}</Label>
           <div className="relative">
             <Input
               id="confirmPassword"
               type={showConfirmPassword ? "text" : "password"}
-              placeholder="Confirm your new password"
+              placeholder={t("auth.reset.confirmPlaceholder")}
               autoComplete="new-password"
               disabled={isLoading}
               {...register("confirmPassword", {
-                required: "Please confirm your new password",
+                required: t("auth.validation.confirmNewPasswordRequired"),
                 validate: (value) =>
-                  value === newPassword || "Passwords do not match",
+                  value === newPassword || t("auth.validation.passwordsMismatch"),
               })}
             />
             <Button
@@ -201,7 +203,7 @@ export default function ResetPasswordPage() {
 
         <Button type="submit" disabled={isLoading} className="w-full h-9 text-[13px]">
           {isLoading && <Loader2 className="mr-1.5 h-3.5 w-3.5 animate-spin" />}
-          Reset Password
+          {t("auth.reset.submit")}
         </Button>
       </form>
 
@@ -212,7 +214,7 @@ export default function ResetPasswordPage() {
           onClick={() => navigate({ to: "/login" })}
         >
           <ArrowLeft className="mr-2 h-4 w-4" />
-          Back to login
+          {t("auth.backToLogin")}
         </Button>
       </AuthFooter>
     </AuthLayout>

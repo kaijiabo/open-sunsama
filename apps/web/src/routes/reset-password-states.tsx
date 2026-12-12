@@ -1,4 +1,5 @@
 import { CheckCircle2, XCircle, ArrowLeft } from "lucide-react";
+import { useTranslation } from "react-i18next";
 import { AuthLayout } from "@/components/layout/auth-layout";
 import { Button } from "@/components/ui";
 
@@ -7,15 +8,16 @@ interface SuccessStateProps {
 }
 
 export function ResetPasswordSuccessState({ onNavigateToLogin }: SuccessStateProps) {
+  const { t } = useTranslation();
   return (
     <AuthLayout>
       <div className="flex flex-col items-center space-y-3 text-center">
         <div className="flex h-12 w-12 items-center justify-center rounded-full bg-green-100 dark:bg-green-900/20">
           <CheckCircle2 className="h-6 w-6 text-green-600 dark:text-green-400" />
         </div>
-        <h1 className="text-lg font-semibold tracking-tight">Password reset successful</h1>
+        <h1 className="text-lg font-semibold tracking-tight">{t("auth.resetState.successTitle")}</h1>
         <p className="text-sm text-muted-foreground max-w-[280px]">
-          Your password has been reset. You can now log in.
+          {t("auth.resetState.successDescription")}
         </p>
       </div>
 
@@ -23,7 +25,7 @@ export function ResetPasswordSuccessState({ onNavigateToLogin }: SuccessStatePro
         className="w-full h-9 text-[13px] mt-4"
         onClick={onNavigateToLogin}
       >
-        Continue to Login
+        {t("auth.resetState.continueToLogin")}
       </Button>
     </AuthLayout>
   );
@@ -40,13 +42,14 @@ export function ResetPasswordErrorState({
   onNavigateToForgotPassword,
   onNavigateToLogin,
 }: ErrorStateProps) {
+  const { t } = useTranslation();
   return (
     <AuthLayout>
       <div className="flex flex-col items-center space-y-3 text-center">
         <div className="flex h-12 w-12 items-center justify-center rounded-full bg-red-100 dark:bg-red-900/20">
           <XCircle className="h-6 w-6 text-red-600 dark:text-red-400" />
         </div>
-        <h1 className="text-lg font-semibold tracking-tight">Reset link invalid</h1>
+        <h1 className="text-lg font-semibold tracking-tight">{t("auth.resetState.errorTitle")}</h1>
         <p className="text-sm text-muted-foreground max-w-[280px]">
           {errorMessage}
         </p>
@@ -57,7 +60,7 @@ export function ResetPasswordErrorState({
           className="w-full h-9 text-[13px]"
           onClick={onNavigateToForgotPassword}
         >
-          Request new reset link
+          {t("auth.resetState.requestNew")}
         </Button>
         <Button
           variant="ghost"
@@ -66,7 +69,7 @@ export function ResetPasswordErrorState({
           onClick={onNavigateToLogin}
         >
           <ArrowLeft className="mr-1.5 h-3.5 w-3.5" />
-          Back to login
+          {t("auth.backToLogin")}
         </Button>
       </div>
     </AuthLayout>

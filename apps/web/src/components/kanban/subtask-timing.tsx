@@ -1,4 +1,5 @@
 import * as React from "react";
+import { useTranslation } from "react-i18next";
 import { ChevronRight, Ellipsis, Pause, Play, Trash2 } from "lucide-react";
 import type { Subtask } from "@open-sunsama/types";
 import { cn, formatDuration } from "@/lib/utils";
@@ -39,13 +40,20 @@ function TimeField({
   subtaskTitle: string;
   onChange: (mins: number | null) => void;
 }) {
+  const { t } = useTranslation();
   const [open, setOpen] = React.useState(false);
+  // Callers pass the label already translated.
+  const labelText = label;
   return (
     <Popover open={open} onOpenChange={setOpen}>
       <PopoverTrigger asChild>
         <button
           type="button"
-          aria-label={`${label} time for ${subtaskTitle}: ${value ? formatDuration(value) : "none"}`}
+          aria-label={t("task.timing.timeForAria", {
+            label: labelText,
+            title: subtaskTitle,
+            value: value ? formatDuration(value) : t("task.timing.none"),
+          })}
           className={cn(
             "w-14 rounded px-1 text-right text-sm tabular-nums transition-colors hover:bg-accent hover:text-foreground focus-visible:ring-1 focus-visible:ring-ring",
             value ? "text-muted-foreground" : "text-muted-foreground/40"
@@ -82,9 +90,12 @@ function MobileSubtaskOptions({
   onSave: (field: TimeFieldLabel, value: number | null) => void;
   onDelete: () => void;
 }) {
+  const { t } = useTranslation();
   const [open, setOpen] = React.useState(false);
   const [field, setField] = React.useState<TimeFieldLabel | null>(null);
   const values = { Actual: subtask.actualMins, Planned: subtask.estimatedMins };
+  const labelText = (label: TimeFieldLabel) =>
+    label === "Actual" ? t("task.modal.actual") : t("task.duration.planned");
   return (
     <Popover
       open={open}
@@ -96,10 +107,14 @@ function MobileSubtaskOptions({
       <PopoverTrigger asChild>
         <button
           type="button"
-          aria-label={`More options for ${subtask.title}`}
+          aria-label={t("task.timing.moreOptionsAria", {
+            title: subtask.title,
+          })}
           aria-description={
             subtask.estimatedMins
-              ? `Planned time: ${formatDuration(subtask.estimatedMins)}`
+              ? t("task.timing.plannedTimeAria", {
+                  duration: formatDuration(subtask.estimatedMins),
+                })
               : undefined
           }
           className="flex h-11 min-w-12 items-center justify-end gap-1 rounded-md pr-0.5 text-muted-foreground hover:bg-accent hover:text-foreground focus-visible:ring-1 focus-visible:ring-ring"
@@ -115,11 +130,11 @@ function MobileSubtaskOptions({
       <PopoverContent
         align="end"
         className="w-auto p-0 [&_button:focus-visible]:ring-1 [&_button:focus-visible]:ring-ring"
-        aria-label="Subtask options"
+        aria-label={t("task.timing.subtaskOptions")}
       >
         {field ? (
           <DurationPicker
-            label={field}
+            label={labelText(field)}
             value={values[field]}
             onClose={() => setOpen(false)}
             onChange={(value) => {
@@ -139,13 +154,13 @@ function MobileSubtaskOptions({
                   onClick={() => setField(label)}
                   className="flex min-h-11 w-full items-center gap-2 rounded-md px-2.5 text-sm enabled:hover:bg-accent disabled:text-muted-foreground"
                 >
-                  {label} time
+                  {t("task.timing.fieldTime", { label: labelText(label) })}
                   <span className="ml-auto text-xs tabular-nums text-muted-foreground">
                     {ticking
                       ? formatClock(seconds)
                       : values[label]
                         ? formatDuration(values[label])
-                        : "Set"}
+                        : t("task.timing.set")}
                   </span>
                   <ChevronRight
                     className={cn(
@@ -159,14 +174,16 @@ function MobileSubtaskOptions({
             <div className="my-1 border-t" />
             <button
               type="button"
-              aria-label={`Delete subtask: ${subtask.title}`}
+              aria-label={t("task.timing.deleteAria", {
+                title: subtask.title,
+              })}
               onClick={() => {
                 setOpen(false);
                 onDelete();
               }}
               className="flex min-h-11 w-full items-center gap-2 rounded-md px-2.5 text-sm text-destructive hover:bg-destructive/10 dark:text-red-400"
             >
-              <Trash2 className="size-3.5" /> Delete subtask
+              <Trash2 className="size-3.5" /> {t("task.timing.deleteSubtask")}
             </button>
           </div>
         )}
@@ -186,6 +203,7 @@ export function SubtaskTiming({
   subtask: Subtask;
   onMobileDelete?: () => void;
 }) {
+  const { t } = useTranslation();
   const toggle = useSubtaskTimerToggle();
   const update = useUpdateSubtask();
   const { running, seconds } = useLiveSeconds(subtask);
@@ -194,7 +212,9 @@ export function SubtaskTiming({
     estimatedMins?: number | null;
   }) => update.mutate({ taskId: subtask.taskId, subtaskId: subtask.id, data });
   const timerProps = {
-    "aria-label": `${running ? "Stop" : "Start"} subtask timer: ${subtask.title}`,
+    "aria-label": running
+      ? t("task.timing.stopTimerAria", { title: subtask.title })
+      : t("task.timing.startTimerAria", { title: subtask.title }),
     disabled: subtask.completed && !running,
     onClick: (event: React.MouseEvent) => {
       if (isSingleClick(event)) void toggle(subtask.taskId, subtask.id);
@@ -244,14 +264,14 @@ export function SubtaskTiming({
       ) : (
         <TimeField
           value={subtask.actualMins}
-          label="Actual"
+          label={t("task.modal.actual")}
           subtaskTitle={subtask.title}
           onChange={(mins) => save({ actualMins: mins })}
         />
       )}
       <TimeField
         value={subtask.estimatedMins}
-        label="Planned"
+        label={t("task.duration.planned")}
         subtaskTitle={subtask.title}
         onChange={(mins) => save({ estimatedMins: mins })}
       />
@@ -268,7 +288,7 @@ export function SubtaskTiming({
         )}
       >
         <TimerIcon className="size-3.5" />
-        {running ? "Stop" : "Start"}
+        {running ? t("task.modal.stop") : t("task.modal.start")}
       </button>
     </div>
   );

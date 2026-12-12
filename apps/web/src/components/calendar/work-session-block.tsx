@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import {
   format,
   differenceInMinutes,
@@ -13,6 +14,7 @@ import { cn } from "@/lib/utils";
 import { calculateYFromTime, HOUR_HEIGHT } from "@/hooks/useCalendarDnd";
 import type { LayoutItem, LayoutResult } from "./event-layout";
 import { timePattern, timePatternNoPeriod } from "@/lib/time-format";
+import { getDateLocale } from "@/lib/date-locale";
 
 const COLUMN_GAP_PCT = 1; // gap between side-by-side overlapping items
 const DEFAULT_COLOR = "#3B82F6"; // blue, the same default planned blocks use
@@ -83,6 +85,7 @@ export function WorkSessionBlock({
   layout = { lane: 0, columnCount: 1 },
   onClick,
 }: WorkSessionBlockProps) {
+  const { t } = useTranslation();
   const color = plannedColor(session, displayDate, blocks);
   const startTime = new Date(session.startedAt);
   const endTime = new Date(session.endedAt);
@@ -91,8 +94,15 @@ export function WorkSessionBlock({
   const height =
     (differenceInMinutes(visible.end, visible.start) / 60) * HOUR_HEIGHT;
   const timeLabel = session.isRunning
-    ? `Working since ${format(startTime, timePattern())}`
-    : `Worked ${format(startTime, timePatternNoPeriod())} – ${format(endTime, timePattern())}`;
+    ? t("workSession.workingSince", {
+        time: format(startTime, timePattern(), { locale: getDateLocale() }),
+      })
+    : t("workSession.worked", {
+        start: format(startTime, timePatternNoPeriod(), {
+          locale: getDateLocale(),
+        }),
+        end: format(endTime, timePattern(), { locale: getDateLocale() }),
+      });
 
   return (
     <button

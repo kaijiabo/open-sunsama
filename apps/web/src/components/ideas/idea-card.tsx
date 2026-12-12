@@ -1,4 +1,5 @@
 import { Link } from "@tanstack/react-router";
+import { useTranslation } from "react-i18next";
 import { DurationPicker } from "@/components/ui/duration-picker";
 import { PriorityMenu } from "@/components/kanban/priority-menu";
 import * as React from "react";
@@ -115,24 +116,29 @@ function IdeaMenuItems({
   handlers: IdeaMenuHandlers;
   otherColumns: IdeaColumn[];
 }) {
+  const { t } = useTranslation();
   return (
     <>
       <C.Item onSelect={handlers.onAddToToday}>
         <LayoutGrid className="mr-2 h-4 w-4" />
-        Add to Today
+        {t("ideas.card.addToToday")}
       </C.Item>
       <C.Item onSelect={handlers.onSendToBacklog}>
         <Inbox className="mr-2 h-4 w-4" />
-        Send to Backlog
+        {t("ideas.card.sendToBacklog")}
       </C.Item>
       <C.Sub>
         <C.SubTrigger>
           <Calendar className="mr-2 h-4 w-4" />
-          Schedule
+          {t("ideas.card.schedule")}
         </C.SubTrigger>
         <C.SubContent>
-          <C.Item onSelect={handlers.onScheduleTomorrow}>Tomorrow</C.Item>
-          <C.Item onSelect={handlers.onScheduleNextWeek}>Next week</C.Item>
+          <C.Item onSelect={handlers.onScheduleTomorrow}>
+            {t("common.tomorrow")}
+          </C.Item>
+          <C.Item onSelect={handlers.onScheduleNextWeek}>
+            {t("ideas.card.nextWeek")}
+          </C.Item>
         </C.SubContent>
       </C.Sub>
 
@@ -140,13 +146,13 @@ function IdeaMenuItems({
 
       <C.Item onSelect={handlers.onEdit}>
         <Pencil className="mr-2 h-4 w-4" />
-        Edit
+        {t("common.edit")}
       </C.Item>
       {otherColumns.length > 0 && (
         <C.Sub>
           <C.SubTrigger>
             <Columns3 className="mr-2 h-4 w-4" />
-            Move to column
+            {t("ideas.card.moveToColumn")}
           </C.SubTrigger>
           <C.SubContent>
             {otherColumns.map((col) => (
@@ -168,7 +174,7 @@ function IdeaMenuItems({
         className="text-destructive focus:text-destructive focus:bg-destructive/10"
       >
         <Trash2 className="mr-2 h-4 w-4" />
-        Delete
+        {t("common.delete")}
       </C.Item>
     </>
   );
@@ -187,6 +193,7 @@ export function IdeaCard({
   overlay,
   dragDisabled,
 }: IdeaCardProps) {
+  const { t } = useTranslation();
   const [menuOpen, setMenuOpen] = React.useState(false);
   const [editOpen, setEditOpen] = React.useState(false);
   const [priorityOpen, setPriorityOpen] = React.useState(false);
@@ -367,7 +374,7 @@ export function IdeaCard({
             <PopoverTrigger asChild>
               <button
                 type="button"
-                aria-label="Estimated time"
+                aria-label={t("ideas.card.estimatedTime")}
                 onClick={(e) => e.stopPropagation()}
                 className={cn(
                   "shrink-0 rounded bg-muted/50 px-1.5 py-0.5",
@@ -393,7 +400,7 @@ export function IdeaCard({
           <PopoverTrigger asChild>
             <button
               type="button"
-              aria-label="Priority"
+              aria-label={t("ideas.card.priority")}
               onClick={(e) => e.stopPropagation()}
               className={cn(
                 "shrink-0 rounded px-1.5 py-0.5 text-[10px] font-semibold transition-all duration-150",
@@ -420,7 +427,7 @@ export function IdeaCard({
         {inPlanner && (
           <Link to="/app/focus/$taskId" params={{ taskId: idea.promotedTaskId! }} onClick={(e) => e.stopPropagation()} className="inline-flex items-center gap-1 text-[11px] font-medium text-emerald-600 hover:underline dark:text-emerald-400">
             <Check className="h-3 w-3" strokeWidth={2.5} />
-            Open task
+            {t("ideas.card.openTask")}
           </Link>
         )}
       </div>
@@ -442,7 +449,7 @@ export function IdeaCard({
             <DropdownMenuTrigger asChild>
               <button
                 className="flex h-6 w-6 items-center justify-center rounded-md text-muted-foreground hover:bg-muted hover:text-foreground"
-                aria-label="Idea actions"
+                aria-label={t("ideas.card.actions")}
               >
                 <MoreHorizontal className="h-3.5 w-3.5" />
               </button>

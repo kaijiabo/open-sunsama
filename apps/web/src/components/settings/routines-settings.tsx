@@ -1,4 +1,5 @@
 import * as React from "react";
+import { useTranslation } from "react-i18next";
 import { format } from "date-fns";
 import { Repeat, Square, Trash2, MoreHorizontal, Search } from "lucide-react";
 import {
@@ -25,9 +26,11 @@ import {
   getScheduleDescription,
   formatTimeOfDay,
 } from "@/components/kanban/repeat-config-popover";
+import { getDateLocale } from "@/lib/date-locale";
 import type { TaskSeriesWithMeta } from "@open-sunsama/types";
 
 export function RoutinesSettings() {
+  const { t } = useTranslation();
   const [searchQuery, setSearchQuery] = React.useState("");
   const [confirmDialogOpen, setConfirmDialogOpen] = React.useState(false);
   const [confirmAction, setConfirmAction] = React.useState<{
@@ -69,10 +72,9 @@ export function RoutinesSettings() {
   return (
     <div className="space-y-6">
       <div>
-        <h2 className="text-lg font-semibold">Routines</h2>
+        <h2 className="text-lg font-semibold">{t("routines.title")}</h2>
         <p className="text-sm text-muted-foreground mt-1">
-          Manage your recurring tasks. Create a routine by right-clicking any
-          task and selecting "Repeat..."
+          {t("routines.settingsDescription")}
         </p>
       </div>
 
@@ -80,7 +82,7 @@ export function RoutinesSettings() {
       <div className="relative">
         <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
         <Input
-          placeholder="Search routines..."
+          placeholder={t("routines.searchPlaceholder")}
           value={searchQuery}
           onChange={(e) => setSearchQuery(e.target.value)}
           className="pl-9"
@@ -100,7 +102,9 @@ export function RoutinesSettings() {
       ) : seriesList.length === 0 ? (
         <div className="text-center py-8 border border-dashed rounded-lg">
           <Repeat className="h-8 w-8 text-muted-foreground/50 mx-auto mb-3" />
-          <p className="text-sm text-muted-foreground">No routines yet</p>
+          <p className="text-sm text-muted-foreground">
+            {t("routines.emptyTitle")}
+          </p>
         </div>
       ) : (
         <div className="space-y-2">
@@ -121,13 +125,17 @@ export function RoutinesSettings() {
           <DialogHeader>
             <DialogTitle>
               {confirmAction?.type === "stop"
-                ? "Stop repeating?"
-                : "Stop and delete?"}
+                ? t("routines.dialog.stopTitle")
+                : t("routines.dialog.deleteTitle")}
             </DialogTitle>
             <DialogDescription>
               {confirmAction?.type === "stop"
-                ? `"${confirmAction.series.title}" will stop repeating. Existing instances will be kept.`
-                : `"${confirmAction?.series.title}" will stop repeating and all incomplete instances will be deleted.`}
+                ? t("routines.dialog.stopDescription", {
+                    title: confirmAction.series.title,
+                  })
+                : t("routines.dialog.deleteDescription", {
+                    title: confirmAction?.series.title,
+                  })}
             </DialogDescription>
           </DialogHeader>
           <DialogFooter>
@@ -135,7 +143,7 @@ export function RoutinesSettings() {
               variant="outline"
               onClick={() => setConfirmDialogOpen(false)}
             >
-              Cancel
+              {t("routines.dialog.cancel")}
             </Button>
             <Button
               onClick={handleConfirmAction}
@@ -144,8 +152,8 @@ export function RoutinesSettings() {
               }
             >
               {confirmAction?.type === "stop"
-                ? "Stop repeating"
-                : "Stop and delete"}
+                ? t("routines.stopRepeating")
+                : t("routines.stopAndDelete")}
             </Button>
           </DialogFooter>
         </DialogContent>
@@ -161,6 +169,7 @@ interface RoutineRowProps {
 }
 
 function RoutineRow({ series, onStop, onDelete }: RoutineRowProps) {
+  const { t } = useTranslation();
   const scheduleDesc = getScheduleDescription({
     recurrenceType: series.recurrenceType,
     frequency: series.frequency,
@@ -185,21 +194,26 @@ function RoutineRow({ series, onStop, onDelete }: RoutineRowProps) {
         <h3 className="font-medium text-sm truncate">{series.title}</h3>
         <p className="text-xs text-muted-foreground">
           {scheduleDesc}
-          {formattedTime && ` · at ~${formattedTime}`}
+          {formattedTime &&
+            ` · ${t("routines.atApprox", { time: formattedTime })}`}
         </p>
       </div>
 
       <div className="flex items-center gap-3 text-xs text-muted-foreground shrink-0">
         <div className="text-right hidden sm:block">
-          <div className="text-muted-foreground/70">Started</div>
+          <div className="text-muted-foreground/70">
+            {t("routines.started")}
+          </div>
           <div className="font-medium text-foreground">
-            {format(startDate, "MMM d, yyyy")}
+            {format(startDate, "MMM d, yyyy", { locale: getDateLocale() })}
           </div>
         </div>
 
         {series.instanceCount !== undefined && (
           <div className="text-right hidden sm:block">
-            <div className="text-muted-foreground/70">Instances</div>
+            <div className="text-muted-foreground/70">
+              {t("routines.instances")}
+            </div>
             <div className="font-medium text-foreground">
               {series.instanceCount}
             </div>
@@ -215,7 +229,7 @@ function RoutineRow({ series, onStop, onDelete }: RoutineRowProps) {
           <DropdownMenuContent align="end" className="w-48">
             <DropdownMenuItem onSelect={onStop}>
               <Square className="mr-2 h-4 w-4" />
-              Stop repeating
+              {t("routines.stopRepeating")}
             </DropdownMenuItem>
             <DropdownMenuSeparator />
             <DropdownMenuItem
@@ -223,7 +237,7 @@ function RoutineRow({ series, onStop, onDelete }: RoutineRowProps) {
               className="text-destructive focus:text-destructive"
             >
               <Trash2 className="mr-2 h-4 w-4" />
-              Stop and delete
+              {t("routines.stopAndDelete")}
             </DropdownMenuItem>
           </DropdownMenuContent>
         </DropdownMenu>

@@ -9,6 +9,7 @@ import type {
   UpdateIdeaSubtaskInput,
 } from "@open-sunsama/types";
 import { getApi } from "@/lib/api";
+import i18n from "@/i18n";
 import { useUndoRedo } from "@/hooks/useUndoRedo";
 import { ideaSubtaskKeys } from "@/lib/query-keys";
 
@@ -128,7 +129,9 @@ export function useUpdateIdeaSubtask() {
       const nextCompleted = input.completed;
       try {
         record({
-          label: nextCompleted ? "Complete subtask" : "Uncomplete subtask",
+          label: nextCompleted
+            ? i18n.t("ideas.undo.completeSubtask")
+            : i18n.t("ideas.undo.uncompleteSubtask"),
           undo: async () => {
             await getApi().ideas.subtasks.update(ideaId, subtaskId, {
               completed: prevCompleted,

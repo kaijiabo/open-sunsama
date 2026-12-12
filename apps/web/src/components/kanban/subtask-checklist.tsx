@@ -1,4 +1,5 @@
 import * as React from "react";
+import { useTranslation } from "react-i18next";
 import {
   DndContext,
   closestCenter,
@@ -50,6 +51,7 @@ export function SubtaskChecklist({
   className,
   showHeader = true,
 }: SubtaskChecklistProps) {
+  const { t } = useTranslation();
   const { data: subtasks = [], isLoading } = useSubtasks(taskId);
   const createSubtask = useCreateSubtask();
   const updateSubtask = useUpdateSubtask();
@@ -107,7 +109,7 @@ export function SubtaskChecklist({
       {showHeader && total > 0 && (
         <div className="mb-1.5 flex items-center gap-2.5">
           <span className="text-xs font-medium text-muted-foreground">
-            Subtasks
+            {t("subtask.header")}
           </span>
           <div
             className="h-1 w-16 overflow-hidden rounded-full bg-muted"
@@ -115,7 +117,7 @@ export function SubtaskChecklist({
             aria-valuemin={0}
             aria-valuemax={total}
             aria-valuenow={done}
-            aria-label="Subtasks completed"
+            aria-label={t("subtask.progressAria")}
           >
             <div
               className={cn(
@@ -142,7 +144,7 @@ export function SubtaskChecklist({
             items={subtasks.map((s) => s.id)}
             strategy={verticalListSortingStrategy}
           >
-            <ul role="list" aria-label="Subtasks" className="space-y-px">
+            <ul role="list" aria-label={t("subtask.listLabel")} className="space-y-px">
               {subtasks.map((subtask) => (
                 <SortableSubtaskItem
                   key={subtask.id}

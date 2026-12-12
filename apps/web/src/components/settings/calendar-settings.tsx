@@ -1,4 +1,5 @@
 import * as React from "react";
+import { useTranslation } from "react-i18next";
 import { Clock, Loader2, Plus } from "lucide-react";
 import {
   Card,
@@ -33,6 +34,7 @@ import { AccountCard } from "./calendar-account-card";
 import { RemoveAccountDialog } from "./remove-account-dialog";
 
 function WorkingHoursCard() {
+  const { t } = useTranslation();
   const { user, updateUser } = useAuth();
   const [isSaving, setIsSaving] = React.useState(false);
 
@@ -42,7 +44,10 @@ function WorkingHoursCard() {
   const handleStartChange = async (value: string) => {
     const hour = parseInt(value, 10);
     if (hour >= workEndHour) {
-      toast({ variant: "destructive", title: "Start time must be before end time" });
+      toast({
+        variant: "destructive",
+        title: t("settings.calendars.workingHours.startBeforeEnd"),
+      });
       return;
     }
     setIsSaving(true);
@@ -54,13 +59,16 @@ function WorkingHoursCard() {
       },
     });
     setIsSaving(false);
-    toast({ title: "Working hours updated" });
+    toast({ title: t("settings.calendars.workingHours.updated") });
   };
 
   const handleEndChange = async (value: string) => {
     const hour = parseInt(value, 10);
     if (hour <= workStartHour) {
-      toast({ variant: "destructive", title: "End time must be after start time" });
+      toast({
+        variant: "destructive",
+        title: t("settings.calendars.workingHours.endAfterStart"),
+      });
       return;
     }
     setIsSaving(true);
@@ -72,7 +80,7 @@ function WorkingHoursCard() {
       },
     });
     setIsSaving(false);
-    toast({ title: "Working hours updated" });
+    toast({ title: t("settings.calendars.workingHours.updated") });
   };
 
   return (
@@ -80,16 +88,16 @@ function WorkingHoursCard() {
       <CardHeader>
         <CardTitle className="flex items-center gap-2">
           <Clock className="h-5 w-5" />
-          Working Hours
+          {t("settings.calendars.workingHours.title")}
         </CardTitle>
         <CardDescription>
-          Set your working hours for auto-scheduling. Tasks will be scheduled within these hours when possible.
+          {t("settings.calendars.workingHours.description")}
         </CardDescription>
       </CardHeader>
       <CardContent>
         <div className="flex items-end gap-3">
           <div className="min-w-0 flex-1 space-y-2">
-            <Label>Start time</Label>
+            <Label>{t("settings.calendars.workingHours.startTime")}</Label>
             <Select value={String(workStartHour)} onValueChange={handleStartChange} disabled={isSaving}>
               <SelectTrigger className="w-full">
                 <SelectValue />
@@ -103,9 +111,11 @@ function WorkingHoursCard() {
               </SelectContent>
             </Select>
           </div>
-          <span className="pb-2 text-muted-foreground">to</span>
+          <span className="pb-2 text-muted-foreground">
+            {t("settings.calendars.workingHours.to")}
+          </span>
           <div className="min-w-0 flex-1 space-y-2">
-            <Label>End time</Label>
+            <Label>{t("settings.calendars.workingHours.endTime")}</Label>
             <Select value={String(workEndHour)} onValueChange={handleEndChange} disabled={isSaving}>
               <SelectTrigger className="w-full">
                 <SelectValue />
@@ -126,6 +136,7 @@ function WorkingHoursCard() {
 }
 
 function CalendarDisplayCard() {
+  const { t } = useTranslation();
   const { user, updateUser } = useAuth();
   const [isSaving, setIsSaving] = React.useState(false);
 
@@ -136,7 +147,7 @@ function CalendarDisplayCard() {
   const savePreference = async (
     key: "showDeclinedEvents" | "showProjectedTasks" | "showActualTime",
     checked: boolean,
-    toastTitle: string
+    toastTitleKey: string
   ) => {
     setIsSaving(true);
     await updateUser({
@@ -146,20 +157,22 @@ function CalendarDisplayCard() {
       },
     });
     setIsSaving(false);
-    toast({ title: toastTitle });
+    toast({ title: t(toastTitleKey) });
   };
 
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Calendar Display</CardTitle>
+        <CardTitle>{t("settings.calendars.display.title")}</CardTitle>
       </CardHeader>
       <CardContent className="space-y-4">
         <div className="flex items-center justify-between gap-4">
           <div className="space-y-0.5">
-            <Label htmlFor="show-declined-events">Show declined events</Label>
+            <Label htmlFor="show-declined-events">
+              {t("settings.calendars.display.showDeclinedLabel")}
+            </Label>
             <p className="text-sm text-muted-foreground">
-              Keep meetings you declined on your calendar, faded and struck through
+              {t("settings.calendars.display.showDeclinedDescription")}
             </p>
           </div>
           <Switch
@@ -169,7 +182,9 @@ function CalendarDisplayCard() {
               savePreference(
                 "showDeclinedEvents",
                 checked,
-                checked ? "Declined events shown" : "Declined events hidden"
+                checked
+                  ? "settings.calendars.display.declinedShown"
+                  : "settings.calendars.display.declinedHidden"
               )
             }
             disabled={isSaving}
@@ -177,9 +192,11 @@ function CalendarDisplayCard() {
         </div>
         <div className="flex items-center justify-between gap-4">
           <div className="space-y-0.5">
-            <Label htmlFor="show-projected-tasks">Show projected tasks</Label>
+            <Label htmlFor="show-projected-tasks">
+              {t("settings.calendars.display.showProjectedLabel")}
+            </Label>
             <p className="text-sm text-muted-foreground">
-              Draw dotted blocks on the board's calendar for tasks with no time block yet
+              {t("settings.calendars.display.showProjectedDescription")}
             </p>
           </div>
           <Switch
@@ -189,7 +206,9 @@ function CalendarDisplayCard() {
               savePreference(
                 "showProjectedTasks",
                 checked,
-                checked ? "Projected tasks shown" : "Projected tasks hidden"
+                checked
+                  ? "settings.calendars.display.projectedShown"
+                  : "settings.calendars.display.projectedHidden"
               )
             }
             disabled={isSaving}
@@ -197,9 +216,11 @@ function CalendarDisplayCard() {
         </div>
         <div className="flex items-center justify-between gap-4">
           <div className="space-y-0.5">
-            <Label htmlFor="show-actual-time">Show actual time on calendar</Label>
+            <Label htmlFor="show-actual-time">
+              {t("settings.calendars.display.showActualLabel")}
+            </Label>
             <p className="text-sm text-muted-foreground">
-              Show when you worked on tasks, from their timers, next to your planned time blocks
+              {t("settings.calendars.display.showActualDescription")}
             </p>
           </div>
           <Switch
@@ -209,7 +230,9 @@ function CalendarDisplayCard() {
               savePreference(
                 "showActualTime",
                 checked,
-                checked ? "Actual time shown" : "Actual time hidden"
+                checked
+                  ? "settings.calendars.display.actualShown"
+                  : "settings.calendars.display.actualHidden"
               )
             }
             disabled={isSaving}
@@ -225,6 +248,7 @@ function CalendarDisplayCard() {
  * Manages calendar account connections and individual calendar settings
  */
 export function CalendarSettings() {
+  const { t } = useTranslation();
   const [iCloudDialogOpen, setICloudDialogOpen] = React.useState(false);
   const [removeDialogOpen, setRemoveDialogOpen] = React.useState(false);
   const [accountToRemove, setAccountToRemove] = React.useState<Parameters<typeof RemoveAccountDialog>[0]["account"]>(null);
@@ -284,15 +308,17 @@ export function CalendarSettings() {
     return (
       <Card>
         <CardHeader>
-          <CardTitle>Calendar Integration</CardTitle>
+          <CardTitle>{t("settings.calendars.integration.title")}</CardTitle>
           <CardDescription>
-            Connect your calendars to see events alongside tasks
+            {t("settings.calendars.integration.descriptionLoading")}
           </CardDescription>
         </CardHeader>
         <CardContent>
           <div className="flex items-center justify-center py-12">
             <Loader2 className="h-6 w-6 animate-spin text-muted-foreground" />
-            <span className="ml-2 text-sm text-muted-foreground">Loading...</span>
+            <span className="ml-2 text-sm text-muted-foreground">
+              {t("settings.calendars.loading")}
+            </span>
           </div>
         </CardContent>
       </Card>
@@ -305,10 +331,9 @@ export function CalendarSettings() {
       <CalendarDisplayCard />
       <Card>
         <CardHeader>
-          <CardTitle>Calendar Integration</CardTitle>
+          <CardTitle>{t("settings.calendars.integration.title")}</CardTitle>
           <CardDescription>
-            Connect your calendars to see events alongside tasks and avoid
-            double-booking
+            {t("settings.calendars.integration.description")}
           </CardDescription>
         </CardHeader>
 
@@ -325,7 +350,7 @@ export function CalendarSettings() {
               ) : (
                 <GoogleIcon className="mr-2 h-4 w-4" />
               )}
-              Add Google Calendar
+              {t("settings.calendars.addGoogle")}
             </Button>
             <Button 
               variant="outline" 
@@ -337,18 +362,20 @@ export function CalendarSettings() {
               ) : (
                 <OutlookIcon className="mr-2 h-4 w-4" />
               )}
-              Add Outlook
+              {t("settings.calendars.addOutlook")}
             </Button>
             <Button variant="outline" onClick={() => setICloudDialogOpen(true)}>
               <ICloudIcon className="mr-2 h-4 w-4" />
-              Add iCloud / CalDAV
+              {t("settings.calendars.addICloud")}
             </Button>
           </div>
 
           {/* Connected accounts */}
           {accounts && accounts.length > 0 ? (
             <div className="space-y-4">
-              <h3 className="text-sm font-medium">Connected Accounts</h3>
+              <h3 className="text-sm font-medium">
+                {t("settings.calendars.connectedAccounts")}
+              </h3>
               {accounts.map((account) => (
                 <AccountCard
                   key={account.id}
@@ -377,9 +404,11 @@ export function CalendarSettings() {
           ) : (
             <div className="rounded-lg border border-dashed p-8 text-center">
               <Plus className="mx-auto h-8 w-8 text-muted-foreground/50" />
-              <h3 className="mt-2 text-sm font-medium">No calendars connected</h3>
+              <h3 className="mt-2 text-sm font-medium">
+                {t("settings.calendars.emptyTitle")}
+              </h3>
               <p className="mt-1 text-xs text-muted-foreground">
-                Connect a calendar account to see your events alongside tasks
+                {t("settings.calendars.emptyDescription")}
               </p>
             </div>
           )}

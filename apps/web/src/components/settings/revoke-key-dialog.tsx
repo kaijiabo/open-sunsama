@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { AlertTriangle, Loader2 } from "lucide-react";
 import {
   Dialog,
@@ -29,6 +30,7 @@ export function RevokeKeyDialog({
   onConfirm,
   isLoading = false,
 }: RevokeKeyDialogProps) {
+  const { t } = useTranslation();
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="sm:max-w-md">
@@ -38,9 +40,9 @@ export function RevokeKeyDialog({
               <AlertTriangle className="h-5 w-5 text-destructive" />
             </div>
             <div>
-              <DialogTitle>Revoke API Key</DialogTitle>
+              <DialogTitle>{t("apiKeys.revoke.title")}</DialogTitle>
               <DialogDescription>
-                This action cannot be undone
+                {t("apiKeys.revoke.cannotUndo")}
               </DialogDescription>
             </div>
           </div>
@@ -48,8 +50,7 @@ export function RevokeKeyDialog({
 
         <div className="space-y-4 py-4">
           <p className="text-sm text-muted-foreground">
-            Are you sure you want to revoke this API key? Any applications or
-            services using this key will immediately lose access.
+            {t("apiKeys.revoke.description")}
           </p>
 
           {apiKey && (
@@ -63,11 +64,10 @@ export function RevokeKeyDialog({
 
           <div className="rounded-lg border border-destructive/20 bg-destructive/5 p-3">
             <p className="text-sm font-medium text-destructive">
-              Warning: This action is permanent
+              {t("apiKeys.revoke.warningTitle")}
             </p>
             <p className="text-xs text-destructive/80">
-              Once revoked, this key cannot be reactivated. You will need to
-              create a new key and update all applications using this key.
+              {t("apiKeys.revoke.warningBody")}
             </p>
           </div>
         </div>
@@ -78,7 +78,7 @@ export function RevokeKeyDialog({
             onClick={() => onOpenChange(false)}
             disabled={isLoading}
           >
-            Cancel
+            {t("apiKeys.revoke.cancel")}
           </Button>
           <Button
             variant="destructive"
@@ -86,7 +86,7 @@ export function RevokeKeyDialog({
             disabled={isLoading}
           >
             {isLoading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
-            Revoke Key
+            {t("apiKeys.revoke.confirm")}
           </Button>
         </DialogFooter>
       </DialogContent>

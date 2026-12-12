@@ -1,4 +1,5 @@
 import * as React from "react";
+import { useTranslation } from "react-i18next";
 import { useParams, useNavigate } from "@tanstack/react-router";
 import { ArrowLeft, Loader2, Check, X, Calendar, MoreHorizontal, Trash2, Copy } from "lucide-react";
 import { format, parse, addDays, startOfWeek } from "date-fns";
@@ -24,6 +25,7 @@ import { SubtaskSizeContext } from "@/components/kanban/subtask-size";
 import type { FocusTimerRef } from "@/components/focus/focus-timer";
 import { shouldIgnoreShortcut, matchesTimeEditShortcut } from "@/hooks/useKeyboardShortcuts";
 import { cn } from "@/lib/utils";
+import { getDateLocale } from "@/lib/date-locale";
 import { TaskSeriesBanner } from "@/components/kanban/task-series-banner";
 import { toast } from "@/hooks/use-toast";
 import type { TaskPriority } from "@open-sunsama/types";
@@ -33,6 +35,7 @@ import type { TaskPriority } from "@open-sunsama/types";
  * Clean, minimal design focused on the task at hand
  */
 export default function FocusPage() {
+  const { t } = useTranslation();
   const { taskId } = useParams({ from: "/app/focus/$taskId" });
   const navigate = useNavigate();
   const { data: task, isLoading, error } = useTask(taskId);
@@ -118,11 +121,11 @@ export default function FocusPage() {
 
   const handleDelete = React.useCallback(() => {
     if (!task) return;
-    if (confirm("Are you sure you want to delete this task?")) {
+    if (confirm(t("focus.page.deleteConfirm"))) {
       deleteTask.mutate(task.id);
       goBack();
     }
-  }, [task, deleteTask, goBack]);
+  }, [task, deleteTask, goBack, t]);
 
   const handleDuplicate = React.useCallback(() => {
     if (!task) return;
@@ -133,8 +136,8 @@ export default function FocusPage() {
       scheduledDate: task.scheduledDate ?? undefined,
       estimatedMins: task.estimatedMins ?? undefined,
     });
-    toast({ title: "Task duplicated" });
-  }, [task, createTask]);
+    toast({ title: t("focus.page.duplicated") });
+  }, [task, createTask, t]);
 
   // Handle keyboard shortcuts (Esc to close, Space to toggle timer, E/W for time editing)
   React.useEffect(() => {
@@ -184,7 +187,12 @@ export default function FocusPage() {
         e.preventDefault();
         const tomorrow = addDays(new Date(), 1);
         handleScheduledDateChange(format(tomorrow, "yyyy-MM-dd"));
-        toast({ title: "Snoozed one day", description: `Scheduled for ${format(tomorrow, "EEEE, MMM d")}.` });
+        toast({
+          title: t("focus.page.snoozedOneDay"),
+          description: t("focus.page.scheduledFor", {
+            date: format(tomorrow, "EEEE, MMM d", { locale: getDateLocale() }),
+          }),
+        });
         return;
       }
 
@@ -193,7 +201,12 @@ export default function FocusPage() {
         e.preventDefault();
         const nextMonday = addDays(startOfWeek(new Date(), { weekStartsOn: 1 }), 7);
         handleScheduledDateChange(format(nextMonday, "yyyy-MM-dd"));
-        toast({ title: "Moved to next week", description: `Scheduled for ${format(nextMonday, "EEEE, MMM d")}.` });
+        toast({
+          title: t("focus.page.movedToNextWeek"),
+          description: t("focus.page.scheduledFor", {
+            date: format(nextMonday, "EEEE, MMM d", { locale: getDateLocale() }),
+          }),
+        });
         return;
       }
 
@@ -201,13 +214,13 @@ export default function FocusPage() {
       if ((e.key === "z" || e.key === "Z") && !e.shiftKey) {
         e.preventDefault();
         handleScheduledDateChange(null);
-        toast({ title: "Moved to backlog" });
+        toast({ title: t("focus.page.movedToBacklog") });
         return;
       }
     };
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [navigate, goBack, handleScheduledDateChange]);
+  }, [navigate, goBack, handleScheduledDateChange, t]);
 
   // Auto-save notes on blur with debounce
   const saveNotesTimeoutRef = React.useRef<NodeJS.Timeout | null>(null);
@@ -302,10 +315,10 @@ export default function FocusPage() {
   if (error || !task) {
     return (
       <div className="fixed inset-0 z-50 flex flex-col items-center justify-center gap-4 bg-background">
-        <p className="text-muted-foreground">Task not found</p>
+        <p className="text-muted-foreground">{t("focus.page.notFound")}</p>
         <Button variant="outline" size="sm" onClick={handleClose}>
           <ArrowLeft className="mr-2 h-4 w-4" />
-          Back to tasks
+          {t("focus.page.backToTasks")}
         </Button>
       </div>
     );
@@ -321,20 +334,20 @@ export default function FocusPage() {
     <div className="fixed inset-0 z-50 overflow-auto bg-surface">
       {/* Top bar: back on the left, actions on the right, no chrome. */}
       <div className="sticky top-0 z-10 flex h-14 items-center justify-between bg-surface/90 px-4 backdrop-blur-xs sm:px-6">
-        <WithShortcut label="Back" keys={["Esc"]} side="bottom">
+        <WithShortcut label={t("common.back")} keys={["Esc"]} side="bottom">
           <button
             onClick={handleClose}
             className="flex h-8 items-center gap-1.5 rounded-md px-2 text-sm text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
           >
             <ArrowLeft className="h-4 w-4" />
-            Back
+            {t("common.back")}
           </button>
         </WithShortcut>
         <div className="flex items-center gap-0.5">
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
               <button
-                aria-label="More actions"
+                aria-label={t("focus.page.moreActions")}
                 className="flex h-8 w-8 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
               >
                 <MoreHorizontal className="h-4 w-4" />
@@ -343,21 +356,21 @@ export default function FocusPage() {
             <DropdownMenuContent align="end">
               <DropdownMenuItem onSelect={handleDuplicate}>
                 <Copy className="mr-2 h-4 w-4" />
-                Duplicate
+                {t("focus.page.duplicate")}
               </DropdownMenuItem>
               <DropdownMenuItem
                 onSelect={handleDelete}
                 className="text-destructive focus:text-destructive"
               >
                 <Trash2 className="mr-2 h-4 w-4" />
-                Delete
+                {t("common.delete")}
               </DropdownMenuItem>
             </DropdownMenuContent>
           </DropdownMenu>
-          <WithShortcut label="Close" keys={["Esc"]} side="bottom">
+          <WithShortcut label={t("common.close")} keys={["Esc"]} side="bottom">
             <button
               onClick={handleClose}
-              aria-label="Close focus mode"
+              aria-label={t("focus.page.closeFocusMode")}
               className="flex h-8 w-8 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
             >
               <X className="h-4 w-4" />
@@ -371,14 +384,22 @@ export default function FocusPage() {
         <div className="flex flex-col gap-5 sm:flex-row sm:items-start sm:justify-between">
           <div className="flex min-w-0 flex-1 items-start gap-3">
             <WithShortcut
-              label={isCompleted ? "Mark incomplete" : "Complete task"}
+              label={
+                isCompleted
+                  ? t("focus.page.markIncomplete")
+                  : t("focus.page.completeTask")
+              }
               shortcut="completeTask"
             >
               <button
                 onClick={handleToggleComplete}
                 role="checkbox"
                 aria-checked={isCompleted}
-                aria-label={isCompleted ? "Mark incomplete" : "Complete task"}
+                aria-label={
+                  isCompleted
+                    ? t("focus.page.markIncomplete")
+                    : t("focus.page.completeTask")
+                }
                 className={cn(
                   "mt-1.5 flex h-[26px] w-[26px] shrink-0 items-center justify-center rounded-full border-[1.5px] transition-all active:scale-90",
                   isCompleted
@@ -406,7 +427,7 @@ export default function FocusPage() {
                 }}
                 autoFocus
                 data-escape-local="true"
-                aria-label="Task title"
+                aria-label={t("focus.page.taskTitle")}
                 className="min-w-0 flex-1 border-none bg-transparent text-[28px] font-medium leading-10 tracking-tight outline-hidden focus:ring-0 sm:text-[34px]"
               />
             ) : (
@@ -454,7 +475,7 @@ export default function FocusPage() {
           {scheduled && (
             <span className="flex items-center gap-1.5 px-2 py-1">
               <Calendar className="h-3.5 w-3.5" />
-              {format(scheduled, "EEE, MMM d")}
+              {format(scheduled, "EEE, MMM d", { locale: getDateLocale() })}
             </span>
           )}
         </div>
@@ -476,7 +497,7 @@ export default function FocusPage() {
             notes={notes}
             onChange={handleNotesChange}
             onBlur={() => undefined}
-            placeholder="Notes…"
+            placeholder={t("focus.page.notesPlaceholder")}
             minHeight="160px"
           />
         </div>

@@ -1,5 +1,6 @@
 import type { CalendarCreateAnchor } from "@/hooks/useDragToCreate";
 import * as React from "react";
+import { useTranslation } from "react-i18next";
 import {
   format,
   isSameDay,
@@ -114,6 +115,7 @@ export function Timeline({
   onTimeSlotClick,
   className,
 }: TimelineProps) {
+  const { t } = useTranslation();
   const scrollAreaRef = React.useRef<HTMLDivElement>(null);
   const hours = React.useMemo(() => generateHours(), []);
   // Tick once a minute so the now-indicator actually advances down the
@@ -296,7 +298,9 @@ export function Timeline({
       {/* All-day events banner */}
       {allDayEvents.length > 0 && (
         <div className="shrink-0 border-b bg-muted/30 px-2 py-1.5 space-y-1">
-          <p className="text-xs font-medium text-muted-foreground mb-1">All day</p>
+          <p className="text-xs font-medium text-muted-foreground mb-1">
+            {t("calendar.timeline.allDay")}
+          </p>
           <div className="flex flex-wrap gap-1">
             {allDayEvents.map((event) => (
               <AllDayEvent
@@ -384,7 +388,7 @@ export function Timeline({
             {isLoading && (
               <div className="absolute inset-0 flex items-center justify-center bg-background/50">
                 <div className="animate-pulse text-sm text-muted-foreground">
-                  Loading...
+                  {t("calendar.timeline.loading")}
                 </div>
               </div>
             )}
@@ -462,7 +466,7 @@ export function Timeline({
             {/* Block being swept out by a drag on empty space */}
             {createDrag.range && (
               <TimeBlockPreview
-                title="New block"
+                title={t("calendar.timeline.newBlock")}
                 startTime={createDrag.range.start}
                 endTime={createDrag.range.end}
                 top={calculateYFromTime(createDrag.range.start)}
@@ -482,7 +486,7 @@ export function Timeline({
                   dragState.task?.title ||
                   dragState.block?.title ||
                   dragState.event?.title ||
-                  "New Time Block"
+                  t("calendar.timeline.newTimeBlock")
                 }
                 startTime={dropPreview.startTime}
                 endTime={dropPreview.endTime}

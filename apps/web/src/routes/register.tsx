@@ -1,5 +1,6 @@
 import * as React from "react";
 import { useNavigate, Link } from "@tanstack/react-router";
+import { useTranslation } from "react-i18next";
 import { useForm } from "react-hook-form";
 import { Loader2 } from "lucide-react";
 import { useAuth } from "@/hooks/useAuth";
@@ -18,6 +19,7 @@ interface RegisterForm {
 
 export default function RegisterPage() {
   useSEO(SEO_CONFIGS.register);
+  const { t } = useTranslation();
   const navigate = useNavigate();
   const redirect = React.useMemo(getSafeRedirect, []);
   const goNext = React.useCallback(() => {
@@ -55,9 +57,9 @@ export default function RegisterPage() {
     } catch (error) {
       toast({
         variant: "destructive",
-        title: "Registration failed",
+        title: t("auth.register.failed"),
         description:
-          error instanceof Error ? error.message : "Could not create account",
+          error instanceof Error ? error.message : t("auth.register.couldNotCreate"),
       });
     } finally {
       setIsLoading(false);
@@ -67,24 +69,24 @@ export default function RegisterPage() {
   return (
     <AuthLayout>
       <AuthHeader
-        title="Create account"
-        description="Enter your details to get started"
+        title={t("auth.register.title")}
+        description={t("auth.register.description")}
       />
 
       <form onSubmit={handleSubmit(onSubmit)} className="grid gap-4">
         <div className="grid gap-2">
-          <Label htmlFor="name">Name</Label>
+          <Label htmlFor="name">{t("auth.fields.name")}</Label>
           <Input
             id="name"
             type="text"
-            placeholder="Your name"
+            placeholder={t("auth.register.namePlaceholder")}
             autoComplete="name"
             disabled={isLoading}
             {...register("name", {
-              required: "Name is required",
+              required: t("auth.validation.nameRequired"),
               minLength: {
                 value: 2,
-                message: "Name must be at least 2 characters",
+                message: t("auth.validation.nameMin2"),
               },
             })}
           />
@@ -94,7 +96,7 @@ export default function RegisterPage() {
         </div>
 
         <div className="grid gap-2">
-          <Label htmlFor="email">Email</Label>
+          <Label htmlFor="email">{t("auth.fields.email")}</Label>
           <Input
             id="email"
             type="email"
@@ -104,10 +106,10 @@ export default function RegisterPage() {
             autoCorrect="off"
             disabled={isLoading}
             {...register("email", {
-              required: "Email is required",
+              required: t("auth.validation.emailRequired"),
               pattern: {
                 value: /^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}$/i,
-                message: "Invalid email address",
+                message: t("auth.validation.invalidEmail"),
               },
             })}
           />
@@ -117,18 +119,18 @@ export default function RegisterPage() {
         </div>
 
         <div className="grid gap-2">
-          <Label htmlFor="password">Password</Label>
+          <Label htmlFor="password">{t("auth.fields.password")}</Label>
           <Input
             id="password"
             type="password"
-            placeholder="Create a password"
+            placeholder={t("auth.register.passwordPlaceholder")}
             autoComplete="new-password"
             disabled={isLoading}
             {...register("password", {
-              required: "Password is required",
+              required: t("auth.validation.passwordRequired"),
               minLength: {
                 value: 8,
-                message: "Password must be at least 8 characters",
+                message: t("auth.validation.passwordMin8"),
               },
             })}
           />
@@ -138,17 +140,17 @@ export default function RegisterPage() {
         </div>
 
         <div className="grid gap-2">
-          <Label htmlFor="confirmPassword">Confirm password</Label>
+          <Label htmlFor="confirmPassword">{t("auth.fields.confirmPassword")}</Label>
           <Input
             id="confirmPassword"
             type="password"
-            placeholder="Confirm your password"
+            placeholder={t("auth.register.confirmPlaceholder")}
             autoComplete="new-password"
             disabled={isLoading}
             {...register("confirmPassword", {
-              required: "Please confirm your password",
+              required: t("auth.validation.confirmPasswordRequired"),
               validate: (value) =>
-                value === password || "Passwords do not match",
+                value === password || t("auth.validation.passwordsMismatch"),
             })}
           />
           {errors.confirmPassword && (
@@ -160,18 +162,18 @@ export default function RegisterPage() {
 
         <Button type="submit" disabled={isLoading} className="w-full mt-2 h-9 text-[13px]">
           {isLoading && <Loader2 className="mr-1.5 h-3.5 w-3.5 animate-spin" />}
-          Create account
+          {t("auth.register.submit")}
         </Button>
       </form>
 
       <AuthFooter>
-        Already have an account?{" "}
+        {t("auth.register.haveAccount")}{" "}
         <Link
           to="/login"
           search={redirect ? { redirect } : undefined}
           className="text-foreground hover:underline underline-offset-4"
         >
-          Sign in
+          {t("auth.register.signIn")}
         </Link>
       </AuthFooter>
     </AuthLayout>

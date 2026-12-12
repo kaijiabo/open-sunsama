@@ -20,6 +20,7 @@ import type {
   PromoteIdeaInput,
 } from "@open-sunsama/types";
 import { getApi } from "@/lib/api";
+import i18n from "@/i18n";
 import { toast } from "@/hooks/use-toast";
 import { useAuth } from "@/hooks/useAuth";
 import { useUndoRedo } from "@/hooks/useUndoRedo";
@@ -85,8 +86,9 @@ export function useCreateIdeaBoard() {
     onError: (error) => {
       toast({
         variant: "destructive",
-        title: "Failed to create board",
-        description: error instanceof Error ? error.message : "Unknown error",
+        title: i18n.t("ideas.errors.createBoard"),
+        description:
+          error instanceof Error ? error.message : i18n.t("ideas.errors.unknown"),
       });
     },
   });
@@ -121,8 +123,9 @@ export function useUpdateIdeaBoard() {
       }
       toast({
         variant: "destructive",
-        title: "Failed to update board",
-        description: error instanceof Error ? error.message : "Unknown error",
+        title: i18n.t("ideas.errors.updateBoard"),
+        description:
+          error instanceof Error ? error.message : i18n.t("ideas.errors.unknown"),
       });
     },
     onSettled: () => {
@@ -145,8 +148,9 @@ export function useDeleteIdeaBoard() {
     onError: (error) => {
       toast({
         variant: "destructive",
-        title: "Failed to delete board",
-        description: error instanceof Error ? error.message : "Unknown error",
+        title: i18n.t("ideas.errors.deleteBoard"),
+        description:
+          error instanceof Error ? error.message : i18n.t("ideas.errors.unknown"),
       });
     },
   });
@@ -182,8 +186,9 @@ export function useReorderIdeaBoards() {
       }
       toast({
         variant: "destructive",
-        title: "Failed to reorder boards",
-        description: error instanceof Error ? error.message : "Unknown error",
+        title: i18n.t("ideas.errors.reorderBoards"),
+        description:
+          error instanceof Error ? error.message : i18n.t("ideas.errors.unknown"),
       });
     },
     onSettled: () => {
@@ -209,8 +214,9 @@ export function useCreateIdeaColumn() {
     onError: (error) => {
       toast({
         variant: "destructive",
-        title: "Failed to add column",
-        description: error instanceof Error ? error.message : "Unknown error",
+        title: i18n.t("ideas.errors.addColumn"),
+        description:
+          error instanceof Error ? error.message : i18n.t("ideas.errors.unknown"),
       });
     },
   });
@@ -248,8 +254,9 @@ export function useUpdateIdeaColumn(boardId: string | undefined) {
       }
       toast({
         variant: "destructive",
-        title: "Failed to rename column",
-        description: error instanceof Error ? error.message : "Unknown error",
+        title: i18n.t("ideas.errors.renameColumn"),
+        description:
+          error instanceof Error ? error.message : i18n.t("ideas.errors.unknown"),
       });
     },
     onSettled: () => {
@@ -281,8 +288,9 @@ export function useDeleteIdeaColumn(boardId: string | undefined) {
     onError: (error) => {
       toast({
         variant: "destructive",
-        title: "Failed to delete column",
-        description: error instanceof Error ? error.message : "Unknown error",
+        title: i18n.t("ideas.errors.deleteColumn"),
+        description:
+          error instanceof Error ? error.message : i18n.t("ideas.errors.unknown"),
       });
     },
   });
@@ -321,8 +329,9 @@ export function useReorderIdeaColumns(boardId: string | undefined) {
       }
       toast({
         variant: "destructive",
-        title: "Failed to reorder columns",
-        description: error instanceof Error ? error.message : "Unknown error",
+        title: i18n.t("ideas.errors.reorderColumns"),
+        description:
+          error instanceof Error ? error.message : i18n.t("ideas.errors.unknown"),
       });
     },
     onSettled: () => {
@@ -385,8 +394,9 @@ export function useCreateIdea(boardId: string | undefined) {
       }
       toast({
         variant: "destructive",
-        title: "Failed to add idea",
-        description: error instanceof Error ? error.message : "Unknown error",
+        title: i18n.t("ideas.errors.addIdea"),
+        description:
+          error instanceof Error ? error.message : i18n.t("ideas.errors.unknown"),
       });
     },
   });
@@ -435,8 +445,9 @@ export function useUpdateIdea(boardId: string | undefined) {
       }
       toast({
         variant: "destructive",
-        title: "Failed to update idea",
-        description: error instanceof Error ? error.message : "Unknown error",
+        title: i18n.t("ideas.errors.updateIdea"),
+        description:
+          error instanceof Error ? error.message : i18n.t("ideas.errors.unknown"),
       });
     },
     onSuccess: (_data, { id, input }, context) => {
@@ -446,7 +457,9 @@ export function useUpdateIdea(boardId: string | undefined) {
       const nextCompletedAt = input.completedAt;
       try {
         record({
-          label: nextCompletedAt ? "Complete idea" : "Uncomplete idea",
+          label: nextCompletedAt
+            ? i18n.t("ideas.undo.completeIdea")
+            : i18n.t("ideas.undo.uncompleteIdea"),
           undo: async () => {
             await getApi().ideas.update(id, { completedAt: prevCompletedAt });
             if (boardId) {
@@ -500,8 +513,9 @@ export function useDeleteIdea(boardId: string | undefined) {
       }
       toast({
         variant: "destructive",
-        title: "Failed to delete idea",
-        description: error instanceof Error ? error.message : "Unknown error",
+        title: i18n.t("ideas.errors.deleteIdea"),
+        description:
+          error instanceof Error ? error.message : i18n.t("ideas.errors.unknown"),
       });
     },
   });
@@ -540,8 +554,9 @@ export function useReorderIdeas(boardId: string | undefined) {
       }
       toast({
         variant: "destructive",
-        title: "Failed to reorder ideas",
-        description: error instanceof Error ? error.message : "Unknown error",
+        title: i18n.t("ideas.errors.reorderIdeas"),
+        description:
+          error instanceof Error ? error.message : i18n.t("ideas.errors.unknown"),
       });
     },
     onSettled: () => {
@@ -577,20 +592,23 @@ export function usePromoteIdea(_boardId: string | undefined) {
       const scheduled = result.task.scheduledDate;
       const today = new Date().toISOString().slice(0, 10);
       const title = !scheduled
-        ? "Added to Backlog"
+        ? i18n.t("ideas.promote.addedToBacklog")
         : scheduled === today
-          ? "Added to Today"
-          : "Scheduled";
+          ? i18n.t("ideas.promote.addedToToday")
+          : i18n.t("ideas.promote.scheduled");
       toast({
         title,
-        description: `"${result.task.title}" is now in your planner.`,
+        description: i18n.t("ideas.promote.nowInPlanner", {
+          title: result.task.title,
+        }),
       });
     },
     onError: (error) => {
       toast({
         variant: "destructive",
-        title: "Failed to promote idea",
-        description: error instanceof Error ? error.message : "Unknown error",
+        title: i18n.t("ideas.errors.promoteIdea"),
+        description:
+          error instanceof Error ? error.message : i18n.t("ideas.errors.unknown"),
       });
     },
   });
@@ -602,8 +620,16 @@ export function useSaveTaskAsIdea() {
     mutationFn: async (input: {taskId:string; boardId:string; columnId:string}) => getApi().ideas.fromTask(input),
     onSuccess: () => {
       void queryClient.invalidateQueries({queryKey:ideaKeys.all});
-      toast({title:"Saved to Ideas",description:"The idea links to your existing task."});
+      toast({
+        title: i18n.t("ideas.saveTask.savedTitle"),
+        description: i18n.t("ideas.saveTask.savedDescription"),
+      });
     },
-    onError: (error) => toast({variant:"destructive",title:"Could not save idea",description:error.message}),
+    onError: (error) =>
+      toast({
+        variant: "destructive",
+        title: i18n.t("ideas.saveTask.errorTitle"),
+        description: error.message,
+      }),
   });
 }

@@ -1,4 +1,5 @@
 import { format } from "date-fns";
+import { getDateLocale } from "@/lib/date-locale";
 
 /**
  * Follows the 12/24-hour clock preference of the user's OS/browser locale
@@ -42,7 +43,7 @@ export function timePatternNoPeriod(): string {
 
 /** "3:30 PM" or "15:30". */
 export function formatClockTime(date: Date): string {
-  return format(date, timePattern());
+  return format(date, timePattern(), { locale: getDateLocale() });
 }
 
 /**
@@ -57,7 +58,7 @@ export function formatHourLabel(
 ): string {
   const date = new Date(2000, 0, 1, hour, 0);
   if (uses24HourClock()) return format(date, "HH:mm");
-  if (style === "full") return format(date, "h:mm a");
-  if (style === "spaced") return format(date, "h a");
-  return format(date, "ha").toLowerCase();
+  if (style === "full") return format(date, "h:mm a", { locale: getDateLocale() });
+  if (style === "spaced") return format(date, "h a", { locale: getDateLocale() });
+  return format(date, "ha", { locale: getDateLocale() }).toLowerCase();
 }

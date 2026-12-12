@@ -1,4 +1,5 @@
 import * as React from "react";
+import { useTranslation } from "react-i18next";
 import { cn } from "@/lib/utils";
 import { Input, Label, Textarea } from "@/components/ui";
 import { FileText } from "lucide-react";
@@ -14,13 +15,14 @@ export function TimeBlockTitleSection({
   onChange,
   onBlur,
 }: TitleSectionProps) {
+  const { t } = useTranslation();
   return (
     <Input
       value={title}
       onChange={(e) => onChange(e.target.value)}
       onBlur={onBlur}
       className="border-none shadow-none text-base font-medium p-0 h-auto focus-visible:ring-0 bg-transparent"
-      placeholder="Time block title"
+      placeholder={t("timeBlock.form.titlePlaceholder")}
     />
   );
 }
@@ -42,12 +44,16 @@ export function TimeRangeSection({
   onEndTimeChange,
   onBlur,
 }: TimeRangeSectionProps) {
+  const { t } = useTranslation();
   const formatDuration = () => {
     const h = Math.floor(durationMins / 60);
     const m = durationMins % 60;
-    if (h === 0) return `${m}m`;
-    if (m === 0) return `${h}h`;
-    return `${h}h ${m}m`;
+    if (h === 0) return t("timeBlock.form.durationMinutes", { count: m });
+    if (m === 0) return t("timeBlock.form.durationHours", { count: h });
+    return t("timeBlock.form.durationHoursMinutes", {
+      hours: h,
+      minutes: m,
+    });
   };
 
   return (
@@ -75,14 +81,14 @@ export function TimeRangeSection({
 }
 
 export const COLOR_OPTIONS = [
-  { value: "#3B82F6", label: "Blue" },
-  { value: "#22C55E", label: "Green" },
-  { value: "#F59E0B", label: "Amber" },
-  { value: "#EF4444", label: "Red" },
-  { value: "#A855F7", label: "Purple" },
-  { value: "#EC4899", label: "Pink" },
-  { value: "#6366F1", label: "Indigo" },
-  { value: "#0EA5E9", label: "Sky" },
+  { value: "#3B82F6", label: "Blue", key: "blue" },
+  { value: "#22C55E", label: "Green", key: "green" },
+  { value: "#F59E0B", label: "Amber", key: "amber" },
+  { value: "#EF4444", label: "Red", key: "red" },
+  { value: "#A855F7", label: "Purple", key: "purple" },
+  { value: "#EC4899", label: "Pink", key: "pink" },
+  { value: "#6366F1", label: "Indigo", key: "indigo" },
+  { value: "#0EA5E9", label: "Sky", key: "sky" },
 ];
 
 interface ColorSectionProps {
@@ -91,6 +97,7 @@ interface ColorSectionProps {
 }
 
 export function ColorSection({ color, onChange }: ColorSectionProps) {
+  const { t } = useTranslation();
   return (
     <div className="flex items-center gap-1.5">
       {COLOR_OPTIONS.map((option) => (
@@ -105,7 +112,7 @@ export function ColorSection({ color, onChange }: ColorSectionProps) {
           )}
           style={{ backgroundColor: option.value }}
           onClick={() => onChange(option.value)}
-          title={option.label}
+          title={t(`timeBlock.colors.${option.key}`)}
         />
       ))}
     </div>
@@ -126,18 +133,19 @@ export function TimeBlockNotesSection({
   onChange,
   onBlur,
 }: NotesSectionProps) {
+  const { t } = useTranslation();
   return (
     <div className="space-y-2">
       <Label htmlFor="block-notes" className="flex items-center gap-2">
         <FileText className="h-4 w-4" />
-        Notes
+        {t("timeBlock.details.notes")}
       </Label>
       <Textarea
         id="block-notes"
         value={notes}
         onChange={(e: React.ChangeEvent<HTMLTextAreaElement>) => onChange(e.target.value)}
         onBlur={onBlur}
-        placeholder="Add notes..."
+        placeholder={t("timeBlock.details.addNotes")}
         rows={4}
       />
     </div>

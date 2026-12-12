@@ -3,6 +3,7 @@ import type {
   NotificationPreferences,
   UpdateNotificationPreferencesInput,
 } from "@open-sunsama/types";
+import i18n from "@/i18n";
 import { getApi } from "@/lib/api";
 import { toast } from "@/hooks/use-toast";
 
@@ -53,8 +54,11 @@ export function useUpdateNotificationPreferences() {
     onError: (error) => {
       toast({
         variant: "destructive",
-        title: "Failed to update preferences",
-        description: error instanceof Error ? error.message : "Unknown error",
+        title: i18n.t("settings.notifications.updatePreferencesFailed"),
+        description:
+          error instanceof Error
+            ? error.message
+            : i18n.t("settings.notifications.unknownError"),
       });
     },
   });
@@ -67,8 +71,10 @@ export async function requestNotificationPermission(): Promise<NotificationPermi
   if (!("Notification" in window)) {
     toast({
       variant: "destructive",
-      title: "Not supported",
-      description: "Browser notifications are not supported in this browser.",
+      title: i18n.t("settings.notifications.toasts.notSupportedTitle"),
+      description: i18n.t(
+        "settings.notifications.toasts.notSupportedDescription"
+      ),
     });
     return "denied";
   }
@@ -80,8 +86,10 @@ export async function requestNotificationPermission(): Promise<NotificationPermi
   if (Notification.permission === "denied") {
     toast({
       variant: "destructive",
-      title: "Permission denied",
-      description: "Please enable notifications in your browser settings.",
+      title: i18n.t("settings.notifications.toasts.permissionDeniedTitle"),
+      description: i18n.t(
+        "settings.notifications.toasts.permissionDeniedDescription"
+      ),
     });
     return "denied";
   }
@@ -264,25 +272,37 @@ export async function subscribeToPush(): Promise<{
 }> {
   // Check browser support
   if (!isPushSupported()) {
-    return { success: false, error: "Push notifications not supported in this browser" };
+    return {
+      success: false,
+      error: i18n.t("settings.notifications.push.notSupported"),
+    };
   }
 
   // Request permission
   const permission = await requestNotificationPermission();
   if (permission !== "granted") {
-    return { success: false, error: "Notification permission denied" };
+    return {
+      success: false,
+      error: i18n.t("settings.notifications.push.permissionDenied"),
+    };
   }
 
   // Register service worker
   const registration = await registerServiceWorker();
   if (!registration) {
-    return { success: false, error: "Failed to register service worker" };
+    return {
+      success: false,
+      error: i18n.t("settings.notifications.push.serviceWorkerFailed"),
+    };
   }
 
   // Get VAPID public key
   const vapidPublicKey = await getVapidPublicKey();
   if (!vapidPublicKey) {
-    return { success: false, error: "Push notifications not configured on server" };
+    return {
+      success: false,
+      error: i18n.t("settings.notifications.push.notConfigured"),
+    };
   }
 
   try {
@@ -300,7 +320,10 @@ export async function subscribeToPush(): Promise<{
     // Send subscription to server
     const sent = await sendSubscriptionToServer(subscription);
     if (!sent) {
-      return { success: false, error: "Failed to save subscription on server" };
+      return {
+        success: false,
+        error: i18n.t("settings.notifications.push.saveFailed"),
+      };
     }
 
     return { success: true };
@@ -308,7 +331,10 @@ export async function subscribeToPush(): Promise<{
     console.error("[Push] Subscription failed:", error);
     return {
       success: false,
-      error: error instanceof Error ? error.message : "Unknown error",
+      error:
+        error instanceof Error
+          ? error.message
+          : i18n.t("settings.notifications.unknownError"),
     };
   }
 }
@@ -341,7 +367,10 @@ export async function unsubscribeFromPush(): Promise<{
     console.error("[Push] Unsubscribe failed:", error);
     return {
       success: false,
-      error: error instanceof Error ? error.message : "Unknown error",
+      error:
+        error instanceof Error
+          ? error.message
+          : i18n.t("settings.notifications.unknownError"),
     };
   }
 }
@@ -375,12 +404,16 @@ export function useUpdatePushSubscription() {
       if (enabled) {
         const result = await subscribeToPush();
         if (!result.success) {
-          throw new Error(result.error || "Failed to enable push notifications");
+          throw new Error(
+            result.error || i18n.t("settings.notifications.push.enableFailed")
+          );
         }
       } else {
         const result = await unsubscribeFromPush();
         if (!result.success) {
-          throw new Error(result.error || "Failed to disable push notifications");
+          throw new Error(
+            result.error || i18n.t("settings.notifications.push.disableFailed")
+          );
         }
       }
       
@@ -391,17 +424,22 @@ export function useUpdatePushSubscription() {
     },
     onSuccess: (enabled) => {
       toast({
-        title: enabled ? "Push notifications enabled" : "Push notifications disabled",
+        title: enabled
+          ? i18n.t("settings.notifications.push.enabledTitle")
+          : i18n.t("settings.notifications.push.disabledTitle"),
         description: enabled
-          ? "You will receive push notifications for task reminders."
-          : "Push notifications have been turned off.",
+          ? i18n.t("settings.notifications.push.enabledDescription")
+          : i18n.t("settings.notifications.push.disabledDescription"),
       });
     },
     onError: (error) => {
       toast({
         variant: "destructive",
-        title: "Failed to update push notifications",
-        description: error instanceof Error ? error.message : "Unknown error",
+        title: i18n.t("settings.notifications.push.updateFailed"),
+        description:
+          error instanceof Error
+            ? error.message
+            : i18n.t("settings.notifications.unknownError"),
       });
     },
   });

@@ -2,6 +2,7 @@ import * as React from "react";
 import { useQueryClient, type QueryClient } from "@tanstack/react-query";
 import type { Subtask, Task } from "@open-sunsama/types";
 import { getApi } from "@/lib/api";
+import i18n from "@/i18n";
 import { subtaskKeys, taskKeys, timerKeys } from "@/lib/query-keys";
 import { toast } from "@/hooks/use-toast";
 
@@ -126,7 +127,7 @@ export function useTaskTimerToggle() {
         for (const [key, data] of snapshots) qc.setQueryData(key, data);
         toast({
           variant: "destructive",
-          title: wasRunning ? "Couldn't stop the timer" : "Couldn't start the timer",
+          title: wasRunning ? i18n.t("task.timer.stopError") : i18n.t("task.timer.startError"),
           description: error instanceof Error ? error.message : undefined,
         });
       } finally {
@@ -228,7 +229,7 @@ export function useSubtaskTimerToggle() {
         for (const [key, data] of snapshots) qc.setQueryData(key, data);
         toast({
           variant: "destructive",
-          title: wasRunning ? "Couldn't stop the timer" : "Couldn't start the timer",
+          title: wasRunning ? i18n.t("task.timer.stopError") : i18n.t("task.timer.startError"),
           description: error instanceof Error ? error.message : undefined,
         });
       } finally {

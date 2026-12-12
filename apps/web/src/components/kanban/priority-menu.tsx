@@ -1,4 +1,5 @@
 import * as React from "react";
+import { useTranslation } from "react-i18next";
 import { Check } from "lucide-react";
 import type { TaskPriority } from "@open-sunsama/types";
 import { cn } from "@/lib/utils";
@@ -18,10 +19,11 @@ export function PriorityMenu({
   value: TaskPriority;
   onChange: (priority: TaskPriority) => void;
 }) {
+  const { t } = useTranslation();
   return (
     <div
       role="listbox"
-      aria-label="Priority"
+      aria-label={t("priority.menu.label")}
       className="w-52 p-1"
       onClick={(e) => e.stopPropagation()}
       onKeyDown={(e) => {
@@ -32,7 +34,7 @@ export function PriorityMenu({
         }
       }}
     >
-      <p className="px-2 pb-1 pt-1.5 text-xs text-muted-foreground">Priority</p>
+      <p className="px-2 pb-1 pt-1.5 text-xs text-muted-foreground">{t("priority.menu.label")}</p>
       {PRIORITIES.map((p) => (
         <button
           key={p}

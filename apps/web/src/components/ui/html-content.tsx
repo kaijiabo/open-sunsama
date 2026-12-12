@@ -2,6 +2,7 @@
 
 import DOMPurify from "dompurify";
 import { useMemo } from "react";
+import { useTranslation } from "react-i18next";
 import { cn, resolveUploadUrl } from "@/lib/utils";
 import { useLightbox } from "./lightbox";
 
@@ -11,6 +12,7 @@ interface HtmlContentProps {
 }
 
 export function HtmlContent({ html, className }: HtmlContentProps) {
+  const { t } = useTranslation();
   const lightbox = useLightbox();
   const sanitizedHtml = useMemo(() => {
     if (!html) return null;
@@ -52,7 +54,7 @@ export function HtmlContent({ html, className }: HtmlContentProps) {
           lightbox.open([
             {
               url: img.currentSrc || img.src,
-              filename: img.alt || "Image",
+              filename: img.alt || t("ui.image"),
               contentType: "image/*",
             },
           ]);

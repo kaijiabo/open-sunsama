@@ -1,5 +1,6 @@
 import { TIME_EDIT_KEYS, matchesTimeEditShortcut, usePriorityShortcut } from "@/hooks/useKeyboardShortcuts";
 import * as React from "react";
+import { useTranslation } from "react-i18next";
 import { createPortal } from "react-dom";
 import {
   format,
@@ -32,6 +33,7 @@ import type {
   TaskPriority,
 } from "@open-sunsama/types";
 import { cn } from "@/lib/utils";
+import { getDateLocale } from "@/lib/date-locale";
 import {
   useTask,
   useUpdateTask,
@@ -106,6 +108,7 @@ export function TaskModal({
   onOpenChange,
   createDefaults,
 }: TaskModalProps) {
+  const { t } = useTranslation();
   const navigate = useNavigate();
   const isMobile = useIsMobile();
 
@@ -289,8 +292,11 @@ export function TaskModal({
         const formattedDate = format(tomorrow, "yyyy-MM-dd");
         handleScheduledDateChange(formattedDate);
         toast({
-          title: "Snoozed one day",
-          description: `"${task.title}" scheduled for ${format(tomorrow, "EEEE, MMM d")}.`,
+          title: t("task.datePicker.snoozedOneDay"),
+          description: t("task.modal.snoozedOneDayDescription", {
+            title: task.title,
+            date: format(tomorrow, "EEEE, MMM d", { locale: getDateLocale() }),
+          }),
         });
         return;
       }
@@ -303,8 +309,13 @@ export function TaskModal({
         const formattedDate = format(nextMonday, "yyyy-MM-dd");
         handleScheduledDateChange(formattedDate);
         toast({
-          title: "Moved to next week",
-          description: `"${task.title}" scheduled for ${format(nextMonday, "EEEE, MMM d")}.`,
+          title: t("task.datePicker.movedToNextWeek"),
+          description: t("task.modal.movedToNextWeekDescription", {
+            title: task.title,
+            date: format(nextMonday, "EEEE, MMM d", {
+              locale: getDateLocale(),
+            }),
+          }),
         });
         return;
       }
@@ -314,8 +325,10 @@ export function TaskModal({
         e.preventDefault();
         handleScheduledDateChange(null);
         toast({
-          title: "Moved to backlog",
-          description: `"${task.title}" removed from schedule.`,
+          title: t("task.datePicker.movedToBacklog"),
+          description: t("task.modal.movedToBacklogDescription", {
+            title: task.title,
+          }),
         });
         return;
       }
@@ -488,7 +501,7 @@ export function TaskModal({
       scheduledDate: task.scheduledDate ?? undefined,
       estimatedMins: task.estimatedMins ?? undefined,
     });
-    toast({ title: "Task duplicated" });
+    toast({ title: t("task.modal.duplicated") });
   };
 
   const handleToggleComplete = async () => {
@@ -585,14 +598,14 @@ export function TaskModal({
     ? parse(renderTask.scheduledDate, "yyyy-MM-dd", new Date())
     : null;
   const dateText = !scheduled
-    ? "Backlog"
+    ? t("task.modal.backlog")
     : isToday(scheduled)
-      ? "Today"
+      ? t("common.today")
       : isTomorrow(scheduled)
-        ? "Tomorrow"
+        ? t("common.tomorrow")
         : isYesterday(scheduled)
-          ? "Yesterday"
-          : format(scheduled, "EEE, MMM d");
+          ? t("common.yesterday")
+          : format(scheduled, "EEE, MMM d", { locale: getDateLocale() });
 
   // Properties on the left, actions on the right, like Sunsama's header.
   const header = (
@@ -603,7 +616,7 @@ export function TaskModal({
       )}
     >
       <div className="flex min-w-0 flex-1 items-center gap-0.5 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-        <WithShortcut label="Start date" keys={["@"]} side="bottom">
+        <WithShortcut label={t("task.modal.startDate")} keys={["@"]} side="bottom">
           <span className="shrink-0">
             <DatePickerPopover
               ref={datePickerRef}
@@ -612,18 +625,21 @@ export function TaskModal({
               taskTitle={isCompose ? undefined : renderTask.title}
               className={fieldButton}
             >
-              <span className={fieldLabel}>Start</span>
+              <span className={fieldLabel}>{t("task.modal.start")}</span>
               <span className={cn(fieldValue, "text-foreground")}>{dateText}</span>
             </DatePickerPopover>
           </span>
         </WithShortcut>
         <Popover open={priorityOpen} onOpenChange={setPriorityOpen}>
           <PopoverTrigger asChild>
-            <WithShortcut label="Priority" shortcut="editPriority" side="bottom">
+            <WithShortcut label={t("task.menu.priority")} shortcut="editPriority" side="bottom">
               <button
                 type="button"
                 className={fieldButton}
-                aria-label={`Priority: ${renderTask.priority} ${PRIORITY_META[renderTask.priority].description}`}
+                aria-label={t("task.modal.priorityAria", {
+                  priority: renderTask.priority,
+                  description: PRIORITY_META[renderTask.priority].description,
+                })}
               >
                 <span className={fieldValue}>
                   <PriorityIcon priority={renderTask.priority} />
@@ -654,15 +670,15 @@ export function TaskModal({
             className="flex h-8 items-center gap-1.5 rounded-md px-2 text-sm text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
           >
             <Plus className="h-4 w-4" />
-            Subtasks
+            {t("subtask.header")}
           </button>
         )}
         {!isCompose && (
           <>
             <DropdownMenu>
-              <WithShortcut label="More actions" side="bottom">
+              <WithShortcut label={t("task.modal.moreActions")} side="bottom">
                 <DropdownMenuTrigger asChild>
-                  <button type="button" className={iconButton} aria-label="More actions">
+                  <button type="button" className={iconButton} aria-label={t("task.modal.moreActions")}>
                     <MoreHorizontal className="h-4 w-4" />
                   </button>
                 </DropdownMenuTrigger>
@@ -670,12 +686,12 @@ export function TaskModal({
               <DropdownMenuContent align="end">
                 <DropdownMenuItem onSelect={handleDuplicate}>
                   <Copy className="mr-2 h-4 w-4" />
-                  Duplicate
+                  {t("task.menu.duplicate")}
                 </DropdownMenuItem>
                 {!renderTask.seriesId && (
                   <DropdownMenuItem onSelect={() => setRepeatDialogOpen(true)}>
                     <Repeat className="mr-2 h-4 w-4" />
-                    Repeat…
+                    {t("task.modal.repeatEllipsis")}
                   </DropdownMenuItem>
                 )}
                 <DropdownMenuItem
@@ -683,28 +699,28 @@ export function TaskModal({
                   className="text-destructive focus:text-destructive"
                 >
                   <Trash2 className="mr-2 h-4 w-4" />
-                  Delete
+                  {t("common.delete")}
                 </DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>
-            <WithShortcut label="Focus mode" keys={["F"]} side="bottom">
+            <WithShortcut label={t("task.modal.focusMode")} keys={["F"]} side="bottom">
               <button
                 type="button"
                 onClick={handleExpandToFocus}
                 className={iconButton}
-                aria-label="Open in focus mode"
+                aria-label={t("task.modal.openInFocusMode")}
               >
                 <Maximize2 className="h-4 w-4" />
               </button>
             </WithShortcut>
           </>
         )}
-        <WithShortcut label="Close" keys={["Esc"]} side="bottom">
+        <WithShortcut label={t("common.close")} keys={["Esc"]} side="bottom">
           <button
             type="button"
             onClick={() => handleOpenChange(false)}
             className={iconButton}
-            aria-label="Close"
+            aria-label={t("common.close")}
           >
             <X className="h-4 w-4" />
           </button>
@@ -715,13 +731,17 @@ export function TaskModal({
 
   const timerButton = !isCompose && (
     <WithShortcut
-      label={isTimerRunning ? "Stop timer" : "Start timer"}
+      label={
+        isTimerRunning ? t("task.modal.stopTimer") : t("task.modal.startTimer")
+      }
       keys={["Space"]}
     >
       <button
         type="button"
         onClick={(e) => isSingleClick(e) && handleTimerToggle()}
-        aria-label={isTimerRunning ? "Stop timer" : "Start timer"}
+        aria-label={
+          isTimerRunning ? t("task.modal.stopTimer") : t("task.modal.startTimer")
+        }
         className={cn(
           "flex h-9 shrink-0 items-center gap-2 rounded-md border px-3 text-xs font-medium uppercase tracking-wider transition-colors",
           isTimerRunning
@@ -734,7 +754,7 @@ export function TaskModal({
         ) : (
           <Play className="h-3.5 w-3.5" />
         )}
-        {isTimerRunning ? "Stop" : "Start"}
+        {isTimerRunning ? t("task.modal.stop") : t("task.modal.start")}
       </button>
     </WithShortcut>
   );
@@ -744,7 +764,7 @@ export function TaskModal({
     isTimerRunning ? (
       <div className="flex flex-col items-center gap-1">
         <span className="text-[10px] font-medium uppercase tracking-wide text-muted-foreground/70">
-          Actual
+          {t("task.modal.actual")}
         </span>
         <span
           className={cn(
@@ -762,8 +782,8 @@ export function TaskModal({
         ref={actualTimeRef}
         value={actualMins}
         onChange={handleActualMinsChange}
-        label="Actual"
-        dropdownHeader="Actual"
+        label={t("task.modal.actual")}
+        dropdownHeader={t("task.modal.actual")}
         shortcutHint={TIME_EDIT_KEYS.actual.toUpperCase()}
         placeholder="0:00"
         className={timeValue}
@@ -775,8 +795,8 @@ export function TaskModal({
       ref={plannedTimeRef}
       value={plannedMins}
       onChange={handleDurationChange}
-      label="Planned"
-      dropdownHeader="Planned"
+      label={t("task.duration.planned")}
+      dropdownHeader={t("task.duration.planned")}
       shortcutHint={isCompose ? undefined : TIME_EDIT_KEYS.planned.toUpperCase()}
       placeholder="--:--"
       className={timeValue}
@@ -801,12 +821,23 @@ export function TaskModal({
         // Placeholder circle keeps the title aligned with the edit layout.
         <div className="mt-1.5 h-6 w-6 shrink-0 rounded-full border-[1.5px] border-dashed border-muted-foreground/30" />
       ) : (
-        <WithShortcut label={isCompleted ? "Mark incomplete" : "Complete task"} shortcut="completeTask">
+        <WithShortcut
+          label={
+            isCompleted
+              ? t("task.card.markIncomplete")
+              : t("task.card.completeTask")
+          }
+          shortcut="completeTask"
+        >
           <button
             type="button"
             role="checkbox"
             aria-checked={isCompleted}
-            aria-label={isCompleted ? "Mark incomplete" : "Mark complete"}
+            aria-label={
+              isCompleted
+                ? t("task.card.markIncomplete")
+                : t("task.modal.markComplete")
+            }
             className={cn(
               "mt-1.5 flex h-6 w-6 shrink-0 cursor-pointer items-center justify-center rounded-full border-[1.5px] transition-all active:scale-90",
               isCompleted
@@ -842,8 +873,12 @@ export function TaskModal({
           isMobile ? "text-xl" : "text-2xl leading-8",
           isCompleted && "text-muted-foreground line-through"
         )}
-        placeholder={isCompose ? "What needs to be done?" : "Task title"}
-        aria-label="Task title"
+        placeholder={
+          isCompose
+            ? t("task.modal.composeTitlePlaceholder")
+            : t("task.modal.titlePlaceholder")
+        }
+        aria-label={t("task.modal.titlePlaceholder")}
       />
 
       {!isMobile && <div className="pt-0.5">{times}</div>}
@@ -886,7 +921,7 @@ export function TaskModal({
         onBlur={() => {
           if (!isCompose && description !== (renderTask.notes || "")) handleSave();
         }}
-        placeholder="Notes…"
+        placeholder={t("task.modal.notesPlaceholder")}
         minHeight={isMobile ? "96px" : "140px"}
       />
       {!isCompose && <TaskAttachments taskId={renderTask.id} />}
@@ -928,7 +963,11 @@ export function TaskModal({
         // Keep the keyboard up: don't let the tap steal focus from the title.
         onPointerDown={(e) => e.preventDefault()}
         onClick={() => setAddPosition(addPosition === "top" ? "bottom" : "top")}
-        aria-label={addPosition === "top" ? "Adding to top of the day" : "Adding to bottom of the day"}
+        aria-label={
+          addPosition === "top"
+            ? t("task.modal.addToTopAria")
+            : t("task.modal.addToBottomAria")
+        }
         className={cn(
           "flex h-9 items-center gap-1.5 rounded-full border px-3 text-[13px] font-medium transition-colors",
           addPosition === "top"
@@ -941,7 +980,7 @@ export function TaskModal({
         ) : (
           <ArrowDown className="h-3.5 w-3.5" />
         )}
-        {addPosition === "top" ? "Top" : "Bottom"}
+        {addPosition === "top" ? t("task.modal.top") : t("task.modal.bottom")}
       </button>
       <div className="flex-1" />
       <button
@@ -956,7 +995,7 @@ export function TaskModal({
             : "bg-muted text-muted-foreground"
         )}
       >
-        {isCreating ? "Adding…" : "Add task"}
+        {isCreating ? t("task.modal.adding") : t("task.modal.addTask")}
       </button>
     </div>
   );
@@ -979,7 +1018,9 @@ export function TaskModal({
             }}
           >
             <DialogTitle className="sr-only">
-              {isCompose ? "New task" : renderTask.title || "Task"}
+              {isCompose
+                ? t("task.modal.newTask")
+                : renderTask.title || t("task.modal.taskFallback")}
             </DialogTitle>
             {content}
             {composeFooter}
@@ -997,7 +1038,9 @@ export function TaskModal({
           >
             {/* The visible title is an editable field; screen readers get it here. */}
             <DialogTitle className="sr-only">
-              {isCompose ? "New task" : renderTask.title || "Task"}
+              {isCompose
+                ? t("task.modal.newTask")
+                : renderTask.title || t("task.modal.taskFallback")}
             </DialogTitle>
             {content}
             {composeFooter}
@@ -1039,10 +1082,11 @@ export function TaskModal({
               onPointerDown={(e) => e.stopPropagation()}
             >
               <div>
-                <h3 className="text-base font-semibold">Delete task</h3>
+                <h3 className="text-base font-semibold">
+                  {t("task.modal.deleteTitle")}
+                </h3>
                 <p className="text-sm text-muted-foreground mt-1">
-                  Are you sure you want to delete this task? This action cannot
-                  be undone.
+                  {t("task.modal.deleteDescription")}
                 </p>
               </div>
               <div className="flex justify-end gap-2">
@@ -1050,13 +1094,13 @@ export function TaskModal({
                   onPointerDown={() => setShowDeleteConfirm(false)}
                   className="px-3 py-1.5 text-sm font-medium rounded-md hover:bg-muted active:bg-muted transition-colors cursor-pointer"
                 >
-                  Cancel
+                  {t("common.cancel")}
                 </button>
                 <button
                   onPointerDown={handleDeleteConfirm}
                   className="px-3 py-1.5 text-sm font-medium rounded-md bg-destructive text-destructive-foreground hover:bg-destructive/90 active:bg-destructive/80 transition-colors cursor-pointer"
                 >
-                  Delete
+                  {t("common.delete")}
                 </button>
               </div>
             </div>

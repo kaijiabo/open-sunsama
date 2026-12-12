@@ -8,6 +8,7 @@ import type {
   Task,
 } from "@open-sunsama/types";
 import { getApiClient as getClient } from "@/lib/api";
+import i18n from "@/i18n";
 import { toast } from "@/hooks/use-toast";
 import { useAuth } from "@/hooks/useAuth";
 import { taskKeys } from "./useTasks";
@@ -137,15 +138,18 @@ export function useCreateTaskSeries() {
       }
 
       toast({
-        title: "Recurring task created",
-        description: `"${result.series.title}" will repeat ${result.series.recurrenceType}`,
+        title: i18n.t("task.toast.recurringCreated"),
+        description: i18n.t("task.toast.recurringCreatedDescription", {
+          title: result.series.title,
+          recurrence: result.series.recurrenceType,
+        }),
       });
     },
     onError: (error) => {
       toast({
         variant: "destructive",
-        title: "Failed to create recurring task",
-        description: error instanceof Error ? error.message : "Unknown error",
+        title: i18n.t("task.error.createSeries"),
+        description: error instanceof Error ? error.message : i18n.t("task.error.unknown"),
       });
     },
   });
@@ -177,15 +181,15 @@ export function useUpdateTaskSeries() {
       queryClient.invalidateQueries({ queryKey: taskSeriesKeys.lists() });
 
       toast({
-        title: "Recurring task updated",
-        description: "The recurrence settings have been updated.",
+        title: i18n.t("task.toast.recurringUpdated"),
+        description: i18n.t("task.toast.recurringUpdatedDescription"),
       });
     },
     onError: (error) => {
       toast({
         variant: "destructive",
-        title: "Failed to update recurring task",
-        description: error instanceof Error ? error.message : "Unknown error",
+        title: i18n.t("task.error.updateSeries"),
+        description: error instanceof Error ? error.message : i18n.t("task.error.unknown"),
       });
     },
   });
@@ -210,15 +214,15 @@ export function useStopTaskSeries() {
       queryClient.invalidateQueries({ queryKey: taskKeys.rangeAll() });
 
       toast({
-        title: "Stopped repeating",
-        description: "This task will no longer repeat.",
+        title: i18n.t("task.toast.recurringStopped"),
+        description: i18n.t("task.toast.recurringStoppedDescription"),
       });
     },
     onError: (error) => {
       toast({
         variant: "destructive",
-        title: "Failed to stop recurring task",
-        description: error instanceof Error ? error.message : "Unknown error",
+        title: i18n.t("task.error.stopSeries"),
+        description: error instanceof Error ? error.message : i18n.t("task.error.unknown"),
       });
     },
   });
@@ -246,15 +250,15 @@ export function useDeleteTaskSeriesInstances() {
       queryClient.invalidateQueries({ queryKey: taskKeys.rangeAll() });
 
       toast({
-        title: "Stopped and deleted",
-        description: `Deleted ${data.deletedCount} incomplete instances.`,
+        title: i18n.t("task.toast.seriesDeleted"),
+        description: i18n.t("task.toast.seriesDeletedDescription", { count: data.deletedCount }),
       });
     },
     onError: (error) => {
       toast({
         variant: "destructive",
-        title: "Failed to delete instances",
-        description: error instanceof Error ? error.message : "Unknown error",
+        title: i18n.t("task.error.deleteSeriesInstances"),
+        description: error instanceof Error ? error.message : i18n.t("task.error.unknown"),
       });
     },
   });
@@ -281,15 +285,15 @@ export function useSyncTaskSeriesInstances() {
       queryClient.invalidateQueries({ queryKey: taskKeys.rangeAll() });
 
       toast({
-        title: "Instances updated",
-        description: `Updated ${data.updatedCount} incomplete instances.`,
+        title: i18n.t("task.toast.seriesUpdated"),
+        description: i18n.t("task.toast.seriesUpdatedDescription", { count: data.updatedCount }),
       });
     },
     onError: (error) => {
       toast({
         variant: "destructive",
-        title: "Failed to sync instances",
-        description: error instanceof Error ? error.message : "Unknown error",
+        title: i18n.t("task.error.syncSeriesInstances"),
+        description: error instanceof Error ? error.message : i18n.t("task.error.unknown"),
       });
     },
   });

@@ -1,4 +1,5 @@
 import * as React from "react";
+import { useTranslation } from "react-i18next";
 import { Share, MoreHorizontal, MoreVertical, Menu, Plus, Copy, Star, Search, Clock, Bookmark, Settings, SquarePlus } from "lucide-react";
 import { cn } from "@/lib/utils";
 import type { InstallGuide } from "./install-guides";
@@ -29,13 +30,13 @@ const menuIcons = {
 };
 
 const rowIcons: Record<string, React.ElementType> = {
-  Copy,
-  "Add to Favorites": Star,
-  "Find on Page": Search,
-  History: Clock,
-  Bookmarks: Bookmark,
-  Settings,
-  "New tab": Plus,
+  "pwa.menu.copy": Copy,
+  "pwa.menu.addToFavorites": Star,
+  "pwa.menu.findOnPage": Search,
+  "pwa.menu.history": Clock,
+  "pwa.menu.bookmarks": Bookmark,
+  "pwa.menu.settings": Settings,
+  "pwa.menu.newTab": Plus,
 };
 
 /**
@@ -44,6 +45,7 @@ const rowIcons: Record<string, React.ElementType> = {
  * button, and the Open Sunsama icon lands on the Home Screen.
  */
 export function PhoneDemo({ guide, phase, scale = 1, className }: PhoneDemoProps) {
+  const { t } = useTranslation();
   const bottomBar = guide.toolbar === "bottom";
   const MenuIcon = menuIcons[guide.menuIcon];
   const targetIndex = Math.max(0, guide.menuItems.indexOf(guide.target));
@@ -120,7 +122,7 @@ export function PhoneDemo({ guide, phase, scale = 1, className }: PhoneDemoProps
                         isTarget && phase === 1 && "animate-[demo-row-press_2400ms_ease-out]"
                       )}
                     >
-                      <span className={cn(isTarget && "font-semibold")}>{item}</span>
+                      <span className={cn(isTarget && "font-semibold")}>{t(item)}</span>
                       <Icon className="h-[12px] w-[12px] text-black/60" strokeWidth={isTarget ? 2.4 : 2} />
                     </div>
                   );
@@ -148,7 +150,7 @@ export function PhoneDemo({ guide, phase, scale = 1, className }: PhoneDemoProps
                     )}
                   >
                     <Icon className="h-[12px] w-[12px] text-black/55" strokeWidth={isTarget ? 2.4 : 2} />
-                    <span className={cn(isTarget && "font-semibold")}>{item}</span>
+                    <span className={cn(isTarget && "font-semibold")}>{t(item)}</span>
                   </div>
                 );
               })}
@@ -228,11 +230,17 @@ function AddressBar({ icon, top, pressed }: { icon: React.ReactNode; top?: boole
 
 /** A tiny, recognisable Open Sunsama day view. */
 function MiniApp({ top }: { top: number }) {
+  const { t } = useTranslation();
+  const weekdays = ["sun", "mon", "tue", "wed", "thu", "fri", "sat"].map((d) =>
+    t(`pwa.demo.weekdays.${d}`)
+  );
   return (
     <div className="absolute inset-x-0 px-[12px]" style={{ top }}>
-      <div className="mt-[8px] text-[12px] font-bold tracking-tight">September</div>
+      <div className="mt-[8px] text-[12px] font-bold tracking-tight">
+        {t("pwa.demo.month")}
+      </div>
       <div className="mt-[6px] grid grid-cols-7 gap-[2px]">
-        {["S", "M", "T", "W", "T", "F", "S"].map((d, i) => (
+        {weekdays.map((d, i) => (
           <div key={i} className="flex flex-col items-center gap-[2px]">
             <span className="text-[6px] text-black/40">{d}</span>
             <span
@@ -274,6 +282,7 @@ function MiniApp({ top }: { top: number }) {
 }
 
 function ConfirmDialog({ guide, show }: { guide: InstallGuide; show: boolean }) {
+  const { t } = useTranslation();
   if (guide.confirm.style === "ios") {
     // iOS: a sheet from the top with Cancel / Add in its title bar.
     return (
@@ -282,9 +291,11 @@ function ConfirmDialog({ guide, show }: { guide: InstallGuide; show: boolean }) 
         style={{ transform: show ? "translateY(0)" : "translateY(-110%)" }}
       >
         <div className="flex items-center justify-between px-[12px] text-[9.5px]">
-          <span className="text-[#007aff]">Cancel</span>
-          <span className="font-semibold">{guide.confirm.title}</span>
-          <span className="font-semibold text-[#007aff]">{guide.confirm.action}</span>
+          <span className="text-[#007aff]">{t("pwa.demo.cancel")}</span>
+          <span className="font-semibold">{t(guide.confirm.title)}</span>
+          <span className="font-semibold text-[#007aff]">
+            {t(guide.confirm.action)}
+          </span>
         </div>
         <div className="mx-[10px] mt-[10px] flex items-center gap-[8px] rounded-[12px] bg-white p-[8px]">
           <AppIcon size={30} />
@@ -301,14 +312,14 @@ function ConfirmDialog({ guide, show }: { guide: InstallGuide; show: boolean }) 
       className="absolute left-1/2 top-[150px] z-20 w-[156px] -translate-x-1/2 rounded-[18px] bg-white p-[12px] shadow-2xl transition-all duration-300"
       style={{ opacity: show ? 1 : 0, transform: `translateX(-50%) scale(${show ? 1 : 0.9})` }}
     >
-      <div className="text-[11px] font-semibold">{guide.confirm.title}</div>
+      <div className="text-[11px] font-semibold">{t(guide.confirm.title)}</div>
       <div className="mt-[10px] flex items-center gap-[8px]">
         <AppIcon size={28} />
         <div className="text-[9.5px]">Open Sunsama</div>
       </div>
       <div className="mt-[14px] flex justify-end gap-[14px] text-[9.5px] font-semibold text-[#1a73e8]">
-        <span>Cancel</span>
-        <span>{guide.confirm.action}</span>
+        <span>{t("pwa.demo.cancel")}</span>
+        <span>{t(guide.confirm.action)}</span>
       </div>
     </div>
   );

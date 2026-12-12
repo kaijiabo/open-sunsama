@@ -1,4 +1,5 @@
 import * as React from "react";
+import { useTranslation } from "react-i18next";
 import { isDesktop } from "@/lib/desktop";
 import { checkForUpdate, downloadAndInstallUpdate } from "@/lib/updater";
 
@@ -86,6 +87,7 @@ function describe(error: unknown): { message: string; stack: string } {
 type UpdateState = "idle" | "checking" | "installing" | "none" | "failed";
 
 export function AppErrorScreen({ error }: { error: unknown }) {
+  const { t } = useTranslation();
   const [autoRecovering] = React.useState(() => !recoveredRecently());
   const [updateState, setUpdateState] = React.useState<UpdateState>("idle");
   const [copied, setCopied] = React.useState(false);
@@ -146,7 +148,7 @@ export function AppErrorScreen({ error }: { error: unknown }) {
   if (autoRecovering) {
     return (
       <div className="flex min-h-screen items-center justify-center bg-background p-6 text-sm text-muted-foreground">
-        Something went wrong. Reloading…
+        {t("errors.recovering")}
       </div>
     );
   }
@@ -157,30 +159,29 @@ export function AppErrorScreen({ error }: { error: unknown }) {
   const secondary = `${button} border border-border bg-background text-foreground hover:bg-muted`;
 
   const updateLabel: Record<UpdateState, string> = {
-    idle: "Install latest version",
-    checking: "Checking for updates…",
-    installing: "Installing update…",
-    none: "You're on the latest version",
-    failed: "Update failed. Try again",
+    idle: t("errors.installLatest"),
+    checking: t("errors.checkingUpdates"),
+    installing: t("errors.installingUpdate"),
+    none: t("errors.upToDate"),
+    failed: t("errors.updateFailed"),
   };
 
   return (
     <div className="flex min-h-screen items-center justify-center bg-background p-6 text-foreground">
       <div className="w-full max-w-md space-y-5">
         <div className="space-y-2">
-          <h1 className="text-lg font-semibold">Open Sunsama hit an error</h1>
+          <h1 className="text-lg font-semibold">{t("errors.title")}</h1>
           <p className="text-sm text-muted-foreground">
-            Your tasks are safe on the server. Reload to try again. If it keeps happening, reset
-            local data: it clears this device's cached copy and keeps you signed in.
+            {t("errors.description")}
           </p>
         </div>
 
         <div className="flex flex-wrap gap-2">
           <button type="button" className={primary} onClick={reload}>
-            Reload
+            {t("errors.reload")}
           </button>
           <button type="button" className={secondary} onClick={resetAndReload}>
-            Reset local data
+            {t("errors.reset")}
           </button>
           {desktop && (
             <button
@@ -193,22 +194,22 @@ export function AppErrorScreen({ error }: { error: unknown }) {
             </button>
           )}
           <button type="button" className={secondary} onClick={signOut}>
-            Sign out
+            {t("errors.signOut")}
           </button>
         </div>
 
         <details className="rounded-md border border-border bg-muted/40 p-3 text-xs">
-          <summary className="cursor-pointer select-none font-medium">Error details</summary>
+          <summary className="cursor-pointer select-none font-medium">{t("errors.errorDetails")}</summary>
           <pre className="mt-2 max-h-48 overflow-auto whitespace-pre-wrap wrap-break-word text-muted-foreground">
             {message}
             {stack ? `\n\n${stack}` : ""}
           </pre>
           <div className="mt-3 flex gap-3">
             <button type="button" className="underline underline-offset-2" onClick={copyDetails}>
-              {copied ? "Copied" : "Copy details"}
+              {copied ? t("errors.copied") : t("errors.copyDetails")}
             </button>
             <a className="underline underline-offset-2" href={ISSUES_URL} target="_blank" rel="noreferrer">
-              Report the issue
+              {t("errors.report")}
             </a>
           </div>
         </details>

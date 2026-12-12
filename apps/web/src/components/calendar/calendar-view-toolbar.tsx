@@ -1,8 +1,11 @@
+import { useTranslation } from "react-i18next";
+import type { TFunction } from "i18next";
 import { format, isWithinInterval, startOfDay, endOfDay } from "date-fns";
 import { ChevronLeft, ChevronRight, Calendar as CalendarIcon } from "lucide-react";
 import { Button } from "@/components/ui";
 import type { TimeBlock, CalendarViewMode } from "@open-sunsama/types";
 import { cn } from "@/lib/utils";
+import { getDateLocale } from "@/lib/date-locale";
 
 interface CalendarViewToolbarProps {
   /**
@@ -28,32 +31,27 @@ interface CalendarViewToolbarProps {
   className?: string;
 }
 
-const VIEW_MODE_LABELS: Record<CalendarViewMode, string> = {
-  day: "Day",
-  "3-day": "3 days",
-  week: "Week",
-  month: "Month",
-};
-
 const VIEW_MODES: CalendarViewMode[] = ["day", "3-day", "week", "month"];
 
 function describeRange(
   rangeStart: Date,
   rangeEnd: Date,
   viewMode: CalendarViewMode,
-  selectedDate: Date
+  selectedDate: Date,
+  t: TFunction
 ): { primary: string; secondary: string } {
+  const locale = getDateLocale();
   if (viewMode === "day") {
     return {
-      primary: format(rangeStart, "EEEE"),
-      secondary: format(rangeStart, "MMM d, yyyy"),
+      primary: format(rangeStart, "EEEE", { locale }),
+      secondary: format(rangeStart, "MMM d, yyyy", { locale }),
     };
   }
 
   if (viewMode === "month") {
     return {
-      primary: format(selectedDate, "MMMM"),
-      secondary: format(selectedDate, "yyyy"),
+      primary: format(selectedDate, "MMMM", { locale }),
+      secondary: format(selectedDate, "yyyy", { locale }),
     };
   }
 
@@ -63,15 +61,18 @@ function describeRange(
 
   let secondary: string;
   if (sameMonth && sameYear) {
-    secondary = `${format(rangeStart, "MMM d")} – ${format(rangeEnd, "d, yyyy")}`;
+    secondary = `${format(rangeStart, "MMM d", { locale })} – ${format(rangeEnd, "d, yyyy", { locale })}`;
   } else if (sameYear) {
-    secondary = `${format(rangeStart, "MMM d")} – ${format(rangeEnd, "MMM d, yyyy")}`;
+    secondary = `${format(rangeStart, "MMM d", { locale })} – ${format(rangeEnd, "MMM d, yyyy", { locale })}`;
   } else {
-    secondary = `${format(rangeStart, "MMM d, yyyy")} – ${format(rangeEnd, "MMM d, yyyy")}`;
+    secondary = `${format(rangeStart, "MMM d, yyyy", { locale })} – ${format(rangeEnd, "MMM d, yyyy", { locale })}`;
   }
 
   return {
-    primary: viewMode === "week" ? "This week" : "3 days",
+    primary:
+      viewMode === "week"
+        ? t("calendar.range.thisWeek")
+        : t("calendar.range.threeDays"),
     secondary,
   };
 }
@@ -87,6 +88,13 @@ export function CalendarViewToolbar({
   onNextDay,
   onToday,
 }: CalendarViewToolbarProps) {
+  const { t } = useTranslation();
+  const viewModeLabels: Record<CalendarViewMode, string> = {
+    day: t("calendar.viewMode.day"),
+    "3-day": t("calendar.viewMode.threeDays"),
+    week: t("calendar.viewMode.week"),
+    month: t("calendar.viewMode.month"),
+  };
   // "Today" is highlighted when today's date falls anywhere in the visible
   // range — for day view that collapses back to "selectedDate is today",
   // but for week / month it correctly stays lit while the user navigates
@@ -96,7 +104,13 @@ export function CalendarViewToolbar({
     start: startOfDay(rangeStart),
     end: endOfDay(rangeEnd),
   });
-  const { primary, secondary } = describeRange(rangeStart, rangeEnd, viewMode, selectedDate);
+  const { primary, secondary } = describeRange(
+    rangeStart,
+    rangeEnd,
+    viewMode,
+    selectedDate,
+    t
+  );
 
   return (
     <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between px-3 sm:px-4 py-2 sm:py-3 gap-2 sm:gap-4">
@@ -107,7 +121,7 @@ export function CalendarViewToolbar({
             variant="outline"
             size="icon"
             onClick={onPreviousDay}
-            aria-label="Previous range"
+            aria-label={t("calendar.toolbar.previousRange")}
             className="h-10 w-10 sm:h-9 sm:w-9"
           >
             <ChevronLeft className="h-5 w-5 sm:h-4 sm:w-4" />
@@ -117,13 +131,13 @@ export function CalendarViewToolbar({
             onClick={onToday}
             className="min-w-[60px] sm:min-w-[70px] h-10 sm:h-9 text-sm"
           >
-            Today
+            {t("calendar.toolbar.today")}
           </Button>
           <Button
             variant="outline"
             size="icon"
             onClick={onNextDay}
-            aria-label="Next range"
+            aria-label={t("calendar.toolbar.nextRange")}
             className="h-10 w-10 sm:h-9 sm:w-9"
           >
             <ChevronRight className="h-5 w-5 sm:h-4 sm:w-4" />
@@ -149,7 +163,7 @@ export function CalendarViewToolbar({
         <div
           className="inline-flex items-center rounded-md border border-border/50 bg-muted/30 p-0.5"
           role="tablist"
-          aria-label="Calendar view"
+          aria-label={t("calendar.toolbar.calendarView")}
         >
           {VIEW_MODES.map((mode) => (
             <button
@@ -164,7 +178,7 @@ export function CalendarViewToolbar({
                   : "text-muted-foreground hover:text-foreground"
               )}
             >
-              {VIEW_MODE_LABELS[mode]}
+              {viewModeLabels[mode]}
             </button>
           ))}
         </div>
@@ -172,7 +186,7 @@ export function CalendarViewToolbar({
         {/* Block count badge — only on day view (per-day signal) */}
         {viewMode === "day" && timeBlocks.length > 0 && (
           <span className="hidden sm:inline-flex items-center rounded-full bg-muted px-2.5 py-0.5 text-xs font-medium text-muted-foreground">
-            {timeBlocks.length} block{timeBlocks.length !== 1 ? "s" : ""}
+            {t("calendar.toolbar.blockCount", { count: timeBlocks.length })}
           </span>
         )}
       </div>

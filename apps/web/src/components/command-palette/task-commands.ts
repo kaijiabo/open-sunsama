@@ -7,7 +7,7 @@ import type { Command } from "./commands";
 export const TASK_COMMANDS: Command[] = [
   {
     id: "complete-task",
-    title: "Complete Task",
+    titleKey: "commandPalette.items.completeTask",
     shortcut: "C",
     category: "actions",
     keywords: ["complete", "done", "finish", "check", "mark"],
@@ -23,7 +23,7 @@ export const TASK_COMMANDS: Command[] = [
   },
   {
     id: "defer-next-week",
-    title: "Defer to Next Week",
+    titleKey: "commandPalette.items.deferNextWeek",
     shortcut: "⇧Z",
     category: "actions",
     keywords: ["defer", "postpone", "next week", "later", "delay"],
@@ -46,7 +46,7 @@ export const TASK_COMMANDS: Command[] = [
   },
   {
     id: "move-to-backlog",
-    title: "Move to Backlog",
+    titleKey: "commandPalette.items.moveToBacklog",
     shortcut: "Z",
     category: "actions",
     keywords: ["backlog", "unschedule", "remove date", "inbox"],
@@ -62,7 +62,7 @@ export const TASK_COMMANDS: Command[] = [
   },
   {
     id: "add-to-calendar",
-    title: "Add to Calendar",
+    titleKey: "commandPalette.items.addToCalendar",
     shortcut: "X",
     category: "actions",
     keywords: ["schedule", "calendar", "time block", "plan"],
@@ -78,7 +78,7 @@ export const TASK_COMMANDS: Command[] = [
   },
   {
     id: "duplicate-task",
-    title: "Duplicate Task",
+    titleKey: "commandPalette.items.duplicateTask",
     shortcut: "⌘D",
     category: "actions",
     keywords: ["duplicate", "copy", "clone"],
@@ -94,7 +94,7 @@ export const TASK_COMMANDS: Command[] = [
   },
   {
     id: "delete-task-cmd",
-    title: "Delete Task",
+    titleKey: "commandPalette.items.deleteTask",
     shortcut: "⌘⌫",
     category: "actions",
     keywords: ["delete", "remove", "trash", "discard"],

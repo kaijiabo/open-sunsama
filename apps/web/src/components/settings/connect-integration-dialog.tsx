@@ -1,4 +1,5 @@
 import * as React from "react";
+import { useTranslation } from "react-i18next";
 import { ExternalLink, Loader2 } from "lucide-react";
 import {
   Dialog,
@@ -31,6 +32,7 @@ export function ConnectIntegrationDialog({
   open,
   onOpenChange,
 }: ConnectIntegrationDialogProps) {
+  const { t } = useTranslation();
   const [values, setValues] = React.useState<Record<string, string>>({});
   const [error, setError] = React.useState<string | null>(null);
 
@@ -58,7 +60,11 @@ export function ConnectIntegrationDialog({
       (field) => !values[field.key]?.trim()
     );
     if (missing) {
-      setError(`${missing.label} is required`);
+      setError(
+        t("settings.integrations.connect.fieldRequired", {
+          field: missing.label,
+        })
+      );
       return;
     }
 
@@ -91,9 +97,13 @@ export function ConnectIntegrationDialog({
           <DialogHeader>
             <DialogTitle className="flex items-center gap-2">
               <Icon className="h-5 w-5" />
-              Connect {provider.displayName}
+              {t("settings.integrations.connect.title", {
+                name: provider.displayName,
+              })}
             </DialogTitle>
-            <DialogDescription>{config.blurb}</DialogDescription>
+            <DialogDescription>
+              {config.blurbKey ? t(config.blurbKey) : ""}
+            </DialogDescription>
           </DialogHeader>
 
           <div className="space-y-4 py-4">
@@ -128,7 +138,7 @@ export function ConnectIntegrationDialog({
               rel="noreferrer"
               className="inline-flex items-center gap-1 text-xs text-primary hover:underline"
             >
-              Where do I find this?
+              {t("settings.integrations.connect.findCredentials")}
               <ExternalLink className="h-3 w-3" />
             </a>
 
@@ -146,13 +156,13 @@ export function ConnectIntegrationDialog({
               onClick={() => handleOpenChange(false)}
               disabled={connectMutation.isPending}
             >
-              Cancel
+              {t("settings.integrations.connect.cancel")}
             </Button>
             <Button type="submit" disabled={connectMutation.isPending}>
               {connectMutation.isPending && (
                 <Loader2 className="mr-2 h-4 w-4 animate-spin" />
               )}
-              Connect
+              {t("settings.integrations.connect.connect")}
             </Button>
           </DialogFooter>
         </form>

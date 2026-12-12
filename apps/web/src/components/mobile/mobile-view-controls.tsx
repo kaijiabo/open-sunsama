@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { LayoutGrid, List, Check, SlidersHorizontal } from "lucide-react";
 import { cn } from "@/lib/utils";
 import {
@@ -12,17 +13,17 @@ import type { SortOption } from "@/components/kanban/kanban-board-toolbar";
 
 export type MobileTasksViewMode = "list" | "board";
 
-const SORT_OPTIONS: { value: SortOption; label: string }[] = [
-  { value: "position", label: "Manual" },
-  { value: "priority-desc", label: "Priority (P0 → P3)" },
-  { value: "priority-asc", label: "Priority (P3 → P0)" },
-  { value: "createdAt-desc", label: "Date (Newest first)" },
-  { value: "createdAt-asc", label: "Date (Oldest first)" },
+const SORT_OPTIONS: { value: SortOption; labelKey: string }[] = [
+  { value: "position", labelKey: "mobile.viewControls.sortManual" },
+  { value: "priority-desc", labelKey: "mobile.viewControls.sortPriorityDesc" },
+  { value: "priority-asc", labelKey: "mobile.viewControls.sortPriorityAsc" },
+  { value: "createdAt-desc", labelKey: "mobile.viewControls.sortDateNewest" },
+  { value: "createdAt-asc", labelKey: "mobile.viewControls.sortDateOldest" },
 ];
 
 const VIEWS = [
-  { mode: "list" as const, icon: List, label: "List" },
-  { mode: "board" as const, icon: LayoutGrid, label: "Board" },
+  { mode: "list" as const, icon: List, labelKey: "mobile.viewControls.list" },
+  { mode: "board" as const, icon: LayoutGrid, labelKey: "mobile.viewControls.board" },
 ];
 
 interface MobileViewControlsProps {
@@ -44,6 +45,7 @@ export function MobileViewControls({
   onSortChange,
   className,
 }: MobileViewControlsProps) {
+  const { t } = useTranslation();
   const CurrentIcon = viewMode === "board" ? LayoutGrid : List;
   const sorted = sortBy !== "position";
 
@@ -52,7 +54,7 @@ export function MobileViewControls({
       <DropdownMenuTrigger asChild>
         <button
           type="button"
-          aria-label="View options"
+          aria-label={t("mobile.viewControls.options")}
           className={cn(
             "relative flex h-9 w-9 items-center justify-center rounded-lg text-muted-foreground transition-colors active:bg-muted",
             className
@@ -66,10 +68,10 @@ export function MobileViewControls({
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="w-56">
         <DropdownMenuLabel className="text-xs font-medium text-muted-foreground">
-          View
+          {t("mobile.viewControls.view")}
         </DropdownMenuLabel>
         <div className="mx-1 mb-1 grid grid-cols-2 gap-1 rounded-lg bg-muted/60 p-1">
-          {VIEWS.map(({ mode, icon: Icon, label }) => (
+          {VIEWS.map(({ mode, icon: Icon, labelKey }) => (
             <DropdownMenuItem
               key={mode}
               onClick={() => onViewModeChange(mode)}
@@ -82,13 +84,13 @@ export function MobileViewControls({
               )}
             >
               <Icon className="h-4 w-4" />
-              {label}
+              {t(labelKey)}
             </DropdownMenuItem>
           ))}
         </div>
         <DropdownMenuSeparator />
         <DropdownMenuLabel className="text-xs font-medium text-muted-foreground">
-          Sort
+          {t("mobile.viewControls.sort")}
         </DropdownMenuLabel>
         {SORT_OPTIONS.map((option) => (
           <DropdownMenuItem
@@ -96,7 +98,7 @@ export function MobileViewControls({
             onClick={() => onSortChange(option.value)}
             className="flex items-center justify-between text-sm"
           >
-            <span>{option.label}</span>
+            <span>{t(option.labelKey)}</span>
             {sortBy === option.value && <Check className="h-3.5 w-3.5" />}
           </DropdownMenuItem>
         ))}

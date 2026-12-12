@@ -1,4 +1,6 @@
 import * as React from "react";
+import { useTranslation } from "react-i18next";
+import type { TFunction } from "i18next";
 import { format, isValid, parse } from "date-fns";
 import { Repeat, Check, Clock, X } from "lucide-react";
 import type {
@@ -25,6 +27,7 @@ import {
 } from "@/components/ui";
 import { cn } from "@/lib/utils";
 import { uses24HourClock } from "@/lib/time-format";
+import i18n from "@/i18n";
 
 /**
  * Convert 24h time (HH:MM) to the user's clock style for display
@@ -85,11 +88,13 @@ interface TimeInputProps {
   placeholder?: string;
 }
 
-function TimeInput({
-  value,
-  onChange,
-  placeholder = uses24HourClock() ? "e.g. 09:00, 14:30" : "e.g. 9am, 2:30pm",
-}: TimeInputProps) {
+function TimeInput({ value, onChange, placeholder }: TimeInputProps) {
+  const { t } = useTranslation();
+  const resolvedPlaceholder =
+    placeholder ??
+    (uses24HourClock()
+      ? t("task.repeat.timePlaceholder24")
+      : t("task.repeat.timePlaceholder12"));
   const [inputValue, setInputValue] = React.useState(() =>
     value ? formatTimeOfDay(value) : ""
   );
@@ -141,7 +146,7 @@ function TimeInput({
             (e.target as HTMLInputElement).blur();
           }
         }}
-        placeholder={placeholder}
+        placeholder={resolvedPlaceholder}
         className="pl-9 pr-8"
       />
       {inputValue && (
@@ -160,59 +165,73 @@ function TimeInput({
 /**
  * Recurrence type options with labels
  */
-const RECURRENCE_TYPE_OPTIONS: { value: RecurrenceType; label: string }[] = [
-  { value: "daily", label: "Daily" },
-  { value: "weekdays", label: "Weekdays" },
-  { value: "weekly", label: "Weekly" },
-  { value: "monthly_date", label: "Monthly on day..." },
-  { value: "monthly_weekday", label: "Monthly on the first..." },
-  { value: "yearly", label: "Yearly" },
-];
+function getRecurrenceTypeOptions(
+  t: TFunction
+): { value: RecurrenceType; label: string }[] {
+  return [
+    { value: "daily", label: t("task.repeat.type.daily") },
+    { value: "weekdays", label: t("task.repeat.type.weekdays") },
+    { value: "weekly", label: t("task.repeat.type.weekly") },
+    { value: "monthly_date", label: t("task.repeat.type.monthlyDate") },
+    { value: "monthly_weekday", label: t("task.repeat.type.monthlyWeekday") },
+    { value: "yearly", label: t("task.repeat.type.yearly") },
+  ];
+}
 
 /**
  * Day of week options
  */
-const DAY_OF_WEEK_OPTIONS: { value: DayOfWeek; label: string }[] = [
-  { value: 0, label: "Sunday" },
-  { value: 1, label: "Monday" },
-  { value: 2, label: "Tuesday" },
-  { value: 3, label: "Wednesday" },
-  { value: 4, label: "Thursday" },
-  { value: 5, label: "Friday" },
-  { value: 6, label: "Saturday" },
-];
+function getDayOfWeekOptions(
+  t: TFunction
+): { value: DayOfWeek; label: string }[] {
+  return [
+    { value: 0, label: t("task.repeat.weekday.sunday") },
+    { value: 1, label: t("task.repeat.weekday.monday") },
+    { value: 2, label: t("task.repeat.weekday.tuesday") },
+    { value: 3, label: t("task.repeat.weekday.wednesday") },
+    { value: 4, label: t("task.repeat.weekday.thursday") },
+    { value: 5, label: t("task.repeat.weekday.friday") },
+    { value: 6, label: t("task.repeat.weekday.saturday") },
+  ];
+}
 
 /**
  * Week frequency options
  */
-const WEEK_FREQUENCY_OPTIONS = [
-  { value: 1, label: "Every week" },
-  { value: 2, label: "Every other week" },
-  { value: 3, label: "Every third week" },
-  { value: 4, label: "Every fourth week" },
-  { value: 6, label: "Every sixth week" },
-];
+function getWeekFrequencyOptions(t: TFunction) {
+  return [
+    { value: 1, label: t("task.repeat.frequency.week1") },
+    { value: 2, label: t("task.repeat.frequency.week2") },
+    { value: 3, label: t("task.repeat.frequency.week3") },
+    { value: 4, label: t("task.repeat.frequency.week4") },
+    { value: 6, label: t("task.repeat.frequency.week6") },
+  ];
+}
 
 /**
  * Month frequency options
  */
-const MONTH_FREQUENCY_OPTIONS = [
-  { value: 1, label: "Every month" },
-  { value: 2, label: "Every other month" },
-  { value: 3, label: "Every 3 months" },
-  { value: 6, label: "Every 6 months" },
-];
+function getMonthFrequencyOptions(t: TFunction) {
+  return [
+    { value: 1, label: t("task.repeat.frequency.month1") },
+    { value: 2, label: t("task.repeat.frequency.month2") },
+    { value: 3, label: t("task.repeat.frequency.month3") },
+    { value: 6, label: t("task.repeat.frequency.month6") },
+  ];
+}
 
 /**
  * Week of month options for monthly_weekday
  */
-const WEEK_OF_MONTH_OPTIONS = [
-  { value: 1, label: "first" },
-  { value: 2, label: "second" },
-  { value: 3, label: "third" },
-  { value: 4, label: "fourth" },
-  { value: 5, label: "last" },
-];
+function getWeekOfMonthOptions(t: TFunction) {
+  return [
+    { value: 1, label: t("task.repeat.ordinal.first") },
+    { value: 2, label: t("task.repeat.ordinal.second") },
+    { value: 3, label: t("task.repeat.ordinal.third") },
+    { value: 4, label: t("task.repeat.ordinal.fourth") },
+    { value: 5, label: t("task.repeat.ordinal.last") },
+  ];
+}
 
 interface RepeatConfigPopoverProps {
   /**
@@ -257,6 +276,12 @@ export function RepeatConfigPopover({
   open,
   onOpenChange,
 }: RepeatConfigPopoverProps) {
+  const { t } = useTranslation();
+  const recurrenceTypeOptions = getRecurrenceTypeOptions(t);
+  const dayOfWeekOptions = getDayOfWeekOptions(t);
+  const weekFrequencyOptions = getWeekFrequencyOptions(t);
+  const monthFrequencyOptions = getMonthFrequencyOptions(t);
+  const weekOfMonthOptions = getWeekOfMonthOptions(t);
   const anchorDate = React.useMemo(
     () => resolveAnchorDate(initialConfig?.startDate),
     [initialConfig?.startDate]
@@ -326,10 +351,10 @@ export function RepeatConfigPopover({
   // Get frequency options based on recurrence type
   const frequencyOptions =
     recurrenceType === "weekly"
-      ? WEEK_FREQUENCY_OPTIONS
+      ? weekFrequencyOptions
       : recurrenceType?.startsWith("monthly")
-        ? MONTH_FREQUENCY_OPTIONS
-        : WEEK_FREQUENCY_OPTIONS;
+        ? monthFrequencyOptions
+        : weekFrequencyOptions;
 
   return (
     <Popover open={open} onOpenChange={onOpenChange}>
@@ -337,7 +362,7 @@ export function RepeatConfigPopover({
         {trigger ?? (
           <Button variant="ghost" size="sm" className="gap-2">
             <Repeat className="h-4 w-4" />
-            Repeat
+            {t("task.repeat.trigger")}
           </Button>
         )}
       </PopoverTrigger>
@@ -346,7 +371,7 @@ export function RepeatConfigPopover({
           {/* Recurrence Type */}
           <div className="space-y-2">
             <Label className="text-xs text-muted-foreground uppercase tracking-wider">
-              Repeats
+              {t("task.repeat.repeatsLabel")}
             </Label>
             <Select
               value={recurrenceType}
@@ -356,7 +381,7 @@ export function RepeatConfigPopover({
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
-                {RECURRENCE_TYPE_OPTIONS.map((opt) => (
+                {recurrenceTypeOptions.map((opt) => (
                   <SelectItem key={opt.value} value={opt.value}>
                     {opt.label}
                   </SelectItem>
@@ -369,10 +394,10 @@ export function RepeatConfigPopover({
           {recurrenceType === "weekly" && (
             <div className="space-y-2">
               <Label className="text-xs text-muted-foreground uppercase tracking-wider">
-                On
+                {t("task.repeat.onLabel")}
               </Label>
               <div className="space-y-1">
-                {DAY_OF_WEEK_OPTIONS.map((day) => (
+                {dayOfWeekOptions.map((day) => (
                   <button
                     key={day.value}
                     type="button"
@@ -397,7 +422,7 @@ export function RepeatConfigPopover({
           {recurrenceType === "monthly_date" && (
             <div className="space-y-2">
               <Label className="text-xs text-muted-foreground uppercase tracking-wider">
-                On day
+                {t("task.repeat.onDayLabel")}
               </Label>
               <Input
                 type="number"
@@ -413,7 +438,7 @@ export function RepeatConfigPopover({
           {recurrenceType === "monthly_weekday" && (
             <div className="space-y-2">
               <Label className="text-xs text-muted-foreground uppercase tracking-wider">
-                On the
+                {t("task.repeat.onTheLabel")}
               </Label>
               <div className="flex gap-2">
                 <Select
@@ -426,7 +451,7 @@ export function RepeatConfigPopover({
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent>
-                    {WEEK_OF_MONTH_OPTIONS.map((opt) => (
+                    {weekOfMonthOptions.map((opt) => (
                       <SelectItem key={opt.value} value={String(opt.value)}>
                         {opt.label}
                       </SelectItem>
@@ -443,7 +468,7 @@ export function RepeatConfigPopover({
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent>
-                    {DAY_OF_WEEK_OPTIONS.map((opt) => (
+                    {dayOfWeekOptions.map((opt) => (
                       <SelectItem key={opt.value} value={String(opt.value)}>
                         {opt.label}
                       </SelectItem>
@@ -479,14 +504,14 @@ export function RepeatConfigPopover({
           {/* Start Time (optional) */}
           <div className="space-y-2">
             <Label className="text-xs text-muted-foreground uppercase tracking-wider">
-              At roughly (optional)
+              {t("task.repeat.atRoughly")}
             </Label>
             <TimeInput value={startTime} onChange={setStartTime} />
           </div>
 
           {/* Save Button */}
           <Button onClick={handleSave} className="w-full">
-            Save
+            {t("common.save")}
           </Button>
         </div>
       </PopoverContent>
@@ -510,6 +535,12 @@ function RepeatConfigForm({
   onSave,
   onCancel,
 }: RepeatConfigFormProps) {
+  const { t } = useTranslation();
+  const recurrenceTypeOptions = getRecurrenceTypeOptions(t);
+  const dayOfWeekOptions = getDayOfWeekOptions(t);
+  const weekFrequencyOptions = getWeekFrequencyOptions(t);
+  const monthFrequencyOptions = getMonthFrequencyOptions(t);
+  const weekOfMonthOptions = getWeekOfMonthOptions(t);
   const anchorDate = React.useMemo(
     () => resolveAnchorDate(initialConfig?.startDate),
     [initialConfig?.startDate]
@@ -575,17 +606,17 @@ function RepeatConfigForm({
 
   const frequencyOptions =
     recurrenceType === "weekly"
-      ? WEEK_FREQUENCY_OPTIONS
+      ? weekFrequencyOptions
       : recurrenceType?.startsWith("monthly")
-        ? MONTH_FREQUENCY_OPTIONS
-        : WEEK_FREQUENCY_OPTIONS;
+        ? monthFrequencyOptions
+        : weekFrequencyOptions;
 
   return (
     <div className="space-y-4">
       {/* Recurrence Type */}
       <div className="space-y-2">
         <Label className="text-xs text-muted-foreground uppercase tracking-wider">
-          Repeats
+          {t("task.repeat.repeatsLabel")}
         </Label>
         <Select
           value={recurrenceType}
@@ -595,7 +626,7 @@ function RepeatConfigForm({
             <SelectValue />
           </SelectTrigger>
           <SelectContent>
-            {RECURRENCE_TYPE_OPTIONS.map((opt) => (
+            {recurrenceTypeOptions.map((opt) => (
               <SelectItem key={opt.value} value={opt.value}>
                 {opt.label}
               </SelectItem>
@@ -608,10 +639,10 @@ function RepeatConfigForm({
       {recurrenceType === "weekly" && (
         <div className="space-y-2">
           <Label className="text-xs text-muted-foreground uppercase tracking-wider">
-            On
+            {t("task.repeat.onLabel")}
           </Label>
           <div className="space-y-1">
-            {DAY_OF_WEEK_OPTIONS.map((day) => (
+            {dayOfWeekOptions.map((day) => (
               <button
                 key={day.value}
                 type="button"
@@ -636,7 +667,7 @@ function RepeatConfigForm({
       {recurrenceType === "monthly_date" && (
         <div className="space-y-2">
           <Label className="text-xs text-muted-foreground uppercase tracking-wider">
-            On day
+            {t("task.repeat.onDayLabel")}
           </Label>
           <Input
             type="number"
@@ -652,7 +683,7 @@ function RepeatConfigForm({
       {recurrenceType === "monthly_weekday" && (
         <div className="space-y-2">
           <Label className="text-xs text-muted-foreground uppercase tracking-wider">
-            On the
+            {t("task.repeat.onTheLabel")}
           </Label>
           <div className="flex gap-2">
             <Select
@@ -665,7 +696,7 @@ function RepeatConfigForm({
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
-                {WEEK_OF_MONTH_OPTIONS.map((opt) => (
+                {weekOfMonthOptions.map((opt) => (
                   <SelectItem key={opt.value} value={String(opt.value)}>
                     {opt.label}
                   </SelectItem>
@@ -682,7 +713,7 @@ function RepeatConfigForm({
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
-                {DAY_OF_WEEK_OPTIONS.map((opt) => (
+                {dayOfWeekOptions.map((opt) => (
                   <SelectItem key={opt.value} value={String(opt.value)}>
                     {opt.label}
                   </SelectItem>
@@ -718,7 +749,7 @@ function RepeatConfigForm({
       {/* Start Time (optional) */}
       <div className="space-y-2">
         <Label className="text-xs text-muted-foreground uppercase tracking-wider">
-          At roughly (optional)
+          {t("task.repeat.atRoughly")}
         </Label>
         <TimeInput value={startTime} onChange={setStartTime} />
       </div>
@@ -727,11 +758,11 @@ function RepeatConfigForm({
       <div className="flex gap-2">
         {onCancel && (
           <Button variant="outline" onClick={onCancel} className="flex-1">
-            Cancel
+            {t("common.cancel")}
           </Button>
         )}
         <Button onClick={handleSave} className={onCancel ? "flex-1" : "w-full"}>
-          Save
+          {t("common.save")}
         </Button>
       </div>
     </div>
@@ -756,6 +787,7 @@ export function RepeatConfigDialog({
   open,
   onOpenChange,
 }: RepeatConfigDialogProps) {
+  const { t } = useTranslation();
   const handleSave = (config: CreateTaskSeriesInput) => {
     onSave(config);
     onOpenChange(false);
@@ -767,7 +799,7 @@ export function RepeatConfigDialog({
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">
             <Repeat className="h-5 w-5" />
-            Set up repeat
+            {t("task.repeat.setupTitle")}
           </DialogTitle>
         </DialogHeader>
         <RepeatConfigForm
@@ -787,15 +819,25 @@ export function RepeatConfigDialog({
  */
 export function formatDaysOfWeek(days: DayOfWeek[]): string {
   if (!days || days.length === 0) return "";
-  if (days.length === 7) return "Every day";
+  if (days.length === 7) return i18n.t("task.repeat.days.everyDay");
   if (
     days.length === 5 &&
     [1, 2, 3, 4, 5].every((d) => days.includes(d as DayOfWeek))
   ) {
-    return "Weekdays";
+    return i18n.t("task.repeat.days.weekdays");
   }
-  const dayNames = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
-  return days.map((d) => dayNames[d]).join(", ");
+  const dayNames = [
+    i18n.t("task.repeat.days.sun"),
+    i18n.t("task.repeat.days.mon"),
+    i18n.t("task.repeat.days.tue"),
+    i18n.t("task.repeat.days.wed"),
+    i18n.t("task.repeat.days.thu"),
+    i18n.t("task.repeat.days.fri"),
+    i18n.t("task.repeat.days.sat"),
+  ];
+  return days
+    .map((d) => dayNames[d])
+    .join(i18n.t("task.repeat.daySeparator"));
 }
 
 /**
@@ -817,59 +859,114 @@ export function getScheduleDescription(config: {
     weekOfMonth,
     dayOfWeekMonthly,
   } = config;
-  const weekNames = ["", "first", "second", "third", "fourth", "last"];
-  const dayNames = [
-    "Sunday",
-    "Monday",
-    "Tuesday",
-    "Wednesday",
-    "Thursday",
-    "Friday",
-    "Saturday",
-  ];
+  const weekKeys = [
+    "",
+    "first",
+    "second",
+    "third",
+    "fourth",
+    "last",
+  ] as const;
+  const dayKeys = [
+    "sunday",
+    "monday",
+    "tuesday",
+    "wednesday",
+    "thursday",
+    "friday",
+    "saturday",
+  ] as const;
+
+  // English ordinal suffixes; the zh-CN values ignore the suffix.
+  const suffix = frequency === 3 ? "rd" : "th";
+  const daySuffix =
+    dayOfMonth === 1
+      ? "st"
+      : dayOfMonth === 2
+        ? "nd"
+        : dayOfMonth === 3
+          ? "rd"
+          : "th";
 
   let desc = "";
-  const freqPrefix =
-    frequency === 1
-      ? "every"
-      : frequency === 2
-        ? "every other"
-        : `every ${frequency}${frequency === 3 ? "rd" : "th"}`;
 
   switch (recurrenceType) {
     case "daily":
-      desc = frequency === 1 ? "every day" : `${freqPrefix} day`;
+      desc =
+        frequency === 1
+          ? i18n.t("task.repeat.summary.daily1")
+          : frequency === 2
+            ? i18n.t("task.repeat.summary.daily2")
+            : i18n.t("task.repeat.summary.dailyN", { frequency, suffix });
       break;
     case "weekdays":
-      desc = "every weekday";
+      desc = i18n.t("task.repeat.summary.weekdays");
       break;
     case "weekly":
       if (daysOfWeek && daysOfWeek.length > 0) {
         const days = formatDaysOfWeek(daysOfWeek);
-        desc = `${freqPrefix} week on ${days}`;
+        desc =
+          frequency === 1
+            ? i18n.t("task.repeat.summary.weekly1Days", { days })
+            : frequency === 2
+              ? i18n.t("task.repeat.summary.weekly2Days", { days })
+              : i18n.t("task.repeat.summary.weeklyNDays", {
+                  frequency,
+                  suffix,
+                  days,
+                });
       } else {
-        desc = `${freqPrefix} week`;
+        desc =
+          frequency === 1
+            ? i18n.t("task.repeat.summary.weekly1")
+            : frequency === 2
+              ? i18n.t("task.repeat.summary.weekly2")
+              : i18n.t("task.repeat.summary.weeklyN", { frequency, suffix });
       }
       break;
     case "monthly_date": {
-      const ordinal =
-        dayOfMonth === 1
-          ? "1st"
-          : dayOfMonth === 2
-            ? "2nd"
-            : dayOfMonth === 3
-              ? "3rd"
-              : `${dayOfMonth}th`;
-      desc = `${freqPrefix} month on the ${ordinal}`;
+      const ordinal = i18n.t("task.repeat.summary.ordinalDay", {
+        day: dayOfMonth,
+        daySuffix,
+      });
+      desc =
+        frequency === 1
+          ? i18n.t("task.repeat.summary.monthlyDate1", { ordinal })
+          : frequency === 2
+            ? i18n.t("task.repeat.summary.monthlyDate2", { ordinal })
+            : i18n.t("task.repeat.summary.monthlyDateN", {
+                frequency,
+                suffix,
+                ordinal,
+              });
       break;
     }
     case "monthly_weekday":
       if (weekOfMonth && dayOfWeekMonthly !== undefined) {
-        desc = `${freqPrefix} month on the ${weekNames[weekOfMonth]} ${dayNames[dayOfWeekMonthly]}`;
+        const week = i18n.t(
+          `task.repeat.ordinal.${weekKeys[weekOfMonth] ?? "first"}`
+        );
+        const day = i18n.t(`task.repeat.weekday.${dayKeys[dayOfWeekMonthly]}`);
+        desc =
+          frequency === 1
+            ? i18n.t("task.repeat.summary.monthlyWeekday1", { week, day })
+            : frequency === 2
+              ? i18n.t("task.repeat.summary.monthlyWeekday2", { week, day })
+              : i18n.t("task.repeat.summary.monthlyWeekdayN", {
+                  frequency,
+                  suffix,
+                  week,
+                  day,
+                });
       }
       break;
     case "yearly":
-      desc = `${freqPrefix} year`;
+      desc =
+        frequency === 1
+          ? i18n.t("task.repeat.summary.yearly1")
+          : frequency === 2
+            ? i18n.t("task.repeat.summary.yearly2")
+            : i18n.t("task.repeat.summary.yearlyN", { frequency, suffix });
       break;
   }
 

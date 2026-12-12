@@ -1,4 +1,5 @@
 import * as React from "react";
+import { useTranslation } from "react-i18next";
 import { format } from "date-fns";
 import { Trash2 } from "lucide-react";
 import type { TimeBlock } from "@open-sunsama/types";
@@ -24,6 +25,7 @@ import {
   ColorSection,
 } from "./time-block-form-sections";
 import { NotesField } from "@/components/ui/notes-field";
+import { getDateLocale } from "@/lib/date-locale";
 
 interface TimeBlockDetailSheetProps {
   timeBlock: TimeBlock | null;
@@ -40,6 +42,7 @@ export function TimeBlockDetailSheet({
   open,
   onOpenChange,
 }: TimeBlockDetailSheetProps) {
+  const { t } = useTranslation();
   const [title, setTitle] = React.useState("");
   const [notes, setNotes] = React.useState("");
   const [color, setColor] = React.useState<string | null>(null);
@@ -175,13 +178,19 @@ export function TimeBlockDetailSheet({
     <Sheet open={open} onOpenChange={onOpenChange}>
       <SheetContent className="flex w-full flex-col sm:max-w-sm p-4">
         <SheetHeader className="space-y-0 pb-3">
-          <SheetTitle className="sr-only">Time Block Details</SheetTitle>
+          <SheetTitle className="sr-only">
+            {t("timeBlock.details.title")}
+          </SheetTitle>
           <div className="flex items-center gap-2 text-xs text-muted-foreground">
             <div
               className="h-3 w-3 rounded-full"
               style={{ backgroundColor: color || "#3B82F6" }}
             />
-            <span>{format(blockStartTime, "EEE, MMM d")}</span>
+            <span>
+              {format(blockStartTime, "EEE, MMM d", {
+                locale: getDateLocale(),
+              })}
+            </span>
             {linkedTask && <PriorityBadge priority={linkedTask.priority} />}
           </div>
         </SheetHeader>
@@ -210,7 +219,9 @@ export function TimeBlockDetailSheet({
           {/* Subtasks - only show if task has subtasks */}
           {subtasks.length > 0 && (
             <div className="space-y-1.5">
-              <span className="text-xs text-muted-foreground">Subtasks</span>
+              <span className="text-xs text-muted-foreground">
+                {t("timeBlock.details.subtasks")}
+              </span>
               <div className="space-y-0.5">
                 {subtasks.map((subtask) => (
                   <SubtaskItem
@@ -235,12 +246,14 @@ export function TimeBlockDetailSheet({
 
           {/* Notes */}
           <div className="space-y-1.5">
-            <span className="text-xs text-muted-foreground">Notes</span>
+            <span className="text-xs text-muted-foreground">
+              {t("timeBlock.details.notes")}
+            </span>
             <NotesField
               notes={notes}
               onChange={setNotes}
               onBlur={handleNotesBlur}
-              placeholder="Add notes..."
+              placeholder={t("timeBlock.details.addNotes")}
               minHeight="60px"
             />
           </div>
@@ -250,7 +263,9 @@ export function TimeBlockDetailSheet({
         <div className="flex items-center justify-end pt-3 border-t">
           {showDeleteConfirm ? (
             <div className="flex items-center gap-2">
-              <span className="text-xs text-muted-foreground">Delete?</span>
+              <span className="text-xs text-muted-foreground">
+                {t("timeBlock.details.deleteConfirm")}
+              </span>
               <Button
                 variant="destructive"
                 size="sm"
@@ -258,7 +273,7 @@ export function TimeBlockDetailSheet({
                 onClick={handleDelete}
                 disabled={deleteTimeBlock.isPending}
               >
-                Yes
+                {t("common.yes")}
               </Button>
               <Button
                 variant="outline"
@@ -266,7 +281,7 @@ export function TimeBlockDetailSheet({
                 className="h-7 text-xs"
                 onClick={() => setShowDeleteConfirm(false)}
               >
-                No
+                {t("common.no")}
               </Button>
             </div>
           ) : (
@@ -275,7 +290,7 @@ export function TimeBlockDetailSheet({
               className="flex items-center gap-1.5 text-xs text-muted-foreground hover:text-destructive transition-colors"
             >
               <Trash2 className="h-3.5 w-3.5" />
-              Delete
+              {t("common.delete")}
             </button>
           )}
         </div>

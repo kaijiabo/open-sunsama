@@ -1,4 +1,5 @@
 import * as React from "react";
+import { useTranslation } from "react-i18next";
 import { PasskeySettings } from "@/components/settings/passkey-settings";
 import {
   User,
@@ -53,18 +54,26 @@ type SettingsTab =
   | "api"
   | "mcp";
 
-const TABS: { id: SettingsTab; label: string; icon: React.ElementType }[] = [
-  { id: "profile", label: "Profile", icon: User },
-  { id: "security", label: "Security", icon: Lock },
-  { id: "appearance", label: "Appearance", icon: Palette },
-  { id: "tasks", label: "Tasks", icon: ListTodo },
-  { id: "routines", label: "Routines", icon: Repeat },
-  { id: "calendars", label: "Calendars", icon: CalendarDays },
-  { id: "integrations", label: "Integrations", icon: Plug },
-  { id: "notifications", label: "Notifications", icon: Bell },
-  { id: "desktop", label: "Desktop App", icon: Monitor },
-  { id: "api", label: "API Keys", icon: Key },
-  { id: "mcp", label: "MCP", icon: Terminal },
+const TABS: { id: SettingsTab; labelKey: string; icon: React.ElementType }[] = [
+  { id: "profile", labelKey: "settings.tabs.profile", icon: User },
+  { id: "security", labelKey: "settings.tabs.security", icon: Lock },
+  { id: "appearance", labelKey: "settings.tabs.appearance", icon: Palette },
+  { id: "tasks", labelKey: "settings.tabs.tasks", icon: ListTodo },
+  { id: "routines", labelKey: "settings.tabs.routines", icon: Repeat },
+  { id: "calendars", labelKey: "settings.tabs.calendars", icon: CalendarDays },
+  {
+    id: "integrations",
+    labelKey: "settings.tabs.integrations",
+    icon: Plug,
+  },
+  {
+    id: "notifications",
+    labelKey: "settings.tabs.notifications",
+    icon: Bell,
+  },
+  { id: "desktop", labelKey: "settings.tabs.desktop", icon: Monitor },
+  { id: "api", labelKey: "settings.tabs.api", icon: Key },
+  { id: "mcp", labelKey: "settings.tabs.mcp", icon: Terminal },
 ];
 
 function SettingsContent({ tab }: { tab: SettingsTab }) {
@@ -95,6 +104,7 @@ function SettingsContent({ tab }: { tab: SettingsTab }) {
 }
 
 export default function SettingsPage() {
+  const { t } = useTranslation();
   const isMobile = useIsMobile();
   const queryClient = useQueryClient();
   const navigate = useNavigate();
@@ -197,7 +207,9 @@ export default function SettingsPage() {
               >
                 <div className="flex items-center gap-3">
                   <Icon className="h-5 w-5 text-muted-foreground" />
-                  <span className="text-[15px] font-medium">{tab.label}</span>
+                  <span className="text-[15px] font-medium">
+                    {t(tab.labelKey)}
+                  </span>
                 </div>
                 <ChevronRight className="h-5 w-5 text-muted-foreground/60" />
               </button>
@@ -213,7 +225,10 @@ export default function SettingsPage() {
           >
             <SheetHeader className="mb-4">
               <SheetTitle>
-                {TABS.find((t) => t.id === openSheet)?.label}
+                {(() => {
+                  const selectedTab = TABS.find((item) => item.id === openSheet);
+                  return selectedTab ? t(selectedTab.labelKey) : null;
+                })()}
               </SheetTitle>
             </SheetHeader>
             {openSheet && <SettingsContent tab={openSheet} />}
@@ -244,7 +259,7 @@ export default function SettingsPage() {
                 )}
               >
                 <Icon className="h-3.5 w-3.5" />
-                {tab.label}
+                {t(tab.labelKey)}
               </button>
             );
           })}

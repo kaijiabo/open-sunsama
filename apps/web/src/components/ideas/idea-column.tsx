@@ -1,4 +1,5 @@
 import * as React from "react";
+import { useTranslation } from "react-i18next";
 import {
   SortableContext,
   useSortable,
@@ -41,6 +42,7 @@ export function IdeaColumnView({
   isDragActive,
   isFiltering = false,
 }: IdeaColumnProps) {
+  const { t } = useTranslation();
   const [addOpen, setAddOpen] = React.useState(false);
   const [renaming, setRenaming] = React.useState(false);
   const [nameDraft, setNameDraft] = React.useState(column.name);
@@ -119,7 +121,7 @@ export function IdeaColumnView({
             <button
               {...attributes}
               {...listeners}
-              aria-label="Drag to reorder column"
+              aria-label={t("ideas.column.dragToReorder")}
               className="flex w-0 shrink-0 cursor-grab touch-none items-center overflow-hidden text-muted-foreground/70 opacity-0 transition-all duration-150 group-hover/colhead:mr-1 group-hover/colhead:w-4 group-hover/colhead:opacity-100 active:cursor-grabbing"
             >
               <GripVertical className="h-4 w-4 shrink-0" />
@@ -132,7 +134,7 @@ export function IdeaColumnView({
               <DropdownMenuTrigger asChild>
                 <button
                   className="ml-auto flex h-6 w-6 items-center justify-center rounded-md text-muted-foreground hover:bg-background hover:text-foreground"
-                  aria-label="Column actions"
+                  aria-label={t("ideas.column.actions")}
                 >
                   <MoreHorizontal className="h-3.5 w-3.5" />
                 </button>
@@ -145,7 +147,7 @@ export function IdeaColumnView({
                   }}
                 >
                   <Pencil className="mr-2 h-4 w-4" />
-                  Rename
+                  {t("ideas.column.rename")}
                 </DropdownMenuItem>
                 <DropdownMenuItem
                   disabled={!canDelete}
@@ -156,7 +158,7 @@ export function IdeaColumnView({
                   onClick={() => canDelete && deleteColumn.mutate(column.id)}
                 >
                   <Trash2 className="mr-2 h-4 w-4" />
-                  Delete column
+                  {t("ideas.column.delete")}
                 </DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>
@@ -186,7 +188,7 @@ export function IdeaColumnView({
               shows just its "Add idea" button below. */}
           {ideas.length === 0 && isDragActive && !isFiltering && (
             <div className="rounded-lg border border-dashed border-border/60 px-2.5 py-4 text-center text-xs leading-relaxed text-muted-foreground">
-              Drop here
+              {t("ideas.column.dropHere")}
             </div>
           )}
         </div>
@@ -198,7 +200,7 @@ export function IdeaColumnView({
         className="flex shrink-0 items-center gap-2 rounded-md px-2 py-1.5 text-[13px] text-muted-foreground transition-colors hover:bg-background hover:text-foreground"
       >
         <Plus className="h-4 w-4" />
-        Add idea
+        {t("ideas.column.addIdea")}
       </button>
 
       {addOpen && (

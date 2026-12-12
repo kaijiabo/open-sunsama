@@ -1,4 +1,5 @@
 import * as React from "react";
+import { useTranslation } from "react-i18next";
 import { ListTodo, Calendar, Lightbulb, MoreHorizontal } from "lucide-react";
 import { Link, useRouterState } from "@tanstack/react-router";
 import { cn } from "@/lib/utils";
@@ -6,7 +7,7 @@ import { cn } from "@/lib/utils";
 interface NavItem {
   href: "/app" | "/app/calendar" | "/app/ideas" | "/app/more";
   icon: React.ReactNode;
-  label: string;
+  labelKey: string;
   matchExact?: boolean;
 }
 
@@ -14,23 +15,23 @@ const navItems: NavItem[] = [
   {
     href: "/app",
     icon: <ListTodo className="h-[21px] w-[21px]" strokeWidth={1.65} />,
-    label: "Tasks",
+    labelKey: "navigation.tasks",
     matchExact: true,
   },
   {
     href: "/app/calendar",
     icon: <Calendar className="h-[21px] w-[21px]" strokeWidth={1.65} />,
-    label: "Calendar",
+    labelKey: "navigation.calendar",
   },
   {
     href: "/app/ideas",
     icon: <Lightbulb className="h-[21px] w-[21px]" strokeWidth={1.65} />,
-    label: "Ideas",
+    labelKey: "navigation.ideas",
   },
   {
     href: "/app/more",
     icon: <MoreHorizontal className="h-[21px] w-[21px]" strokeWidth={1.65} />,
-    label: "More",
+    labelKey: "navigation.more",
   },
 ];
 
@@ -40,6 +41,7 @@ const navItems: NavItem[] = [
  * Keeps 56px touch targets with compact, light-stroke icons
  */
 export function MobileBottomNav() {
+  const { t } = useTranslation();
   const routerState = useRouterState();
   const currentPath = routerState.location.pathname;
 
@@ -74,7 +76,7 @@ export function MobileBottomNav() {
               aria-current={isActive ? "page" : undefined}
             >
               {item.icon}
-              <span className="text-[10px] font-medium">{item.label}</span>
+              <span className="text-[10px] font-medium">{t(item.labelKey)}</span>
             </Link>
           );
         })}

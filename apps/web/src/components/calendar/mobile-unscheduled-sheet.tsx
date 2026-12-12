@@ -1,4 +1,5 @@
 import * as React from "react";
+import { useTranslation } from "react-i18next";
 import { ListTodo, ChevronUp, ChevronDown } from "lucide-react";
 import type { Task } from "@open-sunsama/types";
 import { cn } from "@/lib/utils";
@@ -33,6 +34,7 @@ export function MobileUnscheduledSheet({
   onTaskDragStart,
   onTaskClick,
 }: MobileUnscheduledSheetProps) {
+  const { t } = useTranslation();
   const [open, setOpen] = React.useState(false);
   const taskCount = tasks.length;
   const completeTask = useCompleteTask();
@@ -51,7 +53,9 @@ export function MobileUnscheduledSheet({
             style={{ marginBottom: "env(safe-area-inset-bottom, 0px)" }}
           >
             <ListTodo className="h-5 w-5 mr-2" />
-            <span className="font-medium">Tasks</span>
+            <span className="font-medium">
+              {t("calendar.unscheduled.mobileTrigger")}
+            </span>
             {taskCount > 0 && (
               <Badge variant="secondary" className="ml-2 h-5 min-w-[20px]">
                 {taskCount}
@@ -70,7 +74,7 @@ export function MobileUnscheduledSheet({
               <div className="flex items-center gap-2">
                 <ListTodo className="h-4 w-4 text-muted-foreground" />
                 <SheetTitle className="text-sm font-semibold">
-                  Unscheduled Tasks
+                  {t("calendar.unscheduled.mobileTitle")}
                 </SheetTitle>
               </div>
               {taskCount > 0 && (
@@ -95,7 +99,7 @@ export function MobileUnscheduledSheet({
                     <ListTodo className="h-6 w-6 text-muted-foreground" />
                   </div>
                   <p className="text-sm text-muted-foreground">
-                    No unscheduled tasks for today
+                    {t("calendar.unscheduled.mobileEmpty")}
                   </p>
                 </div>
               ) : (
@@ -130,7 +134,7 @@ export function MobileUnscheduledSheet({
           {!isLoading && tasks.length > 0 && (
             <div className="border-t px-4 py-3 bg-muted/30">
               <p className="text-xs text-muted-foreground text-center">
-                Tap a task to view details, or drag to the timeline
+                {t("calendar.unscheduled.mobileHint")}
               </p>
             </div>
           )}

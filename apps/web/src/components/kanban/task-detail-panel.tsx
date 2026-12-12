@@ -1,4 +1,5 @@
 import * as React from "react";
+import { useTranslation } from "react-i18next";
 import { Check, Trash2, Undo2 } from "lucide-react";
 import type { Task } from "@open-sunsama/types";
 import {
@@ -40,6 +41,7 @@ export function TaskDetailPanel({
   open,
   onOpenChange,
 }: TaskDetailPanelProps) {
+  const { t } = useTranslation();
   const [title, setTitle] = React.useState("");
   const [notes, setNotes] = React.useState("");
   const [scheduledDate, setScheduledDate] = React.useState("");
@@ -135,7 +137,7 @@ export function TaskDetailPanel({
       <SheetContent className="flex w-full flex-col sm:max-w-lg">
         <SheetHeader className="space-y-0">
           <div className="flex items-center justify-between">
-            <SheetTitle className="sr-only">Task Details</SheetTitle>
+            <SheetTitle className="sr-only">{t("task.detail.title")}</SheetTitle>
             <Badge
               variant={isCompleted ? "success" : "secondary"}
               className="gap-1"
@@ -143,10 +145,10 @@ export function TaskDetailPanel({
               {isCompleted ? (
                 <>
                   <Check className="h-3 w-3" />
-                  Completed
+                  {t("task.detail.completed")}
                 </>
               ) : (
-                "Pending"
+                t("task.detail.pending")
               )}
             </Badge>
           </div>
@@ -196,12 +198,12 @@ export function TaskDetailPanel({
             {isCompleted ? (
               <>
                 <Undo2 className="h-4 w-4" />
-                Mark Incomplete
+                {t("task.detail.markIncomplete")}
               </>
             ) : (
               <>
                 <Check className="h-4 w-4" />
-                Mark Complete
+                {t("task.detail.markComplete")}
               </>
             )}
           </Button>
@@ -209,20 +211,22 @@ export function TaskDetailPanel({
           {/* Delete Button */}
           {showDeleteConfirm ? (
             <div className="flex items-center gap-2">
-              <span className="text-sm text-muted-foreground">Delete?</span>
+              <span className="text-sm text-muted-foreground">
+                {t("task.detail.deleteConfirm")}
+              </span>
               <Button
                 variant="destructive"
                 size="sm"
                 onClick={handleDelete}
               >
-                Yes
+                {t("common.yes")}
               </Button>
               <Button
                 variant="outline"
                 size="sm"
                 onClick={() => setShowDeleteConfirm(false)}
               >
-                No
+                {t("common.no")}
               </Button>
             </div>
           ) : (

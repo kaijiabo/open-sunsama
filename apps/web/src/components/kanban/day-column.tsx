@@ -1,4 +1,5 @@
 import * as React from "react";
+import { useTranslation } from "react-i18next";
 import {
   format,
   isToday,
@@ -24,6 +25,7 @@ import { useWorkloadCounter } from "@/hooks/useWorkloadCounter";
 import { actualMinutes } from "@/lib/workload";
 import { projectTaskStarts } from "@/lib/task-projection";
 import { cn, formatDuration } from "@/lib/utils";
+import { getDateLocale } from "@/lib/date-locale";
 import { ScrollArea, Skeleton } from "@/components/ui";
 import { SortableTaskCard, TaskCard, TaskCardPlaceholder } from "./task-card";
 import { AddTaskInline } from "./add-task-inline";
@@ -65,6 +67,7 @@ export function DayColumn({
   fill = false,
   wide = false,
 }: DayColumnProps) {
+  const { t } = useTranslation();
   // Use explicit limit to prevent accidental truncation (API default is 50)
   const {
     data: tasks,
@@ -253,7 +256,7 @@ export function DayColumn({
 
   // Get formatted date like "January 29"
   const getFormattedDate = () => {
-    return format(date, "MMMM d");
+    return format(date, "MMMM d", { locale: getDateLocale() });
   };
 
   return (
@@ -287,12 +290,12 @@ export function DayColumn({
             <div className="flex items-center gap-2 text-lg font-semibold tracking-tight text-foreground">
               {/* The Today view names the weekday; the toolbar says Today. */}
               {wide
-                ? format(date, "EEEE")
+                ? format(date, "EEEE", { locale: getDateLocale() })
                 : today
-                  ? "Today"
+                  ? t("common.today")
                   : isTomorrow(date)
-                    ? "Tomorrow"
-                    : format(date, "EEEE")}
+                    ? t("common.tomorrow")
+                    : format(date, "EEEE", { locale: getDateLocale() })}
               {pendingTasks.length > 0 && (
                 <span
                   className={cn(
@@ -301,7 +304,9 @@ export function DayColumn({
                       ? "bg-primary/15 text-primary"
                       : "bg-muted text-muted-foreground"
                   )}
-                  aria-label={`${pendingTasks.length} open tasks`}
+                  aria-label={t("task.dayColumn.openTasks", {
+                    number: pendingTasks.length,
+                  })}
                 >
                   {pendingTasks.length}
                 </span>
@@ -335,8 +340,8 @@ export function DayColumn({
               className="shrink-0 rounded bg-black/[0.06] px-1.5 py-0.5 text-[11px] font-semibold tabular-nums text-muted-foreground transition-colors hover:text-foreground dark:bg-black/30"
               title={
                 showActual
-                  ? "Actual vs planned time. Click for planned time."
-                  : "Planned time. Click for actual vs planned."
+                  ? t("task.dayColumn.actualVsPlannedTitle")
+                  : t("task.dayColumn.plannedTimeTitle")
               }
             >
               {showActual
@@ -353,12 +358,14 @@ export function DayColumn({
         <div className={cn("p-2 space-y-2", fill && "pb-24")}>
           {isError ? (
             <div className="flex flex-col items-center justify-center py-8 text-center">
-              <p className="text-xs text-destructive">Failed to load</p>
+              <p className="text-xs text-destructive">
+                {t("task.dayColumn.loadFailed")}
+              </p>
               <button
                 onClick={() => refetch()}
                 className="text-xs text-muted-foreground hover:text-foreground mt-2 underline"
               >
-                Retry
+                {t("common.retry")}
               </button>
             </div>
           ) : isLoading ? (
@@ -398,7 +405,9 @@ export function DayColumn({
               {completedTasks.length > 0 && (
                 <div className="mt-5">
                   <p className="text-xs font-medium text-muted-foreground mb-2 px-1">
-                    Completed ({completedTasks.length})
+                    {t("task.dayColumn.completedCount", {
+                      number: completedTasks.length,
+                    })}
                   </p>
                   <div className="space-y-2">
                     {completedTasks.map((task) => (

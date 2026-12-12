@@ -1,4 +1,5 @@
 import * as React from "react";
+import { useTranslation } from "react-i18next";
 import { startOfDay, endOfDay, format, isSameDay } from "date-fns";
 import { Loader2 } from "lucide-react";
 import {
@@ -22,6 +23,7 @@ import {
 } from "@/components/ui";
 import { isCalendarReadOnlyForUi } from "@/lib/calendar-providers";
 import { timePattern } from "@/lib/time-format";
+import { getDateLocale } from "@/lib/date-locale";
 
 export function EventForm({
   date,
@@ -34,6 +36,7 @@ export function EventForm({
   endTime: Date;
   onClose: () => void;
 }) {
+  const { t } = useTranslation();
   const { data: calendars = [], isLoading: calendarsLoading } = useCalendars();
   const { data: accounts = [], isLoading: accountsLoading } =
     useCalendarAccounts();
@@ -103,8 +106,8 @@ export function EventForm({
     if (!calendarId) {
       toast({
         variant: "destructive",
-        title: "Pick a calendar",
-        description: "Choose which calendar to add this event to.",
+        title: t("calendar.eventForm.pickCalendar"),
+        description: t("calendar.eventForm.pickCalendarDescription"),
       });
       return;
     }
@@ -117,15 +120,14 @@ export function EventForm({
     ) {
       toast({
         variant: "destructive",
-        title: "End time must be after start time",
+        title: t("calendar.eventForm.endAfterStart"),
       });
       return;
     }
     if (calendarId === "local" && !isSameDay(selectedStart, selectedEnd)) {
       toast({
         variant: "destructive",
-        title:
-          "Choose a connected calendar for an event spanning multiple days",
+        title: t("calendar.eventForm.multiDayNeedsCalendar"),
       });
       return;
     }
@@ -172,7 +174,8 @@ export function EventForm({
               : Intl.DateTimeFormat().resolvedOptions().timeZone,
           },
         });
-      if (calendarId !== "local") toast({ title: "Event created" });
+      if (calendarId !== "local")
+        toast({ title: t("calendar.eventForm.created") });
       onClose();
     } catch {
       // Mutation hook handled the toast.
@@ -183,27 +186,35 @@ export function EventForm({
     <form onSubmit={handleSubmit} className="space-y-4">
       <div className="space-y-2">
         <Label htmlFor="ev-title" className="sr-only">
-          Event title
+          {t("calendar.eventForm.eventTitle")}
         </Label>
         <Input
           id="ev-title"
           value={title}
           onChange={(e) => setTitle(e.target.value)}
-          placeholder="Event title"
+          placeholder={t("calendar.eventForm.eventTitle")}
           autoFocus
         />
       </div>
 
       <p className="text-xs text-muted-foreground">
         {Number.isFinite(+new Date(start)) && Number.isFinite(+new Date(end))
-          ? `${format(new Date(start), `EEE, MMM d · ${timePattern()}`)} – ${format(new Date(end), isSameDay(new Date(start), new Date(end)) ? timePattern() : `MMM d · ${timePattern()}`)}`
-          : "Choose a start and end time"}
+          ? `${format(new Date(start), `EEE, MMM d · ${timePattern()}`, {
+              locale: getDateLocale(),
+            })} – ${format(
+              new Date(end),
+              isSameDay(new Date(start), new Date(end))
+                ? timePattern()
+                : `MMM d · ${timePattern()}`,
+              { locale: getDateLocale() }
+            )}`
+          : t("calendar.eventForm.chooseStartEnd")}
       </p>
       <div className="space-y-2">
-        <Label htmlFor="ev-cal">Calendar</Label>
+        <Label htmlFor="ev-cal">{t("calendar.eventForm.calendar")}</Label>
         <Select value={calendarId} onValueChange={setCalendarId}>
           <SelectTrigger id="ev-cal">
-            <SelectValue placeholder="Select calendar" />
+            <SelectValue placeholder={t("calendar.eventForm.selectCalendar")} />
           </SelectTrigger>
           <SelectContent>
             <SelectItem value="local">Open Sunsama</SelectItem>
@@ -226,7 +237,7 @@ export function EventForm({
       {expanded && (
         <div className="space-y-3 border-t pt-3">
           <div className="space-y-1">
-            <Label htmlFor="ev-start">Start</Label>
+            <Label htmlFor="ev-start">{t("calendar.eventForm.start")}</Label>
             <Input
               id="ev-start"
               type="datetime-local"
@@ -236,7 +247,7 @@ export function EventForm({
             />
           </div>
           <div className="space-y-1">
-            <Label htmlFor="ev-end">End</Label>
+            <Label htmlFor="ev-end">{t("calendar.eventForm.end")}</Label>
             <Input
               id="ev-end"
               type="datetime-local"
@@ -249,7 +260,7 @@ export function EventForm({
             <>
               <div className="flex items-center justify-between">
                 <Label htmlFor="ev-allday" className="text-sm font-medium">
-                  All-day
+                  {t("calendar.eventForm.allDay")}
                 </Label>
                 <Switch
                   id="ev-allday"
@@ -259,12 +270,14 @@ export function EventForm({
                 />
               </div>
 
-              <Label htmlFor="ev-location">Location</Label>
+              <Label htmlFor="ev-location">
+                {t("calendar.eventForm.location")}
+              </Label>
               <Input
                 id="ev-location"
                 value={location}
                 onChange={(e) => setLocation(e.target.value)}
-                placeholder="Add location"
+                placeholder={t("calendar.eventForm.addLocation")}
               />
             </>
           )}
@@ -278,14 +291,16 @@ export function EventForm({
           aria-expanded={expanded}
           onClick={() => setExpanded(!expanded)}
         >
-          {expanded ? "Fewer options" : "More options"}
+          {expanded
+            ? t("calendar.eventForm.fewerOptions")
+            : t("calendar.eventForm.moreOptions")}
         </Button>
         <Button
           type="submit"
           disabled={!title.trim() || !calendarId || pending}
         >
           {pending && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
-          {pending ? "Saving..." : "Save"}
+          {pending ? t("common.saving") : t("common.save")}
         </Button>
       </DialogFooter>
     </form>

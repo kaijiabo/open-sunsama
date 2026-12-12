@@ -7,6 +7,7 @@ import type {
   TaskExternalLink,
 } from "@open-sunsama/types";
 import { isApiError } from "@open-sunsama/api-client";
+import i18n from "@/i18n";
 import { getApiClient } from "@/lib/api";
 import { toast } from "@/hooks/use-toast";
 import { integrationKeys, taskKeys } from "@/lib/query-keys";
@@ -31,17 +32,29 @@ function describeIntegrationError(
   if (isApiError(error)) {
     switch (error.code) {
       case "PROVIDER_CREDENTIAL_INVALID":
-        return { title: "Token rejected", description: error.message };
+        return {
+          title: i18n.t("integrations.error.tokenRejected"),
+          description: error.message,
+        };
       case "INVALID_CREDENTIALS":
-        return { title: "Check the token", description: error.message };
+        return {
+          title: i18n.t("integrations.error.checkToken"),
+          description: error.message,
+        };
       case "UNRECOGNIZED_REFERENCE":
-        return { title: "Link not recognized", description: error.message };
+        return {
+          title: i18n.t("integrations.error.linkNotRecognized"),
+          description: error.message,
+        };
       case "EXTERNAL_TASK_NOT_FOUND":
-        return { title: "Task not found", description: error.message };
+        return {
+          title: i18n.t("integrations.error.taskNotFound"),
+          description: error.message,
+        };
       case "PROVIDER_RATE_LIMITED":
         return {
-          title: "Rate limited",
-          description: "The provider is throttling us. Try again in a moment.",
+          title: i18n.t("integrations.error.rateLimited"),
+          description: i18n.t("integrations.error.rateLimitedDescription"),
         };
       default:
         return { title: fallbackTitle, description: error.message };
@@ -50,7 +63,9 @@ function describeIntegrationError(
   return {
     title: fallbackTitle,
     description:
-      error instanceof Error ? error.message : "Something went wrong.",
+      error instanceof Error
+        ? error.message
+        : i18n.t("integrations.error.somethingWentWrong"),
   };
 }
 
@@ -102,13 +117,16 @@ export function useConnectIntegration() {
     onSuccess: (account) => {
       queryClient.invalidateQueries({ queryKey: integrationKeys.accounts() });
       toast({
-        title: `${account.label} connected`,
-        description: "You can now import tasks by pasting a link.",
+        title: i18n.t("integrations.connectedTitle", { label: account.label }),
+        description: i18n.t("integrations.connectedDescription"),
       });
     },
     onError: (error) => {
       toast({
-        ...describeIntegrationError(error, "Couldn't connect"),
+        ...describeIntegrationError(
+          error,
+          i18n.t("integrations.connectFailed")
+        ),
         variant: "destructive",
       });
     },
@@ -127,14 +145,16 @@ export function useDisconnectIntegration() {
       queryClient.invalidateQueries({ queryKey: integrationKeys.accounts() });
       queryClient.invalidateQueries({ queryKey: taskKeys.all });
       toast({
-        title: "Disconnected",
-        description:
-          "Imported tasks were kept — they just can't be refreshed any more.",
+        title: i18n.t("integrations.disconnected"),
+        description: i18n.t("integrations.disconnectedDescription"),
       });
     },
     onError: (error) => {
       toast({
-        ...describeIntegrationError(error, "Couldn't disconnect"),
+        ...describeIntegrationError(
+          error,
+          i18n.t("integrations.disconnectFailed")
+        ),
         variant: "destructive",
       });
     },
@@ -158,16 +178,20 @@ export function useImportTask() {
       queryClient.invalidateQueries({ queryKey: taskKeys.all });
       toast({
         title: result.alreadyExisted
-          ? "Already imported"
-          : "Task imported",
+          ? i18n.t("integrations.alreadyImported")
+          : i18n.t("integrations.taskImported"),
         description: result.alreadyExisted
-          ? `"${result.task.title}" is already in your backlog.`
-          : `"${result.task.title}" is in your backlog.`,
+          ? i18n.t("integrations.alreadyImportedDescription", {
+              title: result.task.title,
+            })
+          : i18n.t("integrations.importedDescription", {
+              title: result.task.title,
+            }),
       });
     },
     onError: (error) => {
       toast({
-        ...describeIntegrationError(error, "Couldn't import"),
+        ...describeIntegrationError(error, i18n.t("integrations.importFailed")),
         variant: "destructive",
       });
     },
@@ -193,17 +217,16 @@ export function useRefreshLinkedTask() {
       queryClient.invalidateQueries({ queryKey: taskKeys.all });
       if (link.status === "orphaned") {
         toast({
-          title: "Gone upstream",
-          description:
-            "That task no longer exists in the source. Your local copy is untouched.",
+          title: i18n.t("integrations.goneUpstream"),
+          description: i18n.t("integrations.goneUpstreamDescription"),
         });
       } else {
-        toast({ title: "Refreshed from source" });
+        toast({ title: i18n.t("integrations.refreshed") });
       }
     },
     onError: (error) => {
       toast({
-        ...describeIntegrationError(error, "Couldn't refresh"),
+        ...describeIntegrationError(error, i18n.t("integrations.refreshFailed")),
         variant: "destructive",
       });
     },

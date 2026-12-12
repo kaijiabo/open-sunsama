@@ -1,4 +1,5 @@
 mod commands;
+mod i18n;
 mod menu;
 mod recovery;
 mod tray;
@@ -64,6 +65,7 @@ pub fn run() {
             commands::set_settings,
             commands::is_desktop,
             commands::uses_24_hour_clock,
+            commands::set_app_language,
         ])
         .build(tauri::generate_context!())
         .expect("error while building tauri application")

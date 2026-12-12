@@ -7,6 +7,7 @@ export interface InstallGuide {
   menuIcon: "dots" | "kebab" | "share" | "burger";
   /** iOS opens a sheet from the bottom; Android drops a menu from the top. */
   menuStyle: "sheet" | "dropdown";
+  /** Translation keys; rendered with t() by the phone demo. */
   menuItems: string[];
   target: string;
   confirm: { title: string; action: string; style: "ios" | "android" };
@@ -15,7 +16,20 @@ export interface InstallGuide {
   menuName: string;
 }
 
-const iosShareItems = ["Copy", "Add to Favorites", "Add to Home Screen", "Find on Page"];
+const iosShareItems = [
+  "pwa.menu.copy",
+  "pwa.menu.addToFavorites",
+  "pwa.menu.addToHomeScreen",
+  "pwa.menu.findOnPage",
+];
+
+const androidMenuItems = [
+  "pwa.menu.newTab",
+  "pwa.menu.history",
+  "pwa.menu.bookmarks",
+  "pwa.menu.addToHomeScreenLower",
+  "pwa.menu.settings",
+];
 
 const guides: Record<Exclude<InstallPlatform, "desktop">, InstallGuide> = {
   "ios-safari": {
@@ -24,15 +38,25 @@ const guides: Record<Exclude<InstallPlatform, "desktop">, InstallGuide> = {
     menuName: "···",
     menuStyle: "sheet",
     menuItems: iosShareItems,
-    target: "Add to Home Screen",
-    confirm: { title: "Add to Home Screen", action: "Add", style: "ios" },
+    target: "pwa.menu.addToHomeScreen",
+    confirm: {
+      title: "pwa.menu.addToHomeScreen",
+      action: "pwa.confirm.add",
+      style: "ios",
+    },
     steps: [
       {
-        text: "Tap ··· in Safari's toolbar",
-        detail: "Then tap Share. On older iPhones, tap the Share button directly.",
+        text: "pwa.guides.iosSafari.text1",
+        detail: "pwa.guides.iosSafari.detail1",
       },
-      { text: "Tap “Add to Home Screen”", detail: "Scroll the list down if you don't see it." },
-      { text: "Tap “Add”", detail: "Open Sunsama lands on your Home Screen." },
+      {
+        text: "pwa.guides.iosSafari.text2",
+        detail: "pwa.guides.iosSafari.detail2",
+      },
+      {
+        text: "pwa.guides.iosSafari.text3",
+        detail: "pwa.guides.iosSafari.detail3",
+      },
     ],
   },
   "ios-chrome": {
@@ -41,12 +65,25 @@ const guides: Record<Exclude<InstallPlatform, "desktop">, InstallGuide> = {
     menuName: "Share",
     menuStyle: "sheet",
     menuItems: iosShareItems,
-    target: "Add to Home Screen",
-    confirm: { title: "Add to Home Screen", action: "Add", style: "ios" },
+    target: "pwa.menu.addToHomeScreen",
+    confirm: {
+      title: "pwa.menu.addToHomeScreen",
+      action: "pwa.confirm.add",
+      style: "ios",
+    },
     steps: [
-      { text: "Tap Share in the address bar", detail: "The square with an arrow, top right." },
-      { text: "Tap “Add to Home Screen”", detail: "Scroll the list down if you don't see it." },
-      { text: "Tap “Add”", detail: "Open Sunsama lands on your Home Screen." },
+      {
+        text: "pwa.guides.iosChrome.text1",
+        detail: "pwa.guides.iosChrome.detail1",
+      },
+      {
+        text: "pwa.guides.iosChrome.text2",
+        detail: "pwa.guides.iosChrome.detail2",
+      },
+      {
+        text: "pwa.guides.iosChrome.text3",
+        detail: "pwa.guides.iosChrome.detail3",
+      },
     ],
   },
   "ios-other": {
@@ -55,12 +92,22 @@ const guides: Record<Exclude<InstallPlatform, "desktop">, InstallGuide> = {
     menuName: "Share",
     menuStyle: "sheet",
     menuItems: iosShareItems,
-    target: "Add to Home Screen",
-    confirm: { title: "Add to Home Screen", action: "Add", style: "ios" },
+    target: "pwa.menu.addToHomeScreen",
+    confirm: {
+      title: "pwa.menu.addToHomeScreen",
+      action: "pwa.confirm.add",
+      style: "ios",
+    },
     steps: [
-      { text: "Tap Share in your browser", detail: "Or open this page in Safari." },
-      { text: "Tap “Add to Home Screen”" },
-      { text: "Tap “Add”", detail: "Open Sunsama lands on your Home Screen." },
+      {
+        text: "pwa.guides.iosOther.text1",
+        detail: "pwa.guides.iosOther.detail1",
+      },
+      { text: "pwa.guides.iosOther.text2" },
+      {
+        text: "pwa.guides.iosOther.text3",
+        detail: "pwa.guides.iosOther.detail3",
+      },
     ],
   },
   "android-chrome": {
@@ -68,13 +115,26 @@ const guides: Record<Exclude<InstallPlatform, "desktop">, InstallGuide> = {
     menuIcon: "kebab",
     menuName: "⋮",
     menuStyle: "dropdown",
-    menuItems: ["New tab", "History", "Bookmarks", "Add to Home screen", "Settings"],
-    target: "Add to Home screen",
-    confirm: { title: "Install app", action: "Install", style: "android" },
+    menuItems: androidMenuItems,
+    target: "pwa.menu.addToHomeScreenLower",
+    confirm: {
+      title: "pwa.menu.installApp",
+      action: "pwa.confirm.install",
+      style: "android",
+    },
     steps: [
-      { text: "Tap ⋮ at the top right", detail: "The three-dot menu next to the address bar." },
-      { text: "Tap “Add to Home screen”", detail: "Some phones call it “Install app”." },
-      { text: "Tap “Install”", detail: "Open Sunsama lands on your Home screen." },
+      {
+        text: "pwa.guides.androidChrome.text1",
+        detail: "pwa.guides.androidChrome.detail1",
+      },
+      {
+        text: "pwa.guides.androidChrome.text2",
+        detail: "pwa.guides.androidChrome.detail2",
+      },
+      {
+        text: "pwa.guides.androidChrome.text3",
+        detail: "pwa.guides.androidChrome.detail3",
+      },
     ],
   },
   "android-samsung": {
@@ -82,13 +142,25 @@ const guides: Record<Exclude<InstallPlatform, "desktop">, InstallGuide> = {
     menuIcon: "burger",
     menuName: "≡",
     menuStyle: "sheet",
-    menuItems: ["Bookmarks", "History", "Add page to", "Settings"],
-    target: "Add page to",
-    confirm: { title: "Add to Home screen", action: "Add", style: "android" },
+    menuItems: [
+      "pwa.menu.bookmarks",
+      "pwa.menu.history",
+      "pwa.menu.addPageTo",
+      "pwa.menu.settings",
+    ],
+    target: "pwa.menu.addPageTo",
+    confirm: {
+      title: "pwa.menu.addToHomeScreenLower",
+      action: "pwa.confirm.add",
+      style: "android",
+    },
     steps: [
-      { text: "Tap ≡ in the bottom bar" },
-      { text: "Tap “Add page to” → “Home screen”" },
-      { text: "Tap “Add”", detail: "Open Sunsama lands on your Home screen." },
+      { text: "pwa.guides.androidSamsung.text1" },
+      { text: "pwa.guides.androidSamsung.text2" },
+      {
+        text: "pwa.guides.androidSamsung.text3",
+        detail: "pwa.guides.androidSamsung.detail3",
+      },
     ],
   },
   "android-firefox": {
@@ -96,13 +168,26 @@ const guides: Record<Exclude<InstallPlatform, "desktop">, InstallGuide> = {
     menuIcon: "kebab",
     menuName: "⋮",
     menuStyle: "dropdown",
-    menuItems: ["New tab", "History", "Bookmarks", "Add app to Home screen", "Settings"],
-    target: "Add app to Home screen",
-    confirm: { title: "Add to Home screen", action: "Add", style: "android" },
+    menuItems: [
+      "pwa.menu.newTab",
+      "pwa.menu.history",
+      "pwa.menu.bookmarks",
+      "pwa.menu.addAppToHomeScreen",
+      "pwa.menu.settings",
+    ],
+    target: "pwa.menu.addAppToHomeScreen",
+    confirm: {
+      title: "pwa.menu.addToHomeScreenLower",
+      action: "pwa.confirm.add",
+      style: "android",
+    },
     steps: [
-      { text: "Tap ⋮ next to the address bar" },
-      { text: "Tap “Add app to Home screen”" },
-      { text: "Tap “Add”", detail: "Open Sunsama lands on your Home screen." },
+      { text: "pwa.guides.androidFirefox.text1" },
+      { text: "pwa.guides.androidFirefox.text2" },
+      {
+        text: "pwa.guides.androidFirefox.text3",
+        detail: "pwa.guides.androidFirefox.detail3",
+      },
     ],
   },
   "android-other": {
@@ -110,13 +195,26 @@ const guides: Record<Exclude<InstallPlatform, "desktop">, InstallGuide> = {
     menuIcon: "kebab",
     menuName: "⋮",
     menuStyle: "dropdown",
-    menuItems: ["New tab", "History", "Bookmarks", "Add to Home screen", "Settings"],
-    target: "Add to Home screen",
-    confirm: { title: "Add to Home screen", action: "Add", style: "android" },
+    menuItems: androidMenuItems,
+    target: "pwa.menu.addToHomeScreenLower",
+    confirm: {
+      title: "pwa.menu.addToHomeScreenLower",
+      action: "pwa.confirm.add",
+      style: "android",
+    },
     steps: [
-      { text: "Open your browser's menu", detail: "Usually ⋮ or ≡ next to the address bar." },
-      { text: "Tap “Add to Home screen”", detail: "Or “Install app”." },
-      { text: "Confirm", detail: "Open Sunsama lands on your Home screen." },
+      {
+        text: "pwa.guides.androidOther.text1",
+        detail: "pwa.guides.androidOther.detail1",
+      },
+      {
+        text: "pwa.guides.androidOther.text2",
+        detail: "pwa.guides.androidOther.detail2",
+      },
+      {
+        text: "pwa.guides.androidOther.text3",
+        detail: "pwa.guides.androidOther.detail3",
+      },
     ],
   },
 };

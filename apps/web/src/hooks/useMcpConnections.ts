@@ -1,4 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import i18n from "@/i18n";
 import { getApiClient } from "@/lib/api";
 import { toast } from "@/hooks/use-toast";
 
@@ -34,10 +35,17 @@ export function useDisconnectMcpConnection() {
     },
     onSuccess: () => {
       void queryClient.invalidateQueries({ queryKey: connectionsKey });
-      toast({ title: "Disconnected", description: "The app can no longer access your account." });
+      toast({
+        title: i18n.t("mcp.disconnected"),
+        description: i18n.t("mcp.disconnectedDescription"),
+      });
     },
     onError: () => {
-      toast({ variant: "destructive", title: "Couldn't disconnect", description: "Please try again." });
+      toast({
+        variant: "destructive",
+        title: i18n.t("mcp.disconnectFailed"),
+        description: i18n.t("mcp.disconnectFailedDescription"),
+      });
     },
   });
 }

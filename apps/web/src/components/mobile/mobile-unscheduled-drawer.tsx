@@ -1,4 +1,5 @@
 import * as React from "react";
+import { useTranslation } from "react-i18next";
 import { Plus, Check } from "lucide-react";
 import type { Task } from "@open-sunsama/types";
 import { useCreateTask, useCompleteTask } from "@/hooks";
@@ -28,6 +29,7 @@ export function UnscheduledTasksDrawer({
   isLoading,
   onTaskClick,
 }: UnscheduledTasksDrawerProps) {
+  const { t } = useTranslation();
   const [newTaskTitle, setNewTaskTitle] = React.useState("");
   const [isAddingTask, setIsAddingTask] = React.useState(false);
   const inputRef = React.useRef<HTMLInputElement>(null);
@@ -66,9 +68,9 @@ export function UnscheduledTasksDrawer({
       <SheetHeader className="border-b p-4 shrink-0">
         <div className="flex items-center justify-between">
           <div>
-            <SheetTitle className="text-lg">Unscheduled Tasks</SheetTitle>
+            <SheetTitle className="text-lg">{t("mobile.unscheduled.title")}</SheetTitle>
             <p className="text-sm text-muted-foreground">
-              {tasks.length} task{tasks.length !== 1 ? "s" : ""}
+              {t("mobile.unscheduled.taskCount", { count: tasks.length })}
             </p>
           </div>
           <Button
@@ -78,7 +80,7 @@ export function UnscheduledTasksDrawer({
             onClick={() => setIsAddingTask(true)}
           >
             <Plus className="h-5 w-5" />
-            <span className="sr-only">Add task</span>
+            <span className="sr-only">{t("mobile.tasks.addTask")}</span>
           </Button>
         </div>
       </SheetHeader>
@@ -91,7 +93,7 @@ export function UnscheduledTasksDrawer({
             value={newTaskTitle}
             onChange={(e) => setNewTaskTitle(e.target.value)}
             onKeyDown={handleKeyDown}
-            placeholder="What needs to be done?"
+            placeholder={t("mobile.backlog.placeholder")}
             className="mb-3 h-12 text-base"
           />
           <div className="flex gap-2">
@@ -100,7 +102,7 @@ export function UnscheduledTasksDrawer({
               className="h-11 flex-1"
               disabled={!newTaskTitle.trim() || createTask.isPending}
             >
-              {createTask.isPending ? "Adding..." : "Add Task"}
+              {createTask.isPending ? t("mobile.backlog.adding") : t("mobile.backlog.submit")}
             </Button>
             <Button
               type="button"
@@ -111,7 +113,7 @@ export function UnscheduledTasksDrawer({
                 setIsAddingTask(false);
               }}
             >
-              Cancel
+              {t("common.cancel")}
             </Button>
           </div>
         </form>
@@ -131,9 +133,9 @@ export function UnscheduledTasksDrawer({
               <div className="mb-4 rounded-full bg-muted p-4">
                 <Check className="h-8 w-8 text-muted-foreground" />
               </div>
-              <p className="text-base font-medium">All scheduled!</p>
+              <p className="text-base font-medium">{t("mobile.unscheduled.allScheduled")}</p>
               <p className="text-sm text-muted-foreground mt-1">
-                No unscheduled tasks for today
+                {t("mobile.unscheduled.empty")}
               </p>
             </div>
           ) : (
@@ -157,7 +159,7 @@ export function UnscheduledTasksDrawer({
       {!isLoading && tasks.length > 0 && (
         <div className="border-t p-3 shrink-0">
           <p className="text-xs text-center text-muted-foreground">
-            Tap a task to view details
+            {t("mobile.unscheduled.tapHint")}
           </p>
         </div>
       )}

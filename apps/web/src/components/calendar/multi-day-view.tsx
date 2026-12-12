@@ -1,5 +1,6 @@
 import type { CalendarCreateAnchor } from "@/hooks/useDragToCreate";
 import * as React from "react";
+import { useTranslation } from "react-i18next";
 import {
   format,
   startOfDay,
@@ -37,6 +38,7 @@ import type {
   useMultiDayEventDrag,
 } from "./multi-day-event-drag";
 import { formatHourLabel, timePattern, timePatternNoPeriod } from "@/lib/time-format";
+import { getDateLocale } from "@/lib/date-locale";
 
 /** Drag controller shared with the parent so tasks can be dragged in. */
 export type MultiDayDrag = ReturnType<typeof useMultiDayEventDrag>;
@@ -193,6 +195,7 @@ function MultiDayEvent({
   /** Suppress the trailing click after a real drag completes. */
   justEndedDrag?: boolean;
 }) {
+  const { t } = useTranslation();
   const startTime = new Date(event.startTime);
   const endTime = new Date(event.endTime);
   const dayStart = startOfDay(displayDate);
@@ -258,7 +261,10 @@ function MultiDayEvent({
           onClick?.();
         }
       }}
-      aria-label={`${event.title} at ${format(startTime, timePattern())}`}
+      aria-label={t("calendar.multiDay.itemAria", {
+        title: event.title,
+        time: format(startTime, timePattern(), { locale: getDateLocale() }),
+      })}
     >
       {showResizeHandles && (
         <div
@@ -285,7 +291,7 @@ function MultiDayEvent({
       </p>
       {height >= 28 && (
         <p className="truncate text-[9px] text-muted-foreground/70">
-          {format(startTime, timePattern())}
+          {format(startTime, timePattern(), { locale: getDateLocale() })}
         </p>
       )}
     </div>
@@ -320,6 +326,7 @@ function MultiDayBlock({
   isDragging?: boolean;
   justEndedDrag?: boolean;
 }) {
+  const { t } = useTranslation();
   const startTime = new Date(block.startTime);
   const endTime = new Date(block.endTime);
   const dayStart = startOfDay(displayDate);
@@ -370,7 +377,21 @@ function MultiDayBlock({
       }}
       role="button"
       tabIndex={0}
-      aria-label={`${isCompleted ? "Completed: " : ""}${block.title} at ${format(startTime, timePattern())}`}
+      aria-label={
+        isCompleted
+          ? t("calendar.multiDay.completedItemAria", {
+              title: block.title,
+              time: format(startTime, timePattern(), {
+                locale: getDateLocale(),
+              }),
+            })
+          : t("calendar.multiDay.itemAria", {
+              title: block.title,
+              time: format(startTime, timePattern(), {
+                locale: getDateLocale(),
+              }),
+            })
+      }
     >
       {showResizeHandles && (
         <div
@@ -412,7 +433,10 @@ function MultiDayBlock({
       </div>
       {height >= 28 && (
         <p className="truncate text-[9px] text-white/80">
-          {format(startTime, timePatternNoPeriod())}–{format(endTime, timePattern())}
+          {format(startTime, timePatternNoPeriod(), {
+            locale: getDateLocale(),
+          })}
+          –{format(endTime, timePattern(), { locale: getDateLocale() })}
         </p>
       )}
     </div>
@@ -437,6 +461,7 @@ export function MultiDayView({
   onTimeSlotClick,
   className,
 }: MultiDayViewProps) {
+  const { t } = useTranslation();
   const hours = React.useMemo(() => generateHours(), []);
   // Press and drag on empty space to sweep out a new block.
   const createDrag = useDragToCreate(
@@ -607,11 +632,15 @@ export function MultiDayView({
                     Other views always show 3-letter (SAT, SUN, MON). */}
                 {isWeek ? (
                   <>
-                    <span className="sm:hidden">{format(day, "EEEEE")}</span>
-                    <span className="hidden sm:inline">{format(day, "EEE")}</span>
+                    <span className="sm:hidden">
+                      {format(day, "EEEEE", { locale: getDateLocale() })}
+                    </span>
+                    <span className="hidden sm:inline">
+                      {format(day, "EEE", { locale: getDateLocale() })}
+                    </span>
                   </>
                 ) : (
-                  format(day, "EEE")
+                  format(day, "EEE", { locale: getDateLocale() })
                 )}
               </p>
               <p
@@ -621,7 +650,7 @@ export function MultiDayView({
                   today && "text-primary"
                 )}
               >
-                {format(day, "d")}
+                {format(day, "d", { locale: getDateLocale() })}
               </p>
             </div>
           );
@@ -636,7 +665,7 @@ export function MultiDayView({
         <div className="flex shrink-0 border-b bg-muted/30">
           <div className="w-12 sm:w-14 shrink-0 border-r flex items-start justify-end px-2 py-1">
             <span className="text-[10px] font-medium text-muted-foreground">
-              All day
+              {t("calendar.timeline.allDay")}
             </span>
           </div>
           <div
@@ -700,7 +729,7 @@ export function MultiDayView({
       {isLoading && (
         <div className="flex-1 flex items-center justify-center">
           <p className="text-sm text-muted-foreground animate-pulse">
-            Loading…
+            {t("calendar.timeline.loading")}
           </p>
         </div>
       )}
@@ -950,8 +979,13 @@ export function MultiDayView({
                         }}
                       >
                         <span className="text-[10px] font-semibold text-primary">
-                          {format(createDrag.range.start, timePatternNoPeriod())} –{" "}
-                          {format(createDrag.range.end, timePattern())}
+                          {format(createDrag.range.start, timePatternNoPeriod(), {
+                            locale: getDateLocale(),
+                          })}{" "}
+                          –{" "}
+                          {format(createDrag.range.end, timePattern(), {
+                            locale: getDateLocale(),
+                          })}
                         </span>
                       </div>
                     )}
@@ -986,8 +1020,13 @@ export function MultiDayView({
                           }}
                         >
                           <span className="text-[10px] font-semibold text-primary">
-                            {format(drag.dragState.previewStart, timePattern())} –{" "}
-                            {format(drag.dragState.previewEnd, timePattern())}
+                            {format(drag.dragState.previewStart, timePattern(), {
+                              locale: getDateLocale(),
+                            })}{" "}
+                            –{" "}
+                            {format(drag.dragState.previewEnd, timePattern(), {
+                              locale: getDateLocale(),
+                            })}
                           </span>
                         </div>
                       );

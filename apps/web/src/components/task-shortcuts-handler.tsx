@@ -1,5 +1,6 @@
 import { matchesTimeEditShortcut } from "@/hooks/useKeyboardShortcuts";
 import * as React from "react";
+import { useTranslation } from "react-i18next";
 import { useNavigate } from "@tanstack/react-router";
 import { useQueryClient } from "@tanstack/react-query";
 import {
@@ -21,6 +22,7 @@ import { useAutoSchedule } from "@/hooks";
 import { taskKeys } from "@/lib/query-keys";
 import { toast } from "@/hooks/use-toast";
 import { addDays, startOfWeek, startOfDay, format, parseISO } from "date-fns";
+import { getDateLocale } from "@/lib/date-locale";
 import type { Task, TaskPriority } from "@open-sunsama/types";
 
 /** Asks the card with this task id to open its planned-time picker. */
@@ -46,6 +48,7 @@ export function TaskShortcutsHandler({
   onEditEstimate,
   onSelect,
 }: TaskShortcutsHandlerProps) {
+  const { t } = useTranslation();
   const navigate = useNavigate();
   const queryClient = useQueryClient();
   const { hoveredTask, hoveredSubtaskId } = useHoveredTask();
@@ -162,8 +165,8 @@ export function TaskShortcutsHandler({
             });
             toast({
               title: subtask.completed
-                ? "Subtask uncompleted"
-                : "Subtask completed",
+                ? t("shortcuts.toasts.subtaskUncompleted")
+                : t("shortcuts.toasts.subtaskCompleted"),
               description: `"${subtask.title}"`,
             });
             return;
@@ -179,7 +182,9 @@ export function TaskShortcutsHandler({
             completed: !isCompleted,
           });
           toast({
-            title: isCompleted ? "Task uncompleted" : "Task completed",
+            title: isCompleted
+              ? t("shortcuts.toasts.taskUncompleted")
+              : t("shortcuts.toasts.taskCompleted"),
             description: `"${current.title}"`,
           });
         }
@@ -239,7 +244,7 @@ export function TaskShortcutsHandler({
             {
               onSuccess: () => {
                 toast({
-                  title: "Moved to backlog",
+                  title: t("shortcuts.toasts.movedToBacklog"),
                   description: `"${hoveredTask.title}"`,
                 });
               },
@@ -266,8 +271,11 @@ export function TaskShortcutsHandler({
             {
               onSuccess: () => {
                 toast({
-                  title: "Deferred to tomorrow",
-                  description: `"${hoveredTask.title}" moved to ${format(tomorrow, "MMM d")}`,
+                  title: t("shortcuts.toasts.deferredToTomorrow"),
+                  description: t("shortcuts.toasts.deferredToTomorrowDescription", {
+                    title: hoveredTask.title,
+                    date: format(tomorrow, "MMM d", { locale: getDateLocale() }),
+                  }),
                 });
               },
             }
@@ -299,8 +307,11 @@ export function TaskShortcutsHandler({
             {
               onSuccess: () => {
                 toast({
-                  title: "Deferred to next week",
-                  description: `"${hoveredTask.title}" → ${format(nextMonday, "MMM d")}`,
+                  title: t("shortcuts.toasts.deferredToNextWeek"),
+                  description: t("shortcuts.toasts.deferredToNextWeekDescription", {
+                    title: hoveredTask.title,
+                    date: format(nextMonday, "MMM d", { locale: getDateLocale() }),
+                  }),
                 });
               },
             }
@@ -337,7 +348,7 @@ export function TaskShortcutsHandler({
           }
           autoSchedule.mutate({ taskId: hoveredTask.id, currentTime });
           toast({
-            title: "Added to calendar",
+            title: t("shortcuts.toasts.addedToCalendar"),
             description: `"${hoveredTask.title}"`,
           });
         }
@@ -356,7 +367,7 @@ export function TaskShortcutsHandler({
             notes: hoveredTask.notes ?? undefined,
           });
           toast({
-            title: "Task duplicated",
+            title: t("shortcuts.toasts.taskDuplicated"),
             description: `"${hoveredTask.title}"`,
           });
         }
@@ -376,7 +387,9 @@ export function TaskShortcutsHandler({
             data: { subtasksHidden: newHiddenState },
           });
           toast({
-            title: newHiddenState ? "Subtasks hidden" : "Subtasks shown",
+            title: newHiddenState
+              ? t("shortcuts.toasts.subtasksHidden")
+              : t("shortcuts.toasts.subtasksShown"),
             description: `"${hoveredTask.title}"`,
           });
         }
@@ -409,7 +422,7 @@ export function TaskShortcutsHandler({
                 taskIds,
               });
               toast({
-                title: "Moved to top",
+                title: t("shortcuts.toasts.movedToTop"),
                 description: `"${hoveredTask.title}"`,
               });
             }
@@ -447,7 +460,7 @@ export function TaskShortcutsHandler({
                 taskIds,
               });
               toast({
-                title: "Moved to bottom",
+                title: t("shortcuts.toasts.movedToBottom"),
                 description: `"${hoveredTask.title}"`,
               });
             }
@@ -477,6 +490,7 @@ export function TaskShortcutsHandler({
     reorderTasks,
     autoSchedule,
     getFreshTask,
+    t,
   ]);
 
   return null; // This component renders nothing

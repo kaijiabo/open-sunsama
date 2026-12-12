@@ -1,5 +1,6 @@
 import { type ClassValue, clsx } from "clsx";
 import { twMerge } from "tailwind-merge";
+import i18n from "@/i18n";
 import { formatClockTime } from "./time-format";
 
 /**
@@ -101,34 +102,34 @@ export function resolveUploadUrl(
  * Standard time presets for task estimation dropdowns (string values)
  */
 export const TIME_PRESETS = [
-  { label: "5 min", value: "5" },
-  { label: "10 min", value: "10" },
-  { label: "15 min", value: "15" },
-  { label: "30 min", value: "30" },
-  { label: "45 min", value: "45" },
-  { label: "1 hour", value: "60" },
-  { label: "1.5 hours", value: "90" },
-  { label: "2 hours", value: "120" },
-  { label: "4 hours", value: "240" },
-  { label: "6 hours", value: "360" },
-  { label: "8 hours", value: "480" },
+  { labelKey: "ui.durationPresets.min5", value: "5" },
+  { labelKey: "ui.durationPresets.min10", value: "10" },
+  { labelKey: "ui.durationPresets.min15", value: "15" },
+  { labelKey: "ui.durationPresets.min30", value: "30" },
+  { labelKey: "ui.durationPresets.min45", value: "45" },
+  { labelKey: "ui.durationPresets.hour1", value: "60" },
+  { labelKey: "ui.durationPresets.hour1_5", value: "90" },
+  { labelKey: "ui.durationPresets.hour2", value: "120" },
+  { labelKey: "ui.durationPresets.hour4", value: "240" },
+  { labelKey: "ui.durationPresets.hour6", value: "360" },
+  { labelKey: "ui.durationPresets.hour8", value: "480" },
 ] as const;
 
 /**
  * Standard time presets for task estimation (numeric values)
  */
 export const TIME_PRESETS_NUMERIC = [
-  { label: "5 min", value: 5 },
-  { label: "10 min", value: 10 },
-  { label: "15 min", value: 15 },
-  { label: "30 min", value: 30 },
-  { label: "45 min", value: 45 },
-  { label: "1 hour", value: 60 },
-  { label: "1.5 hours", value: 90 },
-  { label: "2 hours", value: 120 },
-  { label: "4 hours", value: 240 },
-  { label: "6 hours", value: 360 },
-  { label: "8 hours", value: 480 },
+  { labelKey: "ui.durationPresets.min5", value: 5 },
+  { labelKey: "ui.durationPresets.min10", value: 10 },
+  { labelKey: "ui.durationPresets.min15", value: 15 },
+  { labelKey: "ui.durationPresets.min30", value: 30 },
+  { labelKey: "ui.durationPresets.min45", value: 45 },
+  { labelKey: "ui.durationPresets.hour1", value: 60 },
+  { labelKey: "ui.durationPresets.hour1_5", value: 90 },
+  { labelKey: "ui.durationPresets.hour2", value: 120 },
+  { labelKey: "ui.durationPresets.hour4", value: 240 },
+  { labelKey: "ui.durationPresets.hour6", value: 360 },
+  { labelKey: "ui.durationPresets.hour8", value: 480 },
 ] as const;
 
 /**
@@ -138,11 +139,11 @@ export function formatTimeDisplay(mins: string | number | null | undefined): str
   if (mins === null || mins === undefined || mins === "") return "";
   const num = typeof mins === "string" ? parseInt(mins, 10) : mins;
   if (isNaN(num) || num <= 0) return "";
-  if (num < 60) return `${num} min`;
+  if (num < 60) return i18n.t("ui.duration.minutes", { count: num });
   const hours = Math.floor(num / 60);
   const remaining = num % 60;
-  if (remaining === 0) return hours === 1 ? "1 hour" : `${hours} hours`;
-  return `${hours}h ${remaining}m`;
+  if (remaining === 0) return i18n.t("ui.duration.hours", { count: hours });
+  return i18n.t("ui.duration.hoursMinutes", { hours, minutes: remaining });
 }
 
 /**
@@ -152,11 +153,11 @@ export function formatTimeDisplayCompact(mins: string | number | null | undefine
   if (mins === null || mins === undefined || mins === "") return "";
   const num = typeof mins === "string" ? parseInt(mins, 10) : mins;
   if (isNaN(num) || num <= 0) return "";
-  if (num < 60) return `${num}m`;
+  if (num < 60) return i18n.t("ui.duration.compactMinutes", { count: num });
   const hours = Math.floor(num / 60);
   const remaining = num % 60;
-  if (remaining === 0) return `${hours}h`;
-  return `${hours}h ${remaining}m`;
+  if (remaining === 0) return i18n.t("ui.duration.compactHours", { count: hours });
+  return i18n.t("ui.duration.compactHoursMinutes", { hours, minutes: remaining });
 }
 
 /**

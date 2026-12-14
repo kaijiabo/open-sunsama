@@ -4,6 +4,8 @@
 
 # Open Sunsama
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/opensunsama-com-docs-mcp-overview-3b8a64a7/badge.svg)](https://www.tensorblock.co/mcp/servers/opensunsama-com-docs-mcp-overview-3b8a64a7)
+
 ### Daily planning, done right.
 
 The open-source daily planner and time-blocking alternative to Sunsama, Motion, and Akiflow.<br />

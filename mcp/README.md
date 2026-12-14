@@ -1,5 +1,7 @@
 # Open Sunsama MCP Server
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/opensunsama-com-docs-mcp-overview-3b8a64a7/badge.svg)](https://www.tensorblock.co/mcp/servers/opensunsama-com-docs-mcp-overview-3b8a64a7)
+
 An MCP (Model Context Protocol) server that enables AI agents like Claude, ChatGPT, Cursor, and other AI assistants to manage your tasks, time blocks, calendar, and Ideas through the Open Sunsama API.
 
 > **Most people don't need this package.** Open Sunsama hosts the same server at

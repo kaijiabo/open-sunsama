@@ -1,6 +1,7 @@
 // @ts-check
 import js from "@eslint/js";
 import globals from "globals";
+import nodeSecurity from "eslint-plugin-node-security";
 import tseslint from "typescript-eslint";
 
 export default tseslint.config(
@@ -16,6 +17,12 @@ export default tseslint.config(
       "**/.next/**",
       "**/routeTree.gen.tsx",
     ],
+  },
+  {
+    // Server-side code: the API, the MCP server and the shared packages.
+    files: ["apps/api/**/*.ts", "mcp/**/*.ts", "packages/**/*.ts"],
+    ignores: ["**/*.test.ts", "**/tests/**"],
+    ...nodeSecurity.configs.recommended,
   },
   {
     files: ["apps/expo-mobile/{babel,metro}.config.js"],

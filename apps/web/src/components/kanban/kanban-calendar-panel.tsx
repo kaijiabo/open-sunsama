@@ -42,6 +42,14 @@ import {
 import { useWorkSessions } from "@/hooks/useWorkSessions";
 import { CalendarEventDetailSheet } from "@/components/calendar/calendar-event-detail-sheet";
 import {
+  AddTaskModal,
+  prefetchAddTaskModal,
+} from "@/components/kanban/add-task-modal.lazy";
+import {
+  calendarEventTaskSeed,
+  type CalendarEventTaskSeed,
+} from "@/lib/calendar-event-task";
+import {
   layoutOverlappingItems,
   type LayoutResult,
 } from "@/components/calendar/event-layout";
@@ -156,6 +164,19 @@ export function KanbanCalendarPanel({
       if (!next) {
         setTimeout(() => setSelectedExternalEvent(null), 200);
       }
+    },
+    []
+  );
+
+  const [taskFromEventOpen, setTaskFromEventOpen] = React.useState(false);
+  const [taskFromEventSeed, setTaskFromEventSeed] =
+    React.useState<CalendarEventTaskSeed | null>(null);
+
+  const handleCreateTaskFromEvent = React.useCallback(
+    (event: CalendarEvent) => {
+      setTaskFromEventSeed(calendarEventTaskSeed(event));
+      void prefetchAddTaskModal();
+      setTaskFromEventOpen(true);
     },
     []
   );
@@ -800,6 +821,7 @@ export function KanbanCalendarPanel({
         event={selectedExternalEvent}
         open={externalEventSheetOpen}
         onOpenChange={handleExternalEventSheetOpenChange}
+        onCreateTask={handleCreateTaskFromEvent}
         rangeFrom={fromDate}
         rangeTo={toDate}
         calendarReadOnly={
@@ -813,6 +835,16 @@ export function KanbanCalendarPanel({
             ? calendarProviderById.get(selectedExternalEvent.calendarId)
             : undefined
         }
+      />
+
+      <AddTaskModal
+        open={taskFromEventOpen}
+        onOpenChange={(next) => {
+          setTaskFromEventOpen(next);
+          if (!next) setTaskFromEventSeed(null);
+        }}
+        scheduledDate={taskFromEventSeed?.scheduledDate}
+        initialTitle={taskFromEventSeed?.title}
       />
     </div>
   );

@@ -54,6 +54,10 @@ import {
   AddTaskModal,
   prefetchAddTaskModal,
 } from "@/components/kanban/add-task-modal.lazy";
+import {
+  calendarEventTaskSeed,
+  type CalendarEventTaskSeed,
+} from "@/lib/calendar-event-task";
 
 /** Drag ids for tasks dragged in from the task list. */
 const TASK_DRAG_PREFIX = "task:";
@@ -664,18 +668,12 @@ export function CalendarView({
   // "Create task from event" hands the user off to the AddTaskModal
   // pre-filled with the event's title and date.
   const [taskFromEventOpen, setTaskFromEventOpen] = React.useState(false);
-  const [taskFromEventSeed, setTaskFromEventSeed] = React.useState<{
-    title: string;
-    scheduledDate: string;
-  } | null>(null);
+  const [taskFromEventSeed, setTaskFromEventSeed] =
+    React.useState<CalendarEventTaskSeed | null>(null);
 
   const handleCreateTaskFromEvent = React.useCallback(
     (event: CalendarEvent) => {
-      const start = new Date(event.startTime);
-      setTaskFromEventSeed({
-        title: event.title,
-        scheduledDate: format(start, "yyyy-MM-dd"),
-      });
+      setTaskFromEventSeed(calendarEventTaskSeed(event));
       void prefetchAddTaskModal();
       setTaskFromEventOpen(true);
     },

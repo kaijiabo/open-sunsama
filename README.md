@@ -90,10 +90,11 @@ https://api.opensunsama.com/mcp
 | **VS Code** | [![Add to VS Code](https://img.shields.io/badge/VS_Code-Add_MCP_server-0098FF?style=flat-square&logo=visualstudiocode&logoColor=white)](https://vscode.dev/redirect/mcp/install?name=open-sunsama&config=%7B%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A//api.opensunsama.com/mcp%22%7D) |
 | **Any MCP client** | Add the URL as a Streamable HTTP server with OAuth |
 
-Also listed on the [official MCP Registry](https://registry.modelcontextprotocol.io/v0/servers?search=io.github.kaijiabo/open-sunsama) as `io.github.kaijiabo/open-sunsama`, and on Glama:
+Also listed on the [official MCP Registry](https://registry.modelcontextprotocol.io/v0/servers?search=io.github.kaijiabo/open-sunsama) as `io.github.kaijiabo/open-sunsama`, on Glama, and on TensorBlock:
 
 [![Open Sunsama MCP connector](https://glama.ai/mcp/connectors/io.github.kaijiabo/open-sunsama/badges/score.svg)](https://glama.ai/mcp/connectors/io.github.kaijiabo/open-sunsama)
 [![kaijiabo/open-sunsama MCP server](https://glama.ai/mcp/servers/kaijiabo/open-sunsama/badges/score.svg)](https://glama.ai/mcp/servers/kaijiabo/open-sunsama)
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/opensunsama-com-docs-mcp-overview-3b8a64a7/badge.svg)](https://www.tensorblock.co/mcp/servers/opensunsama-com-docs-mcp-overview-3b8a64a7)
 
 Then just ask:
 

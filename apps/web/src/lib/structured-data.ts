@@ -103,21 +103,28 @@ export interface BreadcrumbInput {
   href?: string;
 }
 
-/** Home, then each crumb. The last crumb (the current page) gets `currentPath` as its URL. */
+/** Home, then each linked crumb, ending with the current page (`currentPath`).
+ * Intermediate label-only crumbs (no `href`) are omitted from JSON-LD because
+ * Google's BreadcrumbList validator requires `item` on every non-final ListItem. */
 export function breadcrumbListJsonLd(items: BreadcrumbInput[], currentPath?: string) {
-  const crumbs = [{ label: "Home", href: "/" }, ...items];
+  const crumbs: Array<{ label: string; href?: string }> = [{ label: "Home", href: "/" }];
+  items.forEach((item, index) => {
+    const isLast = index === items.length - 1;
+    if (isLast) {
+      crumbs.push({ label: item.label, href: item.href ?? currentPath });
+    } else if (item.href) {
+      crumbs.push(item);
+    }
+  });
   return {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
-    itemListElement: crumbs.map((item, index) => {
-      const href = item.href ?? (index === crumbs.length - 1 ? currentPath : undefined);
-      return {
-        "@type": "ListItem",
-        position: index + 1,
-        name: item.label,
-        ...(href ? { item: absolute(href) } : {}),
-      };
-    }),
+    itemListElement: crumbs.map((item, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      name: item.label,
+      ...(item.href ? { item: absolute(item.href) } : {}),
+    })),
   };
 }
 

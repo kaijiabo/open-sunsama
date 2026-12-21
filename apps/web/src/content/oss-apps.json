@@ -17,12 +17,12 @@
         "spdx": "LicenseRef-Open-Sunsama-Non-Commercial",
         "name": "Open Sunsama Non-Commercial License"
       },
-      "stars": 184,
+      "stars": 232,
       "latestRelease": {
-        "version": "v1.2.9",
-        "date": "2026-11-20"
+        "version": "v1.2.10",
+        "date": "2026-12-14"
       },
-      "lastCommit": "2026-11-23",
+      "lastCommit": "2026-12-18",
       "primaryLanguage": "TypeScript",
       "platforms": [
         "web",
@@ -43,7 +43,7 @@
       "mcp": {
         "kind": "official",
         "url": "https://opensunsama.com/docs/mcp/overview",
-        "note": "Hosted MCP server at api.opensunsama.com/mcp with OAuth sign-in; 47 tools for tasks, subtasks, time blocks, Ideas boards and calendar events."
+        "note": "Hosted MCP server at api.opensunsama.com/mcp with OAuth 2.1 (Glama A-rated); 51 tools for tasks, projects, subtasks, time blocks, Ideas boards and synced calendar events."
       },
       "status": "active",
       "caveat": "The code is public under a non-commercial license: you can read, run and self-host it for personal use. Companies need a commercial license.",
@@ -54,7 +54,7 @@
         "height": 1000,
         "source": "Captured from the Open Sunsama web app"
       },
-      "checkedAt": "2026-11-23",
+      "checkedAt": "2026-12-20",
       "notes": "Facts from .skills/seo-content/playbook.md section 3, updated 2026-11-23: early mobile app (Android APK, iOS TestFlight), not in the stores. Desktop app can't point at a self-hosted server."
     },
     {

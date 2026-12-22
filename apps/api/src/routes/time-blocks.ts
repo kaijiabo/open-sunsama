@@ -5,9 +5,13 @@
 import { Hono } from 'hono';
 import { zValidator } from '@hono/zod-validator';
 import { z } from 'zod';
-import { getDb, eq, and, asc, timeBlocks, tasks, users, sql } from '@open-sunsama/database';
+import { formatInTimeZone } from 'date-fns-tz';
+import { getDb, eq, and, asc, lt, gt, timeBlocks, tasks, users, calendars, calendarEvents, sql } from '@open-sunsama/database';
 import { NotFoundError, uuidSchema } from '@open-sunsama/utils';
 import { auth, requireScopes, type AuthVariables } from '../middleware/auth.js';
+import { publishEvent } from '../lib/websocket/index.js';
+import { isValidTimezone, localDayWindow } from '../lib/calendar-day-window.js';
+import { eventsToBusy, findAutoScheduleStart } from '../services/auto-schedule.js';
 import { calculateCascadeShifts } from '../services/time-block-cascade.js';
 import {
   createTimeBlockSchema, updateTimeBlockSchema, timeBlockFilterSchema, calculateDuration,
@@ -18,98 +22,6 @@ import {
 // Default working hours for auto-scheduling (used when user has no preference)
 const DEFAULT_WORK_START_HOUR = 9;  // 9:00 AM
 const DEFAULT_WORK_END_HOUR = 18;   // 6:00 PM
-
-/**
- * Find the next available time slot, preferring working hours.
- * If no slot is available within working hours, schedules after the last block
- * or after work end (whichever is later). Never returns null.
- * @param existingBlocks - Existing time blocks for the date, sorted by startTime
- * @param durationMins - Duration needed for the new block
- * @param _date - The date to schedule on (YYYY-MM-DD format)
- * @param earliestStartMinutes - Optional earliest start time in minutes from midnight
- * @param workStartHour - Work day start hour (0-23)
- * @param workEndHour - Work day end hour (0-23)
- * @returns The available slot (always returns a valid slot)
- */
-function findNextAvailableSlot(
-  existingBlocks: Array<{ startTime: string; endTime: string }>,
-  durationMins: number,
-  _date: string,
-  earliestStartMinutes?: number,
-  workStartHour: number = DEFAULT_WORK_START_HOUR,
-  workEndHour: number = DEFAULT_WORK_END_HOUR,
-): { startTime: string; endTime: string } {
-  const workStartMinutes = workStartHour * 60;
-  const workEndMinutes = workEndHour * 60;
-
-  // Use the later of work start or the earliest requested start time
-  // Round up to next 15-minute interval for clean scheduling
-  let effectiveStart = workStartMinutes;
-  if (earliestStartMinutes !== undefined) {
-    const roundedMinutes = Math.ceil(earliestStartMinutes / 15) * 15;
-    effectiveStart = Math.max(workStartMinutes, roundedMinutes);
-  }
-
-  // If no existing blocks, start at effective start time
-  if (existingBlocks.length === 0) {
-    return {
-      startTime: minutesToTime(effectiveStart),
-      endTime: minutesToTime(effectiveStart + durationMins),
-    };
-  }
-
-  // Try to find a gap within working hours first
-  let currentStart = effectiveStart;
-
-  for (const block of existingBlocks) {
-    const blockStartMinutes = timeToMinutes(block.startTime);
-    const blockEndMinutes = timeToMinutes(block.endTime);
-
-    // Skip blocks that end before our effective start
-    if (blockEndMinutes <= effectiveStart) continue;
-
-    // Check if there's a gap before this block
-    if (blockStartMinutes > currentStart) {
-      const gapSize = blockStartMinutes - currentStart;
-      if (gapSize >= durationMins) {
-        const endMinutes = currentStart + durationMins;
-        if (endMinutes <= workEndMinutes) {
-          return {
-            startTime: minutesToTime(currentStart),
-            endTime: minutesToTime(endMinutes),
-          };
-        }
-      }
-    }
-
-    // Move current start to the end of this block
-    currentStart = Math.max(currentStart, blockEndMinutes);
-  }
-
-  // Check if there's space after the last block within working hours
-  if (currentStart < workEndMinutes) {
-    const endMinutes = currentStart + durationMins;
-    if (endMinutes <= workEndMinutes) {
-      return {
-        startTime: minutesToTime(currentStart),
-        endTime: minutesToTime(endMinutes),
-      };
-    }
-  }
-
-  // No slot within working hours - schedule after the last block or after work end
-  // (whichever is later), so the task still gets scheduled
-  const lastBlockEnd = existingBlocks.length > 0
-    ? Math.max(...existingBlocks.map(b => timeToMinutes(b.endTime)))
-    : workEndMinutes;
-  const overflowStart = Math.max(currentStart, lastBlockEnd);
-
-  return {
-    startTime: minutesToTime(overflowStart),
-    endTime: minutesToTime(overflowStart + durationMins),
-  };
-}
-import { publishEvent } from '../lib/websocket/index.js';
 
 const timeBlocksRouter = new Hono<{ Variables: AuthVariables }>();
 timeBlocksRouter.use('*', auth);
@@ -244,29 +156,59 @@ timeBlocksRouter.post('/auto-schedule', requireScopes('time-blocks:write'), zVal
   const [task] = await db.select().from(tasks).where(and(eq(tasks.id, taskId), eq(tasks.userId, userId))).limit(1);
   if (!task) throw new NotFoundError('Task', taskId);
 
-  // Determine the date to schedule on (task's scheduledDate or today)
-  const scheduleDate = task.scheduledDate ?? new Date().toISOString().split('T')[0]!;
+  // Working hours and timezone decide which day and times are free
+  const [user] = await db
+    .select({ preferences: users.preferences, timezone: users.timezone })
+    .from(users)
+    .where(eq(users.id, userId))
+    .limit(1);
+  const workStartHour = user?.preferences?.workStartHour ?? DEFAULT_WORK_START_HOUR;
+  const workEndHour = user?.preferences?.workEndHour ?? DEFAULT_WORK_END_HOUR;
+  const timezone = user?.timezone && isValidTimezone(user.timezone) ? user.timezone : 'UTC';
+
+  // Determine the date to schedule on (task's scheduledDate or today for the user)
+  const scheduleDate = task.scheduledDate ?? formatInTimeZone(new Date(), timezone, 'yyyy-MM-dd');
+  const day = localDayWindow(scheduleDate, scheduleDate, timezone);
 
   // Get duration from task or use default of 30 minutes
   const durationMins = task.estimatedMins ?? 30;
 
-  // Get existing time blocks for this date, ordered by start time
-  const existingBlocks = await db
-    .select({ startTime: timeBlocks.startTime, endTime: timeBlocks.endTime })
-    .from(timeBlocks)
-    .where(and(eq(timeBlocks.userId, userId), eq(timeBlocks.date, scheduleDate)))
-    .orderBy(asc(timeBlocks.startTime));
-
-  // Fetch user preferences for working hours
-  const [user] = await db.select({ preferences: users.preferences }).from(users).where(eq(users.id, userId)).limit(1);
-  const workStartHour = user?.preferences?.workStartHour ?? DEFAULT_WORK_START_HOUR;
-  const workEndHour = user?.preferences?.workEndHour ?? DEFAULT_WORK_END_HOUR;
-
-  // Convert currentTime (HH:mm) to minutes if provided
-  const earliestStartMinutes = currentTime ? timeToMinutes(currentTime) : undefined;
+  // Time already taken that day: time blocks, and meetings on enabled calendars
+  const [existingBlocks, events] = await Promise.all([
+    db
+      .select({ startTime: timeBlocks.startTime, endTime: timeBlocks.endTime })
+      .from(timeBlocks)
+      .where(and(eq(timeBlocks.userId, userId), eq(timeBlocks.date, scheduleDate))),
+    db
+      .select({
+        startTime: calendarEvents.startTime,
+        endTime: calendarEvents.endTime,
+        isAllDay: calendarEvents.isAllDay,
+        status: calendarEvents.status,
+        responseStatus: calendarEvents.responseStatus,
+      })
+      .from(calendarEvents)
+      .innerJoin(calendars, eq(calendars.id, calendarEvents.calendarId))
+      .where(and(
+        eq(calendarEvents.userId, userId),
+        eq(calendars.isEnabled, true),
+        lt(calendarEvents.startTime, day.end),
+        gt(calendarEvents.endTime, day.start),
+      )),
+  ]);
 
   // Find the next available slot (never fails - schedules beyond working hours if needed)
-  const slot = findNextAvailableSlot(existingBlocks, durationMins, scheduleDate, earliestStartMinutes, workStartHour, workEndHour);
+  const start = findAutoScheduleStart({
+    blocks: existingBlocks.map((block) => ({
+      start: timeToMinutes(block.startTime),
+      end: timeToMinutes(block.endTime),
+    })),
+    meetings: eventsToBusy(events, day),
+    durationMins,
+    workStart: workStartHour * 60,
+    workEnd: workEndHour * 60,
+    earliestStart: currentTime ? timeToMinutes(currentTime) : undefined,
+  });
 
   // Get next position for this date
   const [maxPos] = await db
@@ -282,8 +224,8 @@ timeBlocksRouter.post('/auto-schedule', requireScopes('time-blocks:write'), zVal
     title: task.title,
     description: task.notes ?? null,
     date: scheduleDate,
-    startTime: slot.startTime,
-    endTime: slot.endTime,
+    startTime: minutesToTime(start),
+    endTime: minutesToTime(start + durationMins),
     durationMins,
     color: '#3B82F6',
     position,

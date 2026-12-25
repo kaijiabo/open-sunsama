@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { transformTimeBlock } from "./time-blocks.js";
+import { filtersToSearchParams, transformTimeBlock } from "./time-blocks.js";
 
 const baseRaw = {
   id: "block-1",
@@ -33,5 +33,28 @@ describe("transformTimeBlock", () => {
     expect(
       transformTimeBlock({ ...baseRaw, taskId: null, task: null }).taskCompletedAt
     ).toBeNull();
+  });
+});
+
+describe("filtersToSearchParams", () => {
+  it("maps startTimeFrom and startTimeTo to API from/to YYYY-MM-DD query params", () => {
+    const params = filtersToSearchParams({
+      startTimeFrom: new Date(2026, 11, 25, 0, 0, 0),
+      startTimeTo: new Date(2026, 11, 26, 23, 59, 59),
+    });
+    expect(params).toMatchObject({
+      from: "2026-12-25",
+      to: "2026-12-26",
+      limit: 500,
+    });
+  });
+
+  it("preserves date-only YYYY-MM-DD strings without timezone shift", () => {
+    const params = filtersToSearchParams({
+      startTimeFrom: "2026-12-25",
+      startTimeTo: "2026-12-26",
+    });
+    expect(params.from).toBe("2026-12-25");
+    expect(params.to).toBe("2026-12-26");
   });
 });

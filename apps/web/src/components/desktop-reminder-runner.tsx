@@ -47,6 +47,9 @@ export function DesktopReminderRunner({ userId }: { userId: string }) {
   const [now, setNow] = React.useState(() => new Date());
   const inFlightKeys = React.useRef(new Set<string>());
   const { data: preferences } = useNotificationPreferences();
+  const remindersActive =
+    !!preferences?.taskRemindersEnabled &&
+    !!preferences?.pushNotificationsEnabled;
   const range = React.useMemo(
     () => ({
       startTimeFrom: startOfDay(now),
@@ -55,24 +58,22 @@ export function DesktopReminderRunner({ userId }: { userId: string }) {
     [now.getFullYear(), now.getMonth(), now.getDate()]
   );
   const { data: timeBlocks = [] } = useTimeBlocks(range, {
-    enabled: !!preferences?.taskRemindersEnabled,
+    enabled: remindersActive,
     refetchInterval: POLL_INTERVAL_MS,
   });
 
   React.useEffect(() => {
+    if (!remindersActive) return;
+    setNow(new Date());
     const interval = window.setInterval(
       () => setNow(new Date()),
       POLL_INTERVAL_MS
     );
     return () => window.clearInterval(interval);
-  }, []);
+  }, [remindersActive]);
 
   React.useEffect(() => {
-    if (
-      !preferences?.taskRemindersEnabled ||
-      !preferences.pushNotificationsEnabled
-    )
-      return;
+    if (!remindersActive || !preferences) return;
 
     const sentKeys = readSentKeys(userId);
     for (const key of inFlightKeys.current) sentKeys.add(key);
@@ -92,12 +93,13 @@ export function DesktopReminderRunner({ userId }: { userId: string }) {
       }).then((delivered) => {
         inFlightKeys.current.delete(key);
         if (delivered) {
-          sentKeys.add(key);
-          writeSentKeys(userId, sentKeys);
+          const latestSentKeys = readSentKeys(userId);
+          latestSentKeys.add(key);
+          writeSentKeys(userId, latestSentKeys);
         }
       });
     }
-  }, [now, preferences, timeBlocks, userId]);
+  }, [now, preferences, remindersActive, timeBlocks, userId]);
 
   return null;
 }

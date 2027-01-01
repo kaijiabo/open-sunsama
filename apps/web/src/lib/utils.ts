@@ -1,5 +1,6 @@
 import { type ClassValue, clsx } from "clsx";
 import { twMerge } from "tailwind-merge";
+import { getApiUrl } from "./config";
 import { formatClockTime } from "./time-format";
 
 /**
@@ -88,7 +89,7 @@ export function resolveUploadUrl(
 ): string | null {
   if (!url) return null;
   if (/^(https?:|data:|blob:)/.test(url)) return url;
-  const apiBaseUrl = import.meta.env.VITE_API_URL || "http://localhost:3001";
+  const apiBaseUrl = getApiUrl();
   if (url.startsWith("/uploads/")) return `${apiBaseUrl}${url}`;
   return url;
 }

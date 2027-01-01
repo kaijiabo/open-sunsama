@@ -1,18 +1,18 @@
 export const frontmatter = {
   title: "Docker Deployment",
   description:
-    "Self-host Open Sunsama with Docker Compose: 1 command starts 4 containers (PostgreSQL 16, Redis, Hono REST API + 51-tool MCP server, and web app).",
+    "Self-host Open Sunsama with Docker Compose: 1 command pulls prebuilt multi-arch images and starts 4 containers (PostgreSQL 16, Redis, Hono REST API + 51-tool MCP server, and web app).",
   order: 1,
   section: "self-hosting",
-  updated: "2026-12-13",
+  updated: "2027-01-01",
 };
 
-1 Docker Compose command (`docker compose up -d --build`) builds Open Sunsama from source and starts 4 containers: PostgreSQL 16, Redis, the Hono REST API + 51-tool MCP server on port 3001, and the web app on port 3000. You get a self-hosted daily planner with a kanban board of days, calendar time blocking, and AI agent access on any machine with 2 GB of RAM or more.
+1 Docker Compose command (`docker compose up -d`) pulls prebuilt multi-arch (`amd64` and `arm64`) images from GitHub Container Registry and starts 4 containers: PostgreSQL 16, Redis, the Hono REST API + 51-tool MCP server on port 3001, and the web app on port 3000. You get a self-hosted daily planner with a kanban board of days, calendar time blocking, and AI agent access without compiling on the host.
 
 ## What do you need before self-hosting?
 
 - Docker 20.10+ with Docker Compose 2.24+ (check with `docker compose version`)
-- 2 GB of RAM or more (building the web app needs it)
+- `linux/amd64` or `linux/arm64` host (works on Raspberry Pi, ARM VPS instances, and low-RAM servers since prebuilt images skip the build step; building from source needs 2 GB of RAM or more)
 - For a server: a domain name and a reverse proxy for HTTPS
 
 ## How do I self-host Open Sunsama with Docker?
@@ -20,10 +20,10 @@ export const frontmatter = {
 ```bash
 git clone https://github.com/kaijiabo/open-sunsama.git
 cd open-sunsama
-docker compose up -d --build
+docker compose up -d
 ```
 
-The first build takes a few minutes. Then open `http://localhost:3000` and create your account. To check the API, run `curl http://localhost:3001/health`.
+Docker Compose pulls `ghcr.io/kaijiabo/open-sunsama-api:latest` and `ghcr.io/kaijiabo/open-sunsama-web:latest` (pass `--build` if you prefer to build from local source). Then open `http://localhost:3000` and create your account. To check the API, run `curl http://localhost:3001/health`.
 
 This starts four containers:
 
@@ -46,14 +46,14 @@ WEB_APP_URL=https://tasks.your-domain.com
 POSTGRES_PASSWORD=a-long-random-password
 ```
 
-The web app has `API_URL` built into its JavaScript, and the API uses `WEB_APP_URL` for CORS. Both must match the exact addresses people type in the browser, including `https://`.
+The web container reads `API_URL` at startup and serves it from `/config.js`, and the API uses `WEB_APP_URL` for CORS. Both must match the exact addresses people type in the browser, including `https://`.
 
 `POSTGRES_PASSWORD` only takes effect when the database volume is first created. Set it before your first start.
 
 ### 2. Start the stack
 
 ```bash
-docker compose up -d --build
+docker compose up -d
 ```
 
 ### 3. Put HTTPS in front
@@ -106,13 +106,14 @@ Ports 3000 and 3001 are published on all interfaces. On a public server, let you
 
 ## Configuration
 
-Docker Compose reads `.env` from the repository root. After you change it, run `docker compose up -d --build` again. The rebuild matters only for `API_URL`, since the web app bakes it in.
+Docker Compose reads `.env` from the repository root. After you change any value in `.env`, run `docker compose up -d` to recreate the affected containers—no image rebuild is required, even when changing `API_URL`.
 
 ### Core settings
 
 | Variable                  | Default                 | Description                                                                                                                  |
 | ------------------------- | ----------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
-| `API_URL`                 | `http://localhost:3001` | Public API URL. The web app calls it, and it is the OAuth issuer for MCP connectors, so your connector URL is `${API_URL}/mcp` |
+| `API_URL`                 | `http://localhost:3001` | Public API URL. Served to the web app at runtime via `/config.js` and used as the OAuth issuer for MCP connectors (`${API_URL}/mcp`) |
+| `WS_URL`                  | derived from `API_URL`  | Optional WebSocket URL override (`http`→`ws`, `https`→`wss` automatically when unset)                                        |
 | `WEB_APP_URL`             | `http://localhost:3000` | Public web app URL. Used for CORS, email links, and the MCP consent screen                                                  |
 | `POSTGRES_PASSWORD`       | `opensunsama`           | Database password, read when the volume is first created                                                                     |
 | `JWT_SECRET`              | generated               | Signs login tokens. Set your own with `openssl rand -base64 32`                                                              |
@@ -145,9 +146,11 @@ AI agents work with your server too. Add `${API_URL}/mcp` as a connector. Claude
 ## Updating
 
 ```bash
-git pull
-docker compose up -d --build
+docker compose pull
+docker compose up -d
 ```
+
+To pin a specific release instead of `latest`, set the image tag in `docker-compose.yml` to a release tag such as `1.2.11` (matching tags published on GitHub Releases). If you built locally from source, run `git pull && docker compose up -d --build` instead.
 
 The API applies new migrations when it starts. To run them on their own:
 
@@ -221,7 +224,7 @@ Run `docker compose logs api`. A line starting with `[Migrations] Failed` means 
 
 ### The web app calls `localhost:3001` on your server
 
-The web app was built before you set `API_URL`. Rebuild it with `docker compose up -d --build`.
+Check that `API_URL` is set in `.env` next to `docker-compose.yml`, run `docker compose up -d`, and verify `curl http://localhost:3000/config.js` shows your public `apiUrl`.
 
 ### Port 5431, 6379, 3000 or 3001 is already in use
 

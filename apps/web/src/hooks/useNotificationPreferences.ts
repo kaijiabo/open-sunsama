@@ -4,6 +4,7 @@ import type {
   UpdateNotificationPreferencesInput,
 } from "@open-sunsama/types";
 import { getApi } from "@/lib/api";
+import { getApiUrl } from "@/lib/config";
 import { toast } from "@/hooks/use-toast";
 import {
   getDesktopNotificationPermission,
@@ -12,7 +13,7 @@ import {
 } from "@/lib/desktop";
 
 // API base URL for direct fetch calls (push subscription doesn't go through api-client)
-const API_BASE_URL = import.meta.env.VITE_API_URL || "http://localhost:3001";
+const API_BASE_URL = getApiUrl();
 
 /**
  * Query key factory for notification preferences

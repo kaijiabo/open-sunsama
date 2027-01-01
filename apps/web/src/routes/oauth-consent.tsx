@@ -16,8 +16,9 @@ import { useAuth } from "@/hooks/useAuth";
 import { useSEO } from "@/hooks/useSEO";
 import { withRedirect } from "@/lib/auth-redirect";
 import { trackGoal } from "@/lib/analytics";
+import { getApiUrl } from "@/lib/config";
 
-const API_URL = import.meta.env.VITE_API_URL || "http://localhost:3001";
+const API_URL = getApiUrl();
 
 interface ConsentDetails {
   client: {

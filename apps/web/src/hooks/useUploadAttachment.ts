@@ -1,3 +1,4 @@
+import { getApiUrl } from "@/lib/config";
 import { useMutation } from "@tanstack/react-query";
 import { toast } from "@/hooks/use-toast";
 
@@ -107,7 +108,7 @@ export function useUploadAttachment() {
       }
 
       // Get API base URL
-      const baseUrl = import.meta.env.VITE_API_URL || "http://localhost:3001";
+      const baseUrl = getApiUrl();
 
       // Create FormData
       const formData = new FormData();

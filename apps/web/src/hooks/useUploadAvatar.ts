@@ -1,5 +1,6 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import type { User } from "@open-sunsama/types";
+import { getApiUrl } from "@/lib/config";
 import { toast } from "@/hooks/use-toast";
 
 const AUTH_USER_KEY = "open_sunsama_user";
@@ -67,8 +68,8 @@ export function useUploadAvatar() {
       const formData = new FormData();
       formData.append("file", file);
 
-      // Get base URL from environment
-      const baseUrl = import.meta.env.VITE_API_URL || "http://localhost:3001";
+      // Get base URL from runtime or build-time config
+      const baseUrl = getApiUrl();
 
       // Upload to API
       const response = await fetch(`${baseUrl}/uploads/avatar`, {

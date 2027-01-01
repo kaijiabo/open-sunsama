@@ -1,9 +1,12 @@
 # Full stack: postgres -> redis -> api -> web
 #
-# Self-hosting:  docker compose up -d --build
-#   Then open http://localhost:3000. The API applies database migrations on
-#   every start and generates its own secrets on the first one. Settings go
-#   in .env; see https://opensunsama.com/docs/self-hosting/docker
+# Self-hosting:  docker compose up -d
+#   Pulls prebuilt multi-arch (amd64/arm64) images from GHCR and opens
+#   http://localhost:3000. To update later, run `docker compose pull && docker compose up -d`.
+#   Pass `--build` to build locally from source instead.
+#   The API applies database migrations on every start and generates its own
+#   secrets on the first one. Settings go in .env; see
+#   https://opensunsama.com/docs/self-hosting/docker
 #
 # Development:   docker compose up -d postgres
 #   PostgreSQL only, on localhost:5431, for `bun run dev`.
@@ -44,6 +47,7 @@ services:
       retries: 5
 
   api:
+    image: ghcr.io/kaijiabo/open-sunsama-api:latest
     build:
       context: .
       dockerfile: Dockerfile.api
@@ -78,12 +82,14 @@ services:
     restart: unless-stopped
 
   web:
+    image: ghcr.io/kaijiabo/open-sunsama-web:latest
     build:
       context: .
       dockerfile: Dockerfile.web
-      args:
-        # Baked into the JavaScript at build time: rebuild after changing API_URL
-        VITE_API_URL: ${API_URL:-http://localhost:3001}
+    environment:
+      # Read at runtime via /config.js: changing API_URL in .env needs only `docker compose up -d`
+      API_URL: ${API_URL:-http://localhost:3001}
+      WS_URL: ${WS_URL:-}
     ports:
       - "3000:3000"
     depends_on:

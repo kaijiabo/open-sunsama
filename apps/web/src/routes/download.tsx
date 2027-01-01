@@ -17,6 +17,7 @@ import { useInView } from "react-intersection-observer";
 import { cn } from "@/lib/utils";
 import { useSEO, SEO_CONFIGS } from "@/hooks/useSEO";
 import { trackGoal } from "@/lib/analytics";
+import { getApiUrl } from "@/lib/config";
 import { MarketingLayout } from "@/components/marketing/marketing-layout";
 
 // Platform configuration
@@ -319,7 +320,7 @@ export default function DownloadPage() {
 
   React.useEffect(() => {
     async function fetchReleases() {
-      const apiUrl = import.meta.env.VITE_API_URL || "http://localhost:3001";
+      const apiUrl = getApiUrl();
       try {
         const response = await fetch(`${apiUrl}/releases/latest`);
         if (!response.ok) {

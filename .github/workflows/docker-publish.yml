@@ -1,0 +1,243 @@
+name: Docker Publish
+
+# Builds multi-arch (linux/amd64 + linux/arm64) Docker images for the API and
+# web app, smoke-tests each container, and publishes unified manifests to GHCR
+# on v* tags (or manual dispatch). Pull requests build and smoke-test only.
+on:
+  push:
+    tags:
+      - "v*"
+  pull_request:
+    paths:
+      - "Dockerfile.api"
+      - "Dockerfile.web"
+      - "docker-compose.yml"
+      - "apps/web/server.ts"
+      - "apps/web/src/lib/server-config.ts"
+      - "apps/api/docker-start.sh"
+      - ".github/workflows/docker-publish.yml"
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Optional version tag to publish alongside latest (e.g. 1.2.11)"
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+  packages: write
+
+concurrency:
+  group: docker-publish-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  build:
+    name: Build ${{ matrix.image }} (${{ matrix.arch }})
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - image: api
+            dockerfile: Dockerfile.api
+            platform: linux/amd64
+            arch: amd64
+            runner: ubuntu-latest
+          - image: api
+            dockerfile: Dockerfile.api
+            platform: linux/arm64
+            arch: arm64
+            runner: ubuntu-24.04-arm
+          - image: web
+            dockerfile: Dockerfile.web
+            platform: linux/amd64
+            arch: amd64
+            runner: ubuntu-latest
+          - image: web
+            dockerfile: Dockerfile.web
+            platform: linux/arm64
+            arch: arm64
+            runner: ubuntu-24.04-arm
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Compute image name
+        id: vars
+        run: |
+          OWNER=$(echo "${{ github.repository_owner }}" | tr '[:upper:]' '[:lower:]')
+          echo "image_name=ghcr.io/${OWNER}/open-sunsama-${{ matrix.image }}" >> "$GITHUB_OUTPUT"
+
+      - uses: docker/setup-buildx-action@v3
+
+      - name: Build image for smoke test
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: ${{ matrix.dockerfile }}
+          platforms: ${{ matrix.platform }}
+          load: true
+          tags: open-sunsama-${{ matrix.image }}:ci
+          labels: |
+            org.opencontainers.image.source=https://github.com/${{ github.repository }}
+            org.opencontainers.image.url=https://opensunsama.com
+            org.opencontainers.image.revision=${{ github.sha }}
+          cache-from: type=gha,scope=${{ matrix.image }}-${{ matrix.arch }}
+          cache-to: type=gha,mode=max,scope=${{ matrix.image }}-${{ matrix.arch }}
+
+      - name: Smoke-test API image
+        if: matrix.image == 'api'
+        run: |
+          docker run --rm open-sunsama-api:ci sh -c '
+            test -f /app/dist/index.js &&
+            test -f /app/dist/migrate.js &&
+            test -f /app/drizzle/meta/_journal.json &&
+            test -f /app/docker-start.sh &&
+            node -e "Promise.all([import(\"bcrypt\"), import(\"sharp\")]).then(() => console.log(\"api-smoke-ok\"))"
+          '
+
+      - name: Smoke-test Web image (runtime /config.js and default mode)
+        if: matrix.image == 'web'
+        run: |
+          set -euo pipefail
+          cleanup() {
+            docker rm -f web-runtime web-default >/dev/null 2>&1 || true
+          }
+          trap cleanup EXIT
+
+          docker run -d --name web-runtime -p 3100:3000 -e API_URL=https://api.example.test/ open-sunsama-web:ci
+          docker run -d --name web-default -p 3102:3000 open-sunsama-web:ci
+
+          for port in 3100 3102; do
+            for _ in $(seq 1 30); do
+              if curl -sf "http://127.0.0.1:${port}/health" >/dev/null; then
+                break
+              fi
+              sleep 1
+            done
+            curl -sf "http://127.0.0.1:${port}/health" | grep -q '"status":"ok"'
+          done
+
+          # Runtime API_URL mode: /config.js exposes apiUrl, Cache-Control: no-store, and HTML injects it
+          curl -sfI http://127.0.0.1:3100/config.js | grep -iq 'cache-control: no-store'
+          curl -sf http://127.0.0.1:3100/config.js | grep -Fq 'window.__OPEN_SUNSAMA_CONFIG__={"apiUrl":"https://api.example.test"};'
+          curl -sf http://127.0.0.1:3100/ | grep -Fq '<script src="/config.js"></script>'
+          curl -sf http://127.0.0.1:3100/login | grep -Fq '<script src="/config.js"></script>'
+
+          # Default mode (no API_URL): /config.js returns {} and HTML stays unchanged
+          curl -sf http://127.0.0.1:3102/config.js | grep -Fq 'window.__OPEN_SUNSAMA_CONFIG__={};'
+          if curl -sf http://127.0.0.1:3102/ | grep -Fq '/config.js'; then
+            echo "Default mode HTML unexpectedly referenced /config.js" >&2
+            exit 1
+          fi
+
+      - name: Log in to GHCR
+        if: github.event_name != 'pull_request'
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Push image by digest
+        if: github.event_name != 'pull_request'
+        id: push
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: ${{ matrix.dockerfile }}
+          platforms: ${{ matrix.platform }}
+          labels: |
+            org.opencontainers.image.source=https://github.com/${{ github.repository }}
+            org.opencontainers.image.url=https://opensunsama.com
+            org.opencontainers.image.revision=${{ github.sha }}
+          cache-from: type=gha,scope=${{ matrix.image }}-${{ matrix.arch }}
+          outputs: type=image,name=${{ steps.vars.outputs.image_name }},push-by-digest=true,name-canonical=true,push=true
+
+      - name: Export digest
+        if: github.event_name != 'pull_request'
+        run: |
+          mkdir -p /tmp/digests
+          digest="${{ steps.push.outputs.digest }}"
+          touch "/tmp/digests/${digest#sha256:}"
+
+      - name: Upload digest
+        if: github.event_name != 'pull_request'
+        uses: actions/upload-artifact@v7
+        with:
+          name: digests-${{ matrix.image }}-${{ matrix.arch }}
+          path: /tmp/digests/*
+          if-no-files-found: error
+          retention-days: 1
+
+  merge:
+    name: Publish ${{ matrix.image }} manifest
+    needs: build
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        image: [api, web]
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Download digests
+        uses: actions/download-artifact@v4
+        with:
+          path: /tmp/digests
+          pattern: digests-${{ matrix.image }}-*
+          merge-multiple: true
+
+      - uses: docker/setup-buildx-action@v3
+
+      - name: Log in to GHCR
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Compute tags
+        id: meta
+        uses: docker/metadata-action@v5
+        with:
+          images: ghcr.io/${{ github.repository_owner }}/open-sunsama-${{ matrix.image }}
+          tags: |
+            type=semver,pattern={{version}}
+            type=semver,pattern={{major}}.{{minor}}
+            type=raw,value=latest,enable=${{ startsWith(github.ref, 'refs/tags/v') || github.event_name == 'workflow_dispatch' }}
+            type=raw,value=${{ github.event.inputs.tag }},enable=${{ github.event_name == 'workflow_dispatch' && github.event.inputs.tag != '' }}
+            type=sha,prefix=sha-
+
+      - name: Create and push multi-arch manifest
+        env:
+          TAGS: ${{ steps.meta.outputs.tags }}
+        run: |
+          set -euo pipefail
+          OWNER=$(echo "${{ github.repository_owner }}" | tr '[:upper:]' '[:lower:]')
+          IMAGE="ghcr.io/${OWNER}/open-sunsama-${{ matrix.image }}"
+
+          TAG_ARGS=()
+          while IFS= read -r tag; do
+            [ -n "$tag" ] && TAG_ARGS+=(-t "$tag")
+          done <<< "$TAGS"
+
+          DIGEST_ARGS=()
+          for file in /tmp/digests/*; do
+            DIGEST_ARGS+=("${IMAGE}@sha256:$(basename "$file")")
+          done
+
+          docker buildx imagetools create \
+            --annotation "index:org.opencontainers.image.source=https://github.com/${{ github.repository }}" \
+            --annotation "index:org.opencontainers.image.url=https://opensunsama.com" \
+            --annotation "index:org.opencontainers.image.revision=${{ github.sha }}" \
+            "${TAG_ARGS[@]}" \
+            "${DIGEST_ARGS[@]}"
+
+          FIRST_TAG=$(printf '%s\n' "$TAGS" | head -n 1)
+          docker buildx imagetools inspect "$FIRST_TAG"

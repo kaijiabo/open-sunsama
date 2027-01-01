@@ -3,7 +3,7 @@ import path from "node:path";
 
 const child = Bun.spawn([process.execPath, "server.ts"], {
   cwd: path.resolve(import.meta.dir, ".."),
-  env: { ...process.env, PORT: "0" },
+  env: { ...process.env, PORT: "0", API_URL: "", WS_URL: "" },
   stdout: "pipe",
   stderr: "inherit",
 });
@@ -60,7 +60,46 @@ try {
   const font = await get("/fonts/geist-regular.woff2");
   assert.equal(font.status, 200);
   assert.equal(new TextDecoder().decode((await font.arrayBuffer()).slice(0, 4)), "wOF2");
-  console.log("HTTP SEO checks passed: public pages, 404s, private routes, redirects, ranges and gzip");
+
+  // Default server (no runtime API_URL): /config.js returns {} and HTML stays free of extra script tags.
+  const emptyConfig = await get("/config.js");
+  assert.equal(emptyConfig.status, 200);
+  assert.match(emptyConfig.headers.get("content-type") ?? "", /javascript/);
+  assert.equal(emptyConfig.headers.get("cache-control"), "no-store");
+  assert.match(emptyConfig.headers.get("x-robots-tag") ?? "", /noindex/);
+  assert.equal(await emptyConfig.text(), "window.__OPEN_SUNSAMA_CONFIG__={};\n");
+  assert.doesNotMatch(await (await get("/")).text(), /\/config\.js/);
+
+  // Self-hosted server (runtime API_URL set): /config.js exposes it and HTML loads it before app scripts.
+  const runtimeServer = Bun.spawn([process.execPath, "server.ts"], {
+    cwd: path.resolve(import.meta.dir, ".."),
+    env: { ...process.env, PORT: "0", API_URL: "https://api.selfhosted.example/", WS_URL: "" },
+    stdout: "pipe",
+    stderr: "inherit",
+  });
+  try {
+    const runtimeReader = runtimeServer.stdout.getReader();
+    const runtimeFirst = await runtimeReader.read();
+    const runtimePort = new TextDecoder().decode(runtimeFirst.value).match(/on port (\d+)/)?.[1];
+    assert.ok(runtimePort, "Runtime-configured server must start and report its port");
+    runtimeReader.releaseLock();
+    const runtimeOrigin = `http://localhost:${runtimePort}`;
+    const runtimeConfig = await fetch(`${runtimeOrigin}/config.js`);
+    assert.equal(runtimeConfig.status, 200);
+    assert.equal(runtimeConfig.headers.get("cache-control"), "no-store");
+    assert.equal(
+      await runtimeConfig.text(),
+      'window.__OPEN_SUNSAMA_CONFIG__={"apiUrl":"https://api.selfhosted.example"};\n'
+    );
+    const runtimeApp = await fetch(`${runtimeOrigin}/app`);
+    assert.equal(runtimeApp.status, 200);
+    assert.match(await runtimeApp.text(), /<script src="\/config\.js"><\/script>\s*<\/head>/);
+  } finally {
+    runtimeServer.kill();
+    await runtimeServer.exited;
+  }
+
+  console.log("HTTP SEO checks passed: public pages, 404s, private routes, redirects, ranges, gzip and runtime config");
 } finally {
   child.kill();
   await child.exited;

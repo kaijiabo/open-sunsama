@@ -1,3 +1,5 @@
+import { getWsUrl } from "../config";
+
 /**
  * WebSocket client for realtime updates
  *
@@ -86,11 +88,6 @@ export interface ConnectedEvent {
 
 type EventHandler = (event: WebSocketEvent) => void;
 
-// Falls back to the API URL (http→ws, https→wss), so self-hosters only set VITE_API_URL
-const WS_URL =
-  import.meta.env.VITE_WS_URL ||
-  (import.meta.env.VITE_API_URL || "http://localhost:3001").replace(/^http/, "ws");
-
 class WebSocketClient {
   private ws: WebSocket | null = null;
   private token: string | null = null;
@@ -123,7 +120,7 @@ class WebSocketClient {
   private doConnect(): void {
     if (!this.token) return;
 
-    const url = `${WS_URL}/ws?token=${encodeURIComponent(this.token)}`;
+    const url = `${getWsUrl()}/ws?token=${encodeURIComponent(this.token)}`;
 
     try {
       this.ws = new WebSocket(url);

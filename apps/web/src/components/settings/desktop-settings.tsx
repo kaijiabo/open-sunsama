@@ -1,5 +1,6 @@
 import * as React from "react";
 import { Download, Monitor, Apple, Cpu, ExternalLink, CheckCircle2 } from "lucide-react";
+import { getApiUrl } from "@/lib/config";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { cn } from "@/lib/utils";
@@ -62,7 +63,7 @@ export function DesktopSettings() {
 
   React.useEffect(() => {
     async function fetchReleases() {
-      const apiUrl = import.meta.env.VITE_API_URL || "http://localhost:3001";
+      const apiUrl = getApiUrl();
       const response = await fetch(`${apiUrl}/releases/latest`);
       if (!response.ok) {
         setIsLoading(false);

@@ -15,9 +15,18 @@
 
 import path from "node:path";
 import { trackAICrawlerResponse } from "@datafast/ai-crawl";
+import {
+  buildRuntimeConfig,
+  hasRuntimeConfig,
+  injectConfigScript,
+  renderConfigScript,
+} from "./src/lib/server-config";
 
 const DIST_DIR = path.resolve(import.meta.dir, "dist");
 const PORT = Number(process.env.PORT || 3000);
+const RUNTIME_CONFIG = buildRuntimeConfig(process.env);
+const INJECT_RUNTIME_CONFIG = hasRuntimeConfig(RUNTIME_CONFIG);
+const CONFIG_SCRIPT = renderConfigScript(RUNTIME_CONFIG);
 
 const PRIVATE_PAGE = /^(?:\/app(?:\/|$)|\/(?:login|register|forgot-password|reset-password|oauth\/consent)$)/;
 const AUTH_PAGE = /^\/(?:login|register|forgot-password|reset-password|oauth\/consent)$/;
@@ -25,6 +34,7 @@ const AUTH_PAGE = /^\/(?:login|register|forgot-password|reset-password|oauth\/co
 const COMPRESSIBLE = /\.(html|js|mjs|css|json|svg|xml|txt|vtt|webmanifest|map)$/;
 const IMMUTABLE_DIRS = ["assets", "blog-media"].map((dir) => path.join(DIST_DIR, dir) + path.sep);
 const gzipCache = new Map<string, { mtime: number; body: Uint8Array }>();
+const htmlConfigCache = new Map<string, { mtime: number; raw: Uint8Array; gzip: Uint8Array | null }>();
 
 async function findFile(pathname: string) {
   const clean = pathname.replace(/\/+$/, "") || "/";
@@ -81,12 +91,23 @@ const MOVED: Record<string, string> = {
 };
 
 async function respond(req: Request) {
-  if (new URL(req.url).pathname === "/health") {
+  const rawPathname = new URL(req.url).pathname;
+  if (rawPathname === "/health") {
     return Response.json({ status: "ok" }, { headers: { "X-Robots-Tag": "noindex" } });
+  }
+  if (rawPathname === "/config.js") {
+    return new Response(CONFIG_SCRIPT, {
+      status: 200,
+      headers: {
+        "Content-Type": "application/javascript; charset=utf-8",
+        "Cache-Control": "no-store",
+        "X-Robots-Tag": "noindex",
+      },
+    });
   }
   let pathname: string;
   try {
-    pathname = decodeURIComponent(new URL(req.url).pathname);
+    pathname = decodeURIComponent(rawPathname);
   } catch {
     return new Response("Bad Request", { status: 400 });
   }
@@ -122,6 +143,33 @@ async function respond(req: Request) {
   if (status === 404) headers.set("Cache-Control", "no-store");
 
   const acceptsGzip = req.headers.get("accept-encoding")?.includes("gzip");
+  if (INJECT_RUNTIME_CONFIG && filePath.endsWith(".html")) {
+    const mtime = file.lastModified;
+    let cached = htmlConfigCache.get(filePath);
+    if (!cached || cached.mtime !== mtime) {
+      const injected = injectConfigScript(await file.text());
+      cached = { mtime, raw: new TextEncoder().encode(injected), gzip: null };
+      htmlConfigCache.set(filePath, cached);
+    }
+    if (acceptsGzip) {
+      cached.gzip ??= Bun.gzipSync(cached.raw);
+      headers.set("Content-Encoding", "gzip");
+      headers.set("Vary", "Accept-Encoding");
+      return new Response(cached.gzip, { status, headers });
+    }
+    headers.set("Accept-Ranges", "bytes");
+    const range = status === 200 ? parseRange(req.headers.get("range"), cached.raw.byteLength) : null;
+    if (range === "unsatisfiable") {
+      headers.set("Content-Range", `bytes */${cached.raw.byteLength}`);
+      return new Response(null, { status: 416, headers });
+    }
+    if (range) {
+      headers.set("Content-Range", `bytes ${range.start}-${range.end}/${cached.raw.byteLength}`);
+      return new Response(cached.raw.subarray(range.start, range.end + 1), { status: 206, headers });
+    }
+    return new Response(cached.raw, { status, headers });
+  }
+
   if (acceptsGzip && COMPRESSIBLE.test(filePath)) {
     const mtime = file.lastModified;
     let cached = gzipCache.get(filePath);

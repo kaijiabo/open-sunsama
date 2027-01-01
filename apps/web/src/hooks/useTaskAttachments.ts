@@ -1,3 +1,4 @@
+import { getApiUrl } from "@/lib/config";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import type { Attachment } from "@open-sunsama/types";
 import { toast } from "@/hooks/use-toast";
@@ -43,7 +44,7 @@ export function useTaskAttachments(taskId: string) {
         throw new Error("Not authenticated");
       }
 
-      const baseUrl = import.meta.env.VITE_API_URL || "http://localhost:3001";
+      const baseUrl = getApiUrl();
       const response = await fetch(`${baseUrl}/attachments?taskId=${taskId}`, {
         headers: {
           Authorization: `Bearer ${token}`,
@@ -94,7 +95,7 @@ export function useTaskAttachments(taskId: string) {
       formData.append("file", file);
       formData.append("taskId", taskId);
 
-      const baseUrl = import.meta.env.VITE_API_URL || "http://localhost:3001";
+      const baseUrl = getApiUrl();
       const response = await fetch(`${baseUrl}/uploads/attachments`, {
         method: "POST",
         headers: {
@@ -142,7 +143,7 @@ export function useTaskAttachments(taskId: string) {
         throw new Error("Not authenticated");
       }
 
-      const baseUrl = import.meta.env.VITE_API_URL || "http://localhost:3001";
+      const baseUrl = getApiUrl();
       const response = await fetch(
         `${baseUrl}/attachments/${attachmentId}`,
         {

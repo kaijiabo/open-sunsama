@@ -24,11 +24,12 @@ import { cn } from "@/lib/utils";
 import { useCreateApiKey } from "@/hooks/useApiKeys";
 import { useMcpConnections, useDisconnectMcpConnection } from "@/hooks/useMcpConnections";
 import type { ApiKeyScope } from "@open-sunsama/types";
+import { getApiUrl } from "@/lib/config";
 import { AppLogo } from "./app-logo";
 
-const API_URL = import.meta.env.VITE_API_URL || "https://api.opensunsama.com";
-const MCP_URL = `${API_URL.replace(/\/$/, "")}/mcp`;
-const IS_HOSTED = API_URL.replace(/\/$/, "") === "https://api.opensunsama.com";
+const API_URL = getApiUrl("https://api.opensunsama.com");
+const MCP_URL = `${API_URL}/mcp`;
+const IS_HOSTED = API_URL === "https://api.opensunsama.com";
 
 const MCP_KEY_NAME = "MCP Integration";
 const MCP_KEY_STORAGE_KEY = "opensunsama_mcp_key";

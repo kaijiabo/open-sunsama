@@ -10,6 +10,7 @@ import { Github, Scale, Star, Tag } from "lucide-react";
 import { Link } from "@tanstack/react-router";
 import { useGitHubStars } from "@/components/marketing/site-header";
 import { openSource } from "@/content/marketing/pages/open-source-task-manager";
+import { getApiUrl } from "@/lib/config";
 import { cn } from "@/lib/utils";
 
 interface LatestRelease {
@@ -37,7 +38,7 @@ export function useLatestRelease(): LatestRelease | null {
 
   React.useEffect(() => {
     if (release || !import.meta.env.PROD) return;
-    const api = import.meta.env.VITE_API_URL || "https://api.opensunsama.com";
+    const api = getApiUrl("https://api.opensunsama.com");
     let cancelled = false;
     fetch(`${api}/releases/latest`)
       .then((res) => (res.ok ? res.json() : null))

@@ -26,7 +26,9 @@ COPY packages/utils/ ./packages/utils/
 COPY packages/api-client/ ./packages/api-client/
 COPY apps/web/ ./apps/web/
 
-# Build args for environment variables needed at build time
+# Optional build-time defaults (used by Railway). Self-hosters using the
+# prebuilt GHCR image configure API_URL (and optional WS_URL) at runtime,
+# served via /config.js by server.ts.
 ARG VITE_API_URL
 ARG VITE_WS_URL
 ENV VITE_API_URL=$VITE_API_URL

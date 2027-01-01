@@ -126,7 +126,7 @@ opensunsama/
 
 **Migrations:** `packages/database/drizzle` starts at `0000_baseline`, a squash of the old 0000–0016 with the old 0016's journal timestamp, so databases that already ran those skip it. Every statement is `IF NOT EXISTS`, so it also runs cleanly on a database built with `db:push`. After a schema change, run `bun run db:generate` and commit the SQL. The API applies migrations on start when `MIGRATE_ON_START=true` (the self-host `docker-compose.yml` sets it; production doesn't), or with `node dist/migrate.js`.
 
-**Self-hosting:** `docker compose up -d --build` builds and starts PostgreSQL, Redis, the API and the web app (`docker compose up -d postgres` for the database alone). Guide: `apps/web/src/content/docs/self-hosting/docker.mdx`.
+**Self-hosting:** `docker compose up -d` pulls prebuilt GHCR images and starts PostgreSQL, Redis, the API and the web app (`--build` to build locally; `docker compose up -d postgres` for the database alone). Guide: `apps/web/src/content/docs/self-hosting/docker.mdx`.
 
 ---
 
